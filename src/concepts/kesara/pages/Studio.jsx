@@ -4,7 +4,7 @@ import { Photo } from '../Media.jsx';
 import { PATHS } from '../site.js';
 
 const FACTS = [
-  { title: 'Six chairs, two floors', text: 'Four barber chairs downstairs, two styling chairs and the colour bar upstairs, with natural light from the Horton Place windows.' },
+  { title: 'Six chairs, two floors', text: 'Four barber chairs downstairs, two styling chairs and the colour bar upstairs, all in daylight from the big windows onto the lane.' },
   { title: 'A private room', text: 'Upstairs, with a door that closes, for ladies who cover, brides getting ready and anyone who’d rather not be on show.' },
   { title: 'Step-free, with help on the stairs', text: 'The ground floor is level from the street. If you need the upstairs room and can’t manage the stairs, we bring the work down.' },
   { title: 'Parking', text: 'Two spaces in front, kept for appointments. WhatsApp us when you’re five minutes away and we’ll hold one.' },
@@ -26,15 +26,15 @@ export default function Studio() {
       <header className="ks-page-head">
         <p className="ks-eyebrow">The studio</p>
         <h1 className="ks-h1">
-          A narrow house on Horton Place, <em>with six chairs in it.</em>
+          A white house on Horton Place, <em>with six chairs in it.</em>
         </h1>
-        <p className="ks-lede">Kesara moved into 27 Horton Place in 2022: a 1950s house with high ceilings, terrazzo floors and ceiling fans that we kept, and air conditioning that we added.</p>
+        <p className="ks-lede">Kesara moved into 27 Horton Place in 2022: a two-storey house we stripped back to white walls, polished concrete and big windows onto the lane, so every chair works in daylight.</p>
       </header>
 
       <div className="ks-gallery">
-        <Photo name="space-chairs" alt="Four barber chairs in a row, facing a long mirror" shape="wide" className="ks-gallery-a" label="Photograph: the chairs downstairs" />
-        <Photo name="space-front" alt="The front of the salon at dusk, lit from inside" shape="portrait" className="ks-gallery-b" label="Photograph: the front, at dusk" />
-        <Photo name="space-wash" alt="Two black wash basins under a window" shape="portrait" className="ks-gallery-c" label="Photograph: the wash basins" />
+        <Photo name="space-chairs" alt="Black barber chairs in a row facing tall mirrors in a bright white room" shape="wide" className="ks-gallery-a" label="Photograph: the chairs" />
+        <Photo name="space-front" alt="The salon’s white two-storey front on Horton Place, with black-framed glass windows and a frangipani tree" shape="portrait" className="ks-gallery-b" label="Photograph: the front" />
+        <Photo name="space-wash" alt="A black wash basin and reclining chair against a white wall, with folded towels and a plant" shape="portrait" className="ks-gallery-c" label="Photograph: the wash area" />
       </div>
 
       <section className="ks-band" aria-labelledby="ks-facts-title">

@@ -50,7 +50,7 @@ export function Monogram({ size = 40 }) {
   return (
     <svg viewBox="0 0 40 40" width={size} height={size} aria-hidden="true" className="ks-monogram">
       <circle cx="20" cy="20" r="20" fill="#d42a1e" />
-      <text x="20" y="28" textAnchor="middle" fontFamily="'Bodoni Moda Variable', Didot, serif" fontSize="24" fontWeight="600" fill="#fff">
+      <text x="20" y="28" textAnchor="middle" fontFamily="'Geist Variable', Arial, sans-serif" fontSize="22" fontWeight="700" fill="#fff">
         K
       </text>
     </svg>

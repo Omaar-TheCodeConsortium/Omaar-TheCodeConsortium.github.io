@@ -120,7 +120,7 @@ function Hero() {
       </div>
       <div className="ks-hero-side">
         <div className="ks-hero-photo">
-          <Photo name="hero-chair" alt="An empty barber chair under a single light, the rest of the room in darkness" shape="tall" eager label="Photograph: the chair, under one light" />
+          <Photo name="hero-chair" alt="A black barber chair facing an oval mirror on a white wall, in daylight" shape="tall" eager label="Photograph: a barber station" />
         </div>
         <Chairs />
       </div>

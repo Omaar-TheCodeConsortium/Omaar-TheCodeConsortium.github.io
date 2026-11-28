@@ -1,6 +1,6 @@
 # Concept 7: Kesara, a barbershop and hair studio in Colombo
 
-Planned 28 November 2026 and built the same day on `feature/concept-showcase`. Photographs still to come: see `docs/kesara-shot-list.md`.
+Planned 28 November 2026 and built the same day on `feature/concept-showcase`, then restyled grey and modern after the first review. Photographs: `docs/kesara-shot-list.md`.
 
 ## Why this one is different
 
@@ -15,8 +15,11 @@ The first six concepts are exporters selling to buyers abroad. Kesara is a **loc
 
 ## Look
 
-- Near black `#0D0D0E` and graphite greys (quiet), barber red `#D42A1E` (loud), warm white `#F3F2EE` text. Contrast checked.
-- Bodoni Moda for display, Instrument Sans for text and times.
+Changed on 28 November after the first review, which found the dark version too moody and old-fashioned for a modern barbershop.
+
+- Grey `#47484C` is the page, white is the type, barber red `#D42A1E` is the accent, and black `#0F0F10` is for highlights: the dock, the footer, the chairs-right-now panel, the tool roll and the chosen day. Contrast checked (white on grey 9.1:1).
+- Geist throughout, in place of the Bodoni Moda serif.
+- Photographs are bright and modern: white walls, polished concrete, black fixtures, daylight. Ten made in Google Flow.
 - **The line:** a fine red line, like the line a razor leaves at a parting, drawn across the hero and reused as the "now" marker and the chosen time.
 
 ## What's on it
@@ -37,5 +40,5 @@ Front end only. Other customers' bookings are generated from a fixed seed per pe
 
 ## Still to do
 
-1. **Photographs:** ten, listed in `docs/kesara-shot-list.md`. Higgsfield is cancelled; generate them through Google Flow once its MCP server is connected to the session.
-2. Review in the browser, then decide whether the library and home page copy about "six concepts" reads right.
+1. Review the restyled site in the browser.
+2. The photos are Flow's standard size (896 × 1200, the wide one 1376 × 768). If they look soft on large screens, download Flow's free 2K upscales of the same images.

@@ -1,22 +1,28 @@
 # Kesara: shot list
 
-Ten photographs. Until each exists, the site shows a dark panel of the same shape labelled with what goes there (portraits show the person's initials). Drop the processed files into `src/concepts/kesara/photos/` under the names below and they appear on their own.
+Ten photographs. Until each exists, the site shows a grey panel of the same shape labelled with what goes there (portraits show the person's initials). Drop the processed files into `src/concepts/kesara/photos/` under the names below and they appear on their own.
 
-Every shot shares one look so they sit on the near-black page: low-key, almost black backgrounds, one warm practical light, deep shadows, no coloured gels, no visible text, logos or signage. Real, slightly imperfect people and rooms, not glossy stock.
+Every shot shares one look, changed on 28 November from dark and moody to bright and modern: white walls, light grey polished concrete, matte black fixtures and soft daylight. The site itself is grey with white type, so the light photographs stand out against it. Black appears only as fixtures and clothing, and there is no visible text, logos or signage. Real, slightly imperfect people, not glossy stock.
 
-Shared style line, added to the end of every prompt:
+Shared style line, added to the end of every room prompt:
 
-> Low-key editorial photograph, near-black background, single warm light source, deep shadows, natural skin texture, shot on a 50mm lens at f/2, muted colour with no colour cast, no text, no logos, no signage, no watermark.
+> Modern, clean commercial photograph: bright and airy, white walls, light grey polished concrete, matte black fixtures, soft natural daylight from large windows, crisp and sharp, true-to-life neutral colour, minimal contemporary interior. No text, no logos, no signage, no watermark.
+
+Portraits start with:
+
+> Chest-up staff portrait for a modern Colombo hair salon's website, looking at the camera with a relaxed natural smile, against a plain light grey studio wall, soft even daylight, crisp and clean, true-to-life skin tones, modern commercial portrait photography, no text, no logos.
+
+Generated in Google Flow (Nano Banana, no credits) through the flow-mcp server.
 
 ## The hero
 
 | File | Shape | Prompt |
 |---|---|---|
-| `hero-chair.jpg` | 3:4, about 1200 × 1600 | A vintage black leather barber chair with chrome footrest, empty, under a single overhead pendant lamp in an otherwise dark room. A long mirror behind it reflects only darkness. Terrazzo floor just visible in the pool of light. |
+| `hero-chair.jpg` | 3:4, about 1200 × 1600 | A modern barber station: one black leather and chrome barber chair facing a large round-edged mirror on a white wall, a slim black shelf with a few products, light grey polished concrete floor, a tall window letting in soft daylight. |
 
 ## The team (all 3:4, about 900 × 1200, framed alike)
 
-Chest-up portrait, looking at the camera, relaxed, standing in front of a plain black wall, light from the left. Each wears a plain black top. Same framing and light for all six, so they line up in a row.
+Same portrait opening for all six (above), so they line up in a row. Each wears black.
 
 | File | Person |
 |---|---|
@@ -31,9 +37,9 @@ Chest-up portrait, looking at the camera, relaxed, standing in front of a plain 
 
 | File | Shape | Prompt |
 |---|---|---|
-| `space-chairs.jpg` | 16:9, about 2400 × 1350 | Four black leather barber chairs in a row facing a long mirror, high ceiling with slow ceiling fans, terrazzo floor, warm lamps above each station, the room otherwise dark. Seen from the side at chest height. |
-| `space-front.jpg` | 3:4 | The front of a narrow 1950s Colombo house converted into a salon, at dusk: tall wooden-framed windows glowing warm from inside, a frangipani tree to one side, no sign or lettering. |
-| `space-wash.jpg` | 3:4 | Two black ceramic wash basins with black reclining chairs under a tall window at night, a folded white towel on each, one warm wall light. |
+| `space-chairs.jpg` | 16:9, about 2400 × 1350 | The inside of a bright modern salon: four black barber chairs in a row facing long frameless mirrors on a white wall, light grey concrete floor, slim black pendant lights, plants, large windows with daylight. Wide side view, no people. |
+| `space-front.jpg` | 3:4 | The front of a modern salon in a white-painted Colombo house in daylight: large black-framed glass windows and door, a frangipani tree to one side, no sign or lettering. |
+| `space-wash.jpg` | 3:4 | Two black wash basins with black reclining chairs against a white wall in daylight, a folded white towel on each, a plant beside them. |
 
 ## After generating
 

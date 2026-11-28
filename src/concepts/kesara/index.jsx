@@ -1,6 +1,4 @@
-import '@fontsource-variable/bodoni-moda/opsz.css';
-import '@fontsource-variable/bodoni-moda/opsz-italic.css';
-import '@fontsource-variable/instrument-sans/wdth.css';
+import '@fontsource-variable/geist/wght.css';
 import './kesara.css';
 import { Link, Route, Routes } from 'react-router-dom';
 import { CONCEPTS } from '../registry.js';
