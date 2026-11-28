@@ -141,7 +141,7 @@ function libraryMeta() {
       name: 'Concept Builds',
       url: `${SITE_URL}${LIBRARY_PATH}`,
       description:
-        'Concept websites built by The Code Consortium for fictional export brands. None of the companies shown are real.',
+        'Concept websites built by The Code Consortium for fictional companies, from export brands to a local salon. None of the companies shown are real.',
       publisher: ORGANISATION,
       mainEntity: {
         '@type': 'ItemList',

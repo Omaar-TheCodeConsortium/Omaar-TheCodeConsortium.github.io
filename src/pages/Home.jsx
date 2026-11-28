@@ -503,10 +503,10 @@ function Concepts() {
     <section id="concepts" aria-labelledby="concepts-title" className={FRAME}>
       <div className={`${PAD} border-b border-gray-300`}>
         <Heading label="Concept builds" id="concepts-title" title="We design and build websites, too.">
-          Five complete sites for fictional export companies, each with its own brand, photography and shop. If your company needs one, talk to us.
+          Six complete sites for fictional companies, from Chinese exporters to a Colombo hair salon with live bookings. Each has its own brand and real working parts. If your business needs one, talk to us.
         </Heading>
       </div>
-      <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 py-10 md:grid md:snap-none md:grid-cols-3 md:gap-6 md:overflow-visible md:p-12 xl:grid-cols-5">
+      <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 py-10 md:grid md:snap-none md:grid-cols-3 md:gap-6 md:overflow-visible md:p-12">
         {LISTED.map((concept) => {
           const id = concept.path.split('/').filter(Boolean)[1];
           return (

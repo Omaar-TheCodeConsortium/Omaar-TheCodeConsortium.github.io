@@ -135,7 +135,7 @@ const llms = [
   '',
   '## Concept builds',
   '',
-  `- [Concept Builds](${SITE_URL}${LIBRARY_PATH}): Concept websites built for fictional export brands, to show the range of work. None of the companies shown are real.`,
+  `- [Concept Builds](${SITE_URL}${LIBRARY_PATH}): Concept websites built for fictional companies, from export brands to a local salon, to show the range of work. None of the companies shown are real.`,
   ...liveConcepts.flatMap((concept) => [
     '',
     `### ${concept.name}`,
