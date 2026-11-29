@@ -1,44 +1,40 @@
-# Concept 7: Kesara, a barbershop and hair studio in Colombo
+# Concept 7: Kesha, a hair studio in Colombo
 
-Planned 28 November 2026 and built the same day on `feature/concept-showcase`, then restyled grey and modern after the first review. Photographs: `docs/kesara-shot-list.md`.
+Rebuilt from scratch on 29 November 2026 on `feature/concept-showcase`, after the first version (Kesara) was rejected as too stylised and too wordy. Photographs: `docs/kesha-shot-list.md`.
 
 ## Why this one is different
 
-The first six concepts are exporters selling to buyers abroad. Kesara is a **local service business in Sri Lanka** selling time in a chair, so the site is built around three questions instead of a catalogue: are they good, can they do what I want, and when can I get in? Every page leads to booking.
+The first six concepts are exporters selling to buyers abroad. Kesha is a local hair studio for women and men, and most of its clients are women. The home page is what a client sees: what we do, that we're good, that prices are fair and that you never wait for your turn. The deeper pages (booking with the WhatsApp confirmation, My booking, reviews) are where a salon owner sees what we can build for them.
 
 ## The business (all invented)
 
-- **Kesara Barbers & Hair Studio**, Kesara Hair House (Private) Limited, 27 Horton Place, Colombo 07. Founded in 2019 by Shehan Gunawardena. "Kesara" is a lion's mane, which suits a hair studio and the lion on the flag. A web search found no Colombo salon of that name; the nearest is Salon KESS in Colombo 7.
-- **Six people, six chairs:** Shehan (founder, fades), Tharushi (colour), Imran (beards and shaves), Kavitha (curls and braids), Nadeeka (bridal and saree draping), Ravindu (junior barber).
-- **23 services in five groups**, priced in rupees by the stylist's level: founder ×1.4, senior ×1.2, stylist ×1, junior ×0.85.
-- **Hours:** Mon to Sat 9 am to 8 pm (Sat from 8:30), Sun 9 am to 6 pm. Closed on Poya days: 23 Dec 2026 and 22 Jan 2027 are from the government calendar; other months use the astronomical full moon in Colombo.
+- **Kesha Hair Studio**, Kesha Hair House (Private) Limited, 27 Horton Place, Colombo 07. Opened in 2019 by Tharushi Perera, founder and colour director. "Kes" is hair in Sinhala.
+- **Six people:** Tharushi (founder, colour), Shehan (master barber), Imran (beards and shaves), Kavitha (curls and braids), Nadeeka (bridal), Ravindu (junior barber).
+- **23 services in five groups**, priced in rupees by level: founder ×1.4, senior ×1.2, stylist ×1, junior ×0.85.
+- **Hours:** Mon to Sat 9 am to 8 pm (Sat from 8:30), Sun 9 am to 6 pm. Closed on Poya days.
 
 ## Look
 
-Changed on 28 November after the first review, which found the dark version too moody and old-fashioned for a modern barbershop.
+- **Colours:** white `#FAFAF8` page, black `#121212` type, vermilion `#D9361F` used big (the hero, Book buttons, the chosen time), grey `#E8E7E5` for taken times and the reviews band, apricot `#F4B183` for the team. Each section is one colour, so the page changes as you scroll; the fixed header takes the colour of the section under it.
+- **Type:** Outfit, heavy for headlines.
+- **Logo:** "kesha." in lowercase, the full stop in red (black on red). The round mark (a red circle with a "k" and a black dot) is used as the WhatsApp profile picture.
+- **Words:** short and plain. No barber jargon, no walls of text.
 
-- Grey `#47484C` is the page, white is the type, barber red `#D42A1E` is the accent, and black `#0F0F10` is for highlights: the dock, the footer, the chairs-right-now panel, the tool roll and the chosen day. Contrast checked (white on grey 9.1:1).
-- Geist throughout, in place of the Bodoni Moda serif.
-- Photographs are bright and modern: white walls, polished concrete, black fixtures, daylight. Ten made in Google Flow.
-- **The line:** a fine red line, like the line a razor leaves at a parting, drawn across the hero and reused as the "now" marker and the chosen time.
+## The one scroll moment
 
-## What's on it
+The hero is pinned while you scroll. Each of three people starts as a two-tone poster print (black, red and white) and a curved cut, with a thin white line on its edge, sweeps across to show the photograph underneath; then the next person's print is cut in. The big words change with them: "Come in." → "Change something." → "Leave sharp." The prints are made from the photographs by `scripts/kesha-posters.mjs`, so the two line up exactly. Nothing else on the site animates on scroll. With reduced motion the first photograph simply shows.
+
+## Pages
 
 | Page | What it does |
 |---|---|
-| Home | Hero with the chairs right now (who's free, who's busy until when, the walk-in wait), the skin fade drawn in code that blends from six steps to one as you scroll, the menu, the team with each person's next free time, the kit on a tool roll that scrolls sideways, the WhatsApp demo, reviews |
-| Services | Full menu with price ranges and a bar for time in the chair |
-| Team, and a page per person | Specialties, quote, a week of their diary with booked time blocked out, their prices and reviews |
-| Book | Service(s), then who, then a time from a board of everyone's day with booked time blocked out, then details. Only start times with room for the whole appointment are offered. The confirmation page shows the front-desk ticket stamped and a phone receiving the WhatsApp messages |
-| My booking | Look up by phone number or reference. Demo number **070 000 0000** shows a regular with one visit coming up and three behind. Move a booking (the same board), cancel it, add it to a calendar, see the WhatsApp thread, rate a past visit |
-| Studio | The house, facts people ask on the phone, the kit, how things are cleaned |
-| Reviews | Spread of ratings, filters, uneven reviews with owner replies, leave a review |
+| Home | The hero; free half-hour times on the first day with some left (taken ones greyed out, a tap opens booking with that time held); four service photos with "from" prices; the team as portraits hung like gallery prints, each with their next free time; 4.8 from 1,212 reviews with three quotes; a short footer |
+| Services | Every service with price range and time, grouped, each with a Book button |
+| Our team | The six as framed prints with a museum-style label: role, what they're good at, a line in their words, next free time and day off, Book with them |
+| Book | What, who, when (a row of days, then half-hour times, taken ones greyed out), your details. The confirmation shows a phone receiving the WhatsApp messages |
+| My booking | Look up by phone or reference. Demo number **070 000 0000** is Sachini, a regular with one colour appointment coming up and three behind. Move, cancel, add to calendar, see the WhatsApp thread, rate a visit |
+| Reviews | Spread of ratings, filters, reviews with owner replies, leave a review |
 
 ## How the booking works
 
-Front end only. Other customers' bookings are generated from a fixed seed per person per day, fuller near the day and on Fridays and Saturdays, so the diary looks lived-in and always starts from today in Colombo time. Bookings made on the site are kept in the browser and block their time like any other. The WhatsApp messages are a demo of what the salon's WhatsApp Business account would send: the confirmation, a reminder the evening before, and a feedback request after the visit. Nothing is sent.
-
-## Still to do
-
-1. Review the restyled site in the browser.
-2. The photos are Flow's standard size (896 × 1200, the wide one 1376 × 768). If they look soft on large screens, download Flow's free 2K upscales of the same images.
+Front end only, unchanged from the first build. Other clients' bookings come from a fixed seed per person per day, fuller near the day and at weekends, always starting from today in Colombo time. Bookings made on the site are kept in the browser and block their time like any other. The WhatsApp messages are a demo: nothing is sent.

@@ -15,7 +15,7 @@ import { PAGES as SUNLOOM_PAGES } from './sunloom/site.js';
 import { PAGES as HOXEN_PAGES } from './hoxen/site.js';
 import { PAGES as TOPFORCE_PAGES } from './topforce/site.js';
 import { DIRECT_PAGES as TRADEWIN_DIRECT_PAGES, TRADE_PAGES as TRADEWIN_TRADE_PAGES } from './tradewin/site.js';
-import { PAGES as KESARA_PAGES } from './kesara/site.js';
+import { PAGES as KESHA_PAGES } from './kesha/site.js';
 
 export const LIBRARY_PATH = '/concepts/';
 
@@ -157,25 +157,25 @@ export const CONCEPTS = [
     load: () => import('./tradewin/index.jsx'),
   },
   {
-    slug: 'kesara',
-    path: '/concepts/kesara/',
+    slug: 'kesha',
+    path: '/concepts/kesha/',
     order: 7,
-    name: 'Kesara',
-    legalName: 'Kesara Hair House (Private) Limited',
-    category: 'Barbershop and hair studio',
+    name: 'Kesha',
+    legalName: 'Kesha Hair House (Private) Limited',
+    category: 'Hair studio',
     audience: 'Local service',
     city: 'Colombo 07, Sri Lanka',
     coords: '6.91° N, 79.87° E',
     summary:
-      'A barbershop and unisex hair studio in Colombo. See which chairs are free right now, book a real slot on a board that blocks out taken time, and get the confirmation on WhatsApp.',
-    signature: 'Live booking board',
-    pages: ['Home', 'Services', 'Team', 'Stylist', 'Book', 'My booking', 'Studio', 'Reviews'],
-    palette: { paper: '#47484C', ink: '#FFFFFF', loud: '#D42A1E', onLoud: '#FFFFFF' },
-    display: "'Geist Variable', 'Helvetica Neue', Arial, sans-serif",
-    displayWeight: 700,
+      'A hair studio for women and men in Colombo. A bold scroll-driven hero, today’s free times on the home page, booking that greys out taken times, and the confirmation on WhatsApp.',
+    signature: 'Book a real free time',
+    pages: ['Home', 'Services', 'Our team', 'Book', 'My booking', 'Reviews'],
+    palette: { paper: '#FAFAF8', ink: '#121212', loud: '#D9361F', onLoud: '#FFFFFF' },
+    display: "'Outfit Variable', 'Helvetica Neue', Arial, sans-serif",
+    displayWeight: 800,
     status: 'live',
-    routes: KESARA_PAGES,
-    load: () => import('./kesara/index.jsx'),
+    routes: KESHA_PAGES,
+    load: () => import('./kesha/index.jsx'),
   },
 ];
 

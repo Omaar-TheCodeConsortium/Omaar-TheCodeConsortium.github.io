@@ -24,7 +24,7 @@ const CROPS = {
   hoxen: {},
   topforce: {},
   tradewin: {},
-  kesara: {},
+  kesha: {},
 };
 
 // Photographs whose blue cloth the site re-dyes. For each, a second file is written with the
