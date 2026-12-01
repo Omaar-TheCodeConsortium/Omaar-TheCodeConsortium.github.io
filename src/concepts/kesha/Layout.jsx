@@ -24,7 +24,7 @@ function useToneUnderHeader(pathname) {
     const sections = [...document.querySelectorAll('main [data-tone], footer[data-tone]')];
     if (!sections.length) return undefined;
     const pick = () => {
-      const y = 36;
+      const y = 66; // just below the header, which is solid, so it should match what comes out from under it
       const hit = sections.find((section) => {
         const box = section.getBoundingClientRect();
         return box.top <= y && box.bottom > y;
@@ -34,7 +34,11 @@ function useToneUnderHeader(pathname) {
     const first = window.requestAnimationFrame(pick);
     window.addEventListener('scroll', pick, { passive: true });
     window.addEventListener('resize', pick);
+    // Photos loading in move the sections without a scroll, so look again when the page changes size.
+    const watch = new ResizeObserver(pick);
+    watch.observe(document.body);
     return () => {
+      watch.disconnect();
       window.cancelAnimationFrame(first);
       window.removeEventListener('scroll', pick);
       window.removeEventListener('resize', pick);

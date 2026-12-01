@@ -1,43 +1,81 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { photoUrl } from './photos.js';
-import { EASE, gsap, reducedMotion, useGSAP } from './motion.js';
+import { gsap, reducedMotion, useGSAP } from './motion.js';
 import { PATHS } from './site.js';
 
-// The one scroll moment on the site. The screen is red and holds still while you scroll. Each person
-// starts as a two-tone poster print, and a curved cut sweeps across to show the photograph underneath,
-// then the next person's print is cut in, and so on for three people. The big words change with them.
-// The prints are made from the photographs by scripts/kesha-posters.mjs, so the two line up exactly.
+// The one scroll moment on the site. The hero holds still while you scroll, and a curved cut with a
+// thin white edge sweeps across the whole screen, taking the page from one person and colour to the
+// next: red, then black, then apricot. The people are cut out of their studio backdrop
+// (scripts/kesha-cutouts.mjs), so they stand straight on the page. The first scene is complete on
+// its own, so the page looks finished before anyone scrolls.
 
-const LAYERS = [
-  { name: 'poster-1', alt: '' },
-  { name: 'hero-1', alt: 'A woman with a sharp, glossy copper-red bob, smiling' },
-  { name: 'poster-2', alt: '' },
-  { name: 'hero-2', alt: 'A man with a skin fade and a full, sharply shaped black beard' },
-  { name: 'poster-3', alt: '' },
-  { name: 'hero-3', alt: 'A woman with full, defined dark curls with caramel highlights, laughing' },
+const SCENES = [
+  { tone: 'red', photo: 'cut-3', word: 'Come in.', button: 'black', alt: 'A woman with full, defined dark curls with caramel highlights, smiling' },
+  { tone: 'black', photo: 'cut-1', word: 'Change something.', button: 'red', alt: 'A woman with a sharp, glossy copper-red bob' },
+  { tone: 'apricot', photo: 'cut-2', word: 'Leave sharp.', button: 'black', alt: 'A man with a skin fade and a full, sharply shaped black beard' },
 ];
-const WORDS = ['Come in.', 'Change something.', 'Leave sharp.'];
-const CUTS = LAYERS.length - 1;
-const HOLD = 0.1; // the last tenth of the scroll rests on the final photograph
+const CUTS = SCENES.length - 1;
+const HOLD = 0.12; // the last part of the scroll rests on the final scene
 const clamp = (v) => Math.max(0, Math.min(1, v));
 
-// The cut's edge: a gentle curve from top to bottom, at `t` of the way across, from the left or right.
-function edge(t, fromLeft) {
+// The cut's edge: a gentle curve from top to bottom, `t` of the way across, from the right or left.
+function edge(t, fromRight) {
   const points = [];
   for (let y = 0; y <= 100; y += 5) {
-    const x = -24 + t * 148 + 12 * Math.sin((y / 100) * Math.PI);
-    points.push([fromLeft ? x : 100 - x, y]);
+    const x = -18 + t * 136 + 10 * Math.sin((y / 100) * Math.PI);
+    points.push([fromRight ? 100 - x : x, y]);
   }
   return points;
 }
-const clipFor = (t, fromLeft) => {
+const clipFor = (t, fromRight) => {
   if (t <= 0) return 'polygon(0% 0%, 0% 0%, 0% 0%)';
   if (t >= 1) return 'none';
-  const side = fromLeft ? 0 : 100;
-  const line = edge(t, fromLeft).map(([x, y]) => `${x.toFixed(2)}% ${y}%`);
+  const side = fromRight ? 100 : 0;
+  const line = edge(t, fromRight).map(([x, y]) => `${x.toFixed(2)}% ${y}%`);
   return `polygon(${side}% 0%, ${line.join(', ')}, ${side}% 100%)`;
 };
+
+function Scene({ scene, index }) {
+  const first = index === 0;
+  return (
+    <div className="kh-scene" data-tone={scene.tone} aria-hidden={first ? undefined : 'true'} inert={first ? undefined : true}>
+      {photoUrl(scene.photo) ? (
+        <img
+          className="kh-scene-person"
+          src={photoUrl(scene.photo)}
+          alt={first ? scene.alt : ''}
+          width="1200"
+          height="1600"
+          loading={first ? 'eager' : 'lazy'}
+          fetchPriority={first ? 'high' : undefined}
+          decoding="async"
+        />
+      ) : null}
+      <div className="kh-scene-copy">
+        <p className="kh-hero-step">
+          0{index + 1} / 0{SCENES.length}
+        </p>
+        <p className="kh-hero-word">{scene.word}</p>
+        {first ? (
+          <h1 id="kh-hero-title" className="kh-hero-sub">
+            Hair, colour, beards and bridal in Colombo 07.
+          </h1>
+        ) : (
+          <p className="kh-hero-sub">Hair, colour, beards and bridal in Colombo 07.</p>
+        )}
+        <div className="kh-hero-actions">
+          <Link to={PATHS.book} className={`kh-btn kh-btn--${scene.button}`}>
+            Book a time
+          </Link>
+          <Link to={PATHS.services} className="kh-btn kh-btn--outline">
+            See prices
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Hero() {
   const root = useRef(null);
@@ -45,100 +83,52 @@ export default function Hero() {
   useGSAP(
     () => {
       if (reducedMotion()) return;
-      const layers = gsap.utils.toArray('.kh-hero-layer', root.current);
-      const words = gsap.utils.toArray('.kh-hero-word', root.current);
+      const scenes = gsap.utils.toArray('.kh-scene', root.current);
+      const people = scenes.map((scene) => scene.querySelector('.kh-scene-person'));
+      const copies = scenes.map((scene) => scene.querySelector('.kh-scene-copy'));
       const blade = root.current.querySelector('.kh-hero-blade path');
-      const step = root.current.querySelector('.kh-hero-step-num');
-      let shown = 0;
 
       const render = (p) => {
         const span = (1 - HOLD) / CUTS;
-        const ts = [1];
-        for (let k = 1; k <= CUTS; k += 1) ts.push(clamp((p - (k - 1) * span) / (span * 0.78)));
         let cutting = null;
         let top = 0;
         for (let k = 1; k <= CUTS; k += 1) {
-          layers[k].style.clipPath = clipFor(ts[k], k % 2 === 1);
-          if (ts[k] > 0 && ts[k] < 1) cutting = k;
-          if (ts[k] >= 0.5) top = k;
+          const t = clamp((p - (k - 1) * span) / span);
+          scenes[k].style.clipPath = clipFor(t, k % 2 === 1);
+          // The incoming person and words drift in a little behind the cut, so the move feels drawn.
+          if (people[k]) people[k].style.transform = `translateX(${((1 - t) * (k % 2 ? 8 : -8)).toFixed(2)}%)`;
+          copies[k].style.transform = `translateY(${((1 - t) * 40).toFixed(1)}px)`;
+          if (t > 0 && t < 1) cutting = { t, k };
+          if (t >= 0.5) top = k;
         }
-        // A thin white line rides the edge of the cut while it moves.
         if (cutting) {
-          blade.setAttribute('d', `M${edge(ts[cutting], cutting % 2 === 1).map(([x, y]) => `${x.toFixed(2)} ${y}`).join(' L')}`);
+          blade.setAttribute('d', `M${edge(cutting.t, cutting.k % 2 === 1).map(([x, y]) => `${x.toFixed(2)} ${y}`).join(' L')}`);
           blade.style.opacity = 1;
         } else blade.style.opacity = 0;
-        step.textContent = `0${Math.floor(top / 2) + 1}`;
-
-        const word = ts[5] >= 0.5 ? 2 : ts[3] >= 0.5 ? 1 : 0;
-        if (word !== shown) {
-          const dir = word > shown ? 1 : -1;
-          gsap.to(words[shown], { yPercent: -110 * dir, duration: 0.6, ease: 'power3.inOut', overwrite: true });
-          gsap.fromTo(words[word], { yPercent: 110 * dir }, { yPercent: 0, duration: 0.7, ease: 'power3.out', overwrite: true, delay: 0.08 });
-          shown = word;
-        }
+        // The header reads this to take on the colour of the scene now showing.
+        root.current.dataset.tone = SCENES[top].tone;
       };
 
-      gsap.set(words.slice(1), { yPercent: 110, visibility: 'visible' });
       const state = { p: 0 };
       gsap
-        .timeline({ scrollTrigger: { trigger: root.current, start: 'top top', end: '+=320%', pin: true, scrub: 0.7, anticipatePin: 1 } })
+        .timeline({ scrollTrigger: { trigger: root.current, start: 'top top', end: '+=220%', pin: true, scrub: 0.7, anticipatePin: 1 } })
         .to(state, { p: 1, ease: 'none', duration: 1, onUpdate: () => render(state.p) });
 
-      // On arrival: the first word rises into place and the picture settles.
-      gsap.from(words[0], { yPercent: 110, duration: 1.2, ease: EASE, delay: 0.1 });
-      gsap.from('.kh-hero-panel', { y: 40, opacity: 0, duration: 1.3, ease: EASE });
-      gsap.from('.kh-hero-sub, .kh-hero-actions', { y: 16, opacity: 0, duration: 1, ease: EASE, delay: 0.35, stagger: 0.08 });
+      // On arrival the first person and words settle into place: a quiet start, nothing missing.
+      gsap.from(people[0], { xPercent: 6, opacity: 0, duration: 1.4, ease: 'expo.out' });
+      gsap.from(copies[0].children, { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07, delay: 0.1 });
     },
     { scope: root },
   );
 
   return (
     <section className="kh-hero" data-tone="red" ref={root} aria-labelledby="kh-hero-title">
-      <div className="kh-hero-copy">
-        <p className="kh-hero-step" aria-hidden="true">
-          <span className="kh-hero-step-num">01</span> / 03
-        </p>
-        <p className="kh-hero-words" aria-hidden="true">
-          {WORDS.map((word) => (
-            <span key={word} className="kh-hero-word">
-              {word}
-            </span>
-          ))}
-        </p>
-        <h1 id="kh-hero-title" className="kh-hero-sub">
-          Hair, colour, beards and bridal in Colombo 07.
-        </h1>
-        <div className="kh-hero-actions">
-          <Link to={PATHS.book} className="kh-btn kh-btn--black">
-            Book a time
-          </Link>
-          <Link to={PATHS.services} className="kh-btn kh-btn--white-line">
-            See prices
-          </Link>
-        </div>
-      </div>
-      <div className="kh-hero-panel">
-        {LAYERS.map((layer, i) =>
-          photoUrl(layer.name) ? (
-            <img
-              key={layer.name}
-              className="kh-hero-layer"
-              src={photoUrl(layer.name)}
-              alt={layer.alt}
-              width="1200"
-              height="1600"
-              loading={i < 2 ? 'eager' : 'lazy'}
-              fetchPriority={i === 0 ? 'high' : undefined}
-              decoding="async"
-            />
-          ) : (
-            <span key={layer.name} className="kh-hero-layer kh-photo--todo"></span>
-          ),
-        )}
-        <svg className="kh-hero-blade" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="" vectorEffect="non-scaling-stroke" />
-        </svg>
-      </div>
+      {SCENES.map((scene, i) => (
+        <Scene key={scene.photo} scene={scene} index={i} />
+      ))}
+      <svg className="kh-hero-blade" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="" vectorEffect="non-scaling-stroke" />
+      </svg>
       <p className="kh-hero-hint" aria-hidden="true">
         Scroll
       </p>

@@ -29,7 +29,7 @@
 .kh *::after {
   box-sizing: border-box;
 }
-.kh a {
+:where(.kh) a {
   color: inherit;
 }
 .kh :focus-visible {
@@ -204,14 +204,6 @@ html.kh-locked {
 }
 .kh-btn--black:hover {
   background: #2b2b2b;
-}
-.kh-btn--white-line {
-  border-color: #fff;
-  color: #fff;
-}
-.kh-btn--white-line:hover {
-  background: #fff;
-  color: var(--red);
 }
 .kh-btn--line {
   border-color: currentColor;
@@ -442,48 +434,58 @@ html.kh-locked {
   padding: calc(var(--head) + clamp(48px, 8vw, 112px)) 0 clamp(48px, 6vw, 80px);
 }
 
-/* ---------- Hero: the one scroll moment */
+/* ---------- Hero: the one scroll moment. Three full-screen scenes, each its own colour; a curved
+   cut sweeps across the whole screen from one to the next. */
 .kh-hero {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(24px, 4vw, 72px);
   height: 100vh;
   height: 100svh;
   min-height: 600px;
-  padding: calc(var(--head) + 24px) var(--gutter) 32px;
   overflow: hidden;
 }
-.kh-hero-copy {
-  align-self: end;
-  padding-bottom: clamp(8px, 3vh, 40px);
+.kh-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.kh-scene + .kh-scene {
+  clip-path: polygon(0% 0%, 0% 0%, 0% 0%);
+}
+.kh-scene-person {
+  position: absolute;
+  right: clamp(0px, 4vw, 72px);
+  bottom: 0;
+  width: auto;
+  height: calc(100% - var(--head) - 8px);
+  max-width: 62%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  will-change: transform;
+}
+.kh-scene-copy {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(32px, 7vh, 72px);
+  z-index: 1;
+  width: min(48%, 760px);
 }
 .kh-hero-step {
   margin-bottom: 18px;
   font-size: 15px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  opacity: 0.9;
+  opacity: 0.85;
 }
-.kh-hero-words {
-  display: grid;
-  overflow: hidden;
+.kh-hero-word {
   font-size: clamp(52px, 8.4vw, 144px);
   font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.045em;
 }
-.kh-hero-word {
-  grid-area: 1 / 1;
-  display: block;
-  padding-bottom: 0.1em;
-}
-.kh-hero-word + .kh-hero-word {
-  visibility: hidden;
-}
 .kh-hero-sub {
   max-width: 34ch;
-  margin-top: 18px;
+  margin-top: 20px;
   font-size: clamp(18px, 1.6vw, 22px);
   font-weight: 500;
   line-height: 1.35;
@@ -494,29 +496,24 @@ html.kh-locked {
   gap: 12px;
   margin-top: 28px;
 }
-.kh-hero-panel {
-  position: relative;
-  height: 100%;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border-radius: 28px;
-  background: var(--white);
+.kh-btn--outline {
+  border-color: currentColor;
+  color: inherit;
 }
-.kh-hero-layer {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 22%;
+.kh-btn--outline:hover {
+  border-color: var(--black);
+  background: var(--black);
+  color: #fff;
 }
-.kh-hero-layer:not(:first-child) {
-  clip-path: polygon(0% 0%, 0% 0%, 0% 0%);
+.kh [data-tone='black'] .kh-btn--outline:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--black);
 }
 .kh-hero-blade {
   position: absolute;
   inset: 0;
+  z-index: 2;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -531,52 +528,48 @@ html.kh-locked {
   position: absolute;
   bottom: 18px;
   left: 50%;
+  z-index: 2;
+  color: #fff;
   font-size: 13px;
   font-weight: 600;
   opacity: 0.8;
   transform: translateX(-50%);
 }
 @media (max-width: 799px) {
-  .kh-hero {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
-    gap: 20px;
-    padding: calc(var(--head) + 4px) var(--gutter) 76px;
+  .kh-scene-person {
+    right: 50%;
+    height: 62%;
+    max-width: none;
+    translate: 50% 0;
   }
-  .kh-hero-panel {
-    order: -1;
-    width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
-    border-radius: 22px;
-  }
-  .kh-hero-copy {
-    padding-bottom: 0;
+  .kh-scene-copy {
+    top: calc(var(--head) + 8px);
+    bottom: auto;
+    width: auto;
+    right: var(--gutter);
   }
   .kh-hero-step {
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
-  .kh-hero-words {
-    font-size: clamp(44px, 12.5vw, 72px);
+  .kh-hero-word {
+    font-size: clamp(40px, 11vw, 64px);
   }
   .kh-hero-sub {
-    margin-top: 10px;
-    font-size: 17px;
+    margin-top: 8px;
+    font-size: 16px;
   }
   .kh-hero-actions {
-    margin-top: 16px;
+    margin-top: 14px;
   }
   .kh-hero-actions .kh-btn {
     flex: 1;
+    min-height: 46px;
   }
   .kh-hero-hint {
     display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kh-hero-layer:nth-child(2) {
-    clip-path: none;
-  }
   .kh-hero-hint {
     display: none;
   }

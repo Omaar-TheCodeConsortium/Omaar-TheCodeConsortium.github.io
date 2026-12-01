@@ -22,7 +22,7 @@ The first six concepts are exporters selling to buyers abroad. Kesha is a local 
 
 ## The one scroll moment
 
-The hero is pinned while you scroll. Each of three people starts as a two-tone poster print (black, red and white) and a curved cut, with a thin white line on its edge, sweeps across to show the photograph underneath; then the next person's print is cut in. The big words change with them: "Come in." → "Change something." → "Leave sharp." The prints are made from the photographs by `scripts/kesha-posters.mjs`, so the two line up exactly. Nothing else on the site animates on scroll. With reduced motion the first photograph simply shows.
+The hero is three full-screen scenes, each its own colour: red, then black, then apricot. Each has one person, cut out of the studio backdrop so they stand straight on the page (`scripts/kesha-cutouts.mjs`), and one line: "Come in." → "Change something." → "Leave sharp." While you scroll, the hero holds still and a curved cut with a thin white edge sweeps across the whole screen, words and buttons included, taking the page to the next scene; the incoming person and words drift in just behind it, and the header turns the colour of the scene. The first scene is complete on its own, so the page looks finished before anyone scrolls. (An earlier version started on a two-tone poster print inside a framed photo; it was dropped on 1 December because a half-revealed print looked broken at first sight.) Nothing else on the site animates on scroll. With reduced motion the first scene simply shows.
 
 ## Pages
 
