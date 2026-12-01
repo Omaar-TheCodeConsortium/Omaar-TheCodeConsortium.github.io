@@ -3,8 +3,12 @@
 // same photograph with its backdrop removed by a background-removal model
 // (@imgly/background-removal-node, run once by hand; not a dependency of this site).
 // The model's soft edges still carry some of the off-white backdrop, which shows as a pale halo on
-// red or black. So each edge pixel has the backdrop colour taken back out of it, the faintest edge
-// pixels are thinned, and the result is trimmed and written as a WebP with transparency.
+// red or black, and it keeps the backdrop seen through gaps in curly hair and between the arms and
+// the body as if it were part of the person. So, outside the face, any pixel close to the backdrop's
+// colour is made see-through wherever it is; each edge pixel has the backdrop colour taken back out
+// of it; the faintest edge pixels are thinned; and the result is trimmed and written as a WebP with
+// transparency. The face is left alone, because teeth and the whites of the eyes are as pale as
+// the backdrop.
 // Run: node scripts/kesha-cutouts.mjs
 import { writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
@@ -14,6 +18,11 @@ const OUT = 'src/concepts/kesha/photos';
 const HEIGHT = 1600;
 const THIN = 1.5; // alpha is raised to this power, so half-transparent fringe pixels fade further
 const NEAR = 70; // an edge pixel this close to the backdrop colour is mostly backdrop, whatever the model says
+// Outside the face: closer than CLEAR to the backdrop colour is backdrop; from CLEAR to KEEP it fades in.
+const CLEAR = 38;
+const KEEP = 80;
+// Each face, as fractions of the frame (left, top, right, bottom), measured on the originals.
+const FACES = { 1: [0.36, 0.15, 0.64, 0.47], 2: [0.3, 0.09, 0.7, 0.55], 3: [0.385, 0.2, 0.625, 0.52] };
 
 for (const n of [1, 2, 3]) {
   const photo = await sharp(`${SRC}/hero-${n}.jpg`).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -36,13 +45,16 @@ for (const n of [1, 2, 3]) {
   }
   const back = sum.map((v) => v / count);
 
+  const [fx0, fy0, fx1, fy1] = FACES[n];
   const out = Buffer.alloc(width * height * 4);
   for (let i = 0; i < width * height; i += 1) {
+    const x = (i % width) / width;
+    const y = Math.floor(i / width) / height;
+    const face = x > fx0 && x < fx1 && y > fy0 && y < fy1;
+    const dist = Math.hypot(...[0, 1, 2].map((c) => photo.data[i * 3 + c] - back[c]));
     let a = core[i] > 215 ? 1 : mask[i] / 255;
-    if (a < 1 && inside[i] < 235) {
-      const dist = Math.hypot(...[0, 1, 2].map((c) => photo.data[i * 3 + c] - back[c]));
-      if (dist < NEAR) a *= (dist / NEAR) ** 2;
-    }
+    if (a < 1 && inside[i] < 235 && dist < NEAR) a *= (dist / NEAR) ** 2;
+    if (!face && dist < KEEP) a *= Math.max(0, (dist - CLEAR) / (KEEP - CLEAR));
     for (let c = 0; c < 3; c += 1) {
       const seen = photo.data[i * 3 + c];
       // seen = a * person + (1 - a) * backdrop, so person = (seen - (1 - a) * backdrop) / a.
