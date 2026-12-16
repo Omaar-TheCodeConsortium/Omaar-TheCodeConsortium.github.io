@@ -7,6 +7,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Fill from '../components/Fill.jsx';
 import { BUTTON_DARK, BUTTON_LIGHT, ExternalLink, LABEL, Phone, Screen, Stage, TEXT_LINK } from '../components/ProductBits.jsx';
+import HeroDevices from '../components/HeroDevices.jsx';
 import SpearPreview from '../components/SpearPreview.jsx';
 import TccosFilm from '../components/TccosFilm.jsx';
 import { COMPANY, FOUNDERS, FOUNDER_NOTE, LAB, PRODUCTS, TIMELINE } from '../company.js';
@@ -105,145 +106,53 @@ function Hero() {
   );
 
   return (
-    <section id="hero" ref={scope} aria-labelledby="home-title" className={`${FRAME} relative overflow-hidden`}>
-      <div aria-hidden="true" className={`absolute inset-0 opacity-70 ${DOTS}`} />
-      <div data-intro className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pb-20 pt-20 text-center md:pb-28 md:pt-32">
-        <Link
-          to="/products/tea-os/"
-          data-intro-after
-          className="group relative mb-10 inline-flex overflow-hidden rounded-full bg-gray-300 p-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
-        >
-          <span
-            aria-hidden="true"
-            className="absolute inset-[-200%] animate-[spin_4s_linear_infinite] motion-reduce:animate-none"
-            style={{ background: 'conic-gradient(from 0deg, transparent 70%, #000 100%)' }}
-          />
-          <span className="relative z-10 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 font-mono text-xs uppercase tracking-widest text-gray-600 transition-colors group-hover:text-black">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-black" />
-            Spear Tea OS is out now
-            <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-          </span>
-        </Link>
-
-        <h1 id="home-title" className="text-[2.9rem] font-extrabold leading-[1.02] tracking-tighter sm:text-6xl md:text-7xl lg:text-8xl">
-          {MOTTO.split(' ').map((word, index) => (
-            <span key={index} className="inline-block overflow-hidden pb-[0.1em] align-top">
-              <span data-word className="inline-block">
-                {word}
-              </span>
-              {index < MOTTO.split(' ').length - 1 ? ' ' : null}
+    <section id="hero" ref={scope} aria-labelledby="home-title">
+      <div className={`${FRAME} relative flow-root overflow-clip`}>
+        <div aria-hidden="true" className={`absolute inset-0 opacity-70 ${DOTS}`} />
+        <div data-intro className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pb-14 pt-16 text-center md:pt-20 md:[@media(max-height:800px)]:pb-10 md:[@media(max-height:800px)]:pt-10">
+          <Link
+            to="/products/tea-os/"
+            data-intro-after
+            className="group relative mb-10 inline-flex md:[@media(max-height:800px)]:mb-6 overflow-hidden rounded-full bg-gray-300 p-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute inset-[-200%] animate-[spin_4s_linear_infinite] motion-reduce:animate-none"
+              style={{ background: 'conic-gradient(from 0deg, transparent 70%, #000 100%)' }}
+            />
+            <span className="relative z-10 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 font-mono text-xs uppercase tracking-widest text-gray-600 transition-colors group-hover:text-black">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-black" />
+              Spear Tea OS is out now
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
             </span>
-          ))}
-        </h1>
+          </Link>
 
-        <p data-intro-after className="mt-8 max-w-2xl text-lg leading-relaxed text-gray-600 md:text-xl">
-          {COMPANY.name} builds and runs its own software. Each product is made for the industry it serves, and every one of them is ours.
-        </p>
-        <div data-intro-after className="mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
-          <a className={BUTTON_DARK} href="#products">
-            See our products
-          </a>
-          <a className={BUTTON_LIGHT} href="#people">
-            Meet the founders
-          </a>
-        </div>
-      </div>
-      <ProductWall />
-    </section>
-  );
-}
-
-// Real screens from everything we have built, drifting past in two rows. Each picture is made
-// at the exact heights it is shown at (public/wall/<id>-h<height>.webp), so the browser never
-// has to shrink a large screenshot on the fly: shrinking it while it moves is what shimmers.
-const WALL = [
-  [
-    { id: 'tccos-command', ratio: 454 / 224, name: 'TCC OS', what: 'Command centre' },
-    { id: 'tea-home', ratio: 101 / 218, name: 'Spear Tea OS', what: 'Open tabs', phone: true },
-    { id: 'tccos-rota', ratio: 457 / 224, name: 'TCC OS', what: 'Master rota' },
-    { id: 'salon-warehouse', ratio: 496 / 224, name: 'Bespoke Salon', what: 'Retail stock' },
-    { id: 'tea-close', ratio: 101 / 218, name: 'Spear Tea OS', what: 'Closing a tab', phone: true },
-  ],
-  [
-    { id: 'tccos-transport', ratio: 456 / 224, name: 'TCC OS', what: 'Staff transport' },
-    { id: 'bakery-notifications', ratio: 472 / 224, name: 'BakeryOS', what: 'Shift alerts' },
-    { id: 'tea-tab', ratio: 101 / 218, name: 'Spear Tea OS', what: 'A tab', phone: true },
-    { id: 'tccos-hierarchy', ratio: 454 / 224, name: 'TCC OS', what: 'Organisation chart' },
-    { id: 'salon-services', ratio: 493 / 224, name: 'Bespoke Salon', what: 'Treatments' },
-  ],
-];
-
-const WALL_HEIGHTS = [144, 224, 288, 448];
-
-function WallTile({ tile, hidden }) {
-  // A phone sits inside a 3 px frame, so its picture is 6 px shorter than the tile.
-  const inner = (height) => (tile.phone ? height - 6 : height);
-  const widthAt = (height) => Math.round(inner(height) * tile.ratio);
-  return (
-    <figure className="m-0 flex shrink-0 flex-col gap-2" aria-hidden={hidden || undefined}>
-      <span
-        className={`block h-[var(--h)] overflow-hidden bg-white/5 [--h:9rem] md:[--h:14rem] ${tile.phone ? 'rounded-[1.25rem] border-[3px] border-white/20' : 'rounded-md outline outline-1 -outline-offset-1 outline-white/15'}`}
-        style={{ width: tile.phone ? `calc((var(--h) - 6px) * ${tile.ratio} + 6px)` : `calc(var(--h) * ${tile.ratio})` }}
-      >
-        <img
-          src={`/wall/${tile.id}-h224.webp`}
-          srcSet={WALL_HEIGHTS.map((height) => `/wall/${tile.id}-h${height}.webp ${widthAt(height)}w`).join(', ')}
-          sizes={`(min-width: 768px) ${widthAt(224)}px, ${widthAt(144)}px`}
-          alt=""
-          width={widthAt(224)}
-          height={inner(224)}
-          loading="lazy"
-          decoding="async"
-          className="block h-full w-full object-cover object-left-top [backface-visibility:hidden]"
-        />
-      </span>
-      <figcaption className="font-mono text-[10px] uppercase tracking-widest text-gray-500">
-        <span className="text-gray-300">{tile.name}</span> · {tile.what}
-      </figcaption>
-    </figure>
-  );
-}
-
-function ProductWall() {
-  const scope = useRef(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION, () => {
-        const rows = gsap.utils.toArray('[data-row]');
-        const tweens = rows.map((row, index) =>
-          gsap.fromTo(row, { xPercent: index ? -50 : 0 }, { xPercent: index ? 0 : -50, duration: 70 + index * 12, ease: 'none', repeat: -1 }),
-        );
-        // Slow right down while someone is looking at a screen.
-        const slow = () => tweens.forEach((tween) => gsap.to(tween, { timeScale: 0.15, duration: 0.6 }));
-        const resume = () => tweens.forEach((tween) => gsap.to(tween, { timeScale: 1, duration: 0.6 }));
-        scope.current.addEventListener('pointerenter', slow);
-        scope.current.addEventListener('pointerleave', resume);
-        return () => {
-          scope.current?.removeEventListener('pointerenter', slow);
-          scope.current?.removeEventListener('pointerleave', resume);
-        };
-      });
-      return () => mm.revert();
-    },
-    { scope },
-  );
-
-  return (
-    <div ref={scope} className="relative overflow-hidden border-t border-gray-300 bg-black py-10 md:py-14" role="region" aria-label="Screens from our products">
-      <div className="flex flex-col gap-6 md:gap-8">
-        {WALL.map((row, rowIndex) => (
-          <div key={rowIndex} data-row className="flex w-max gap-4 pr-4 [will-change:transform] md:gap-6 md:pr-6">
-            {[...row, ...row].map((tile, index) => (
-              <WallTile key={index} tile={tile} hidden={index >= row.length} />
+          <h1 id="home-title" className="text-balance text-[2.9rem] font-extrabold leading-[1.02] tracking-tighter sm:text-6xl md:text-7xl lg:text-8xl lg:[@media(max-height:800px)]:text-7xl">
+            {MOTTO.split(' ').map((word, index) => (
+              <span key={index} className="inline-block overflow-hidden pb-[0.1em] align-top">
+                <span data-word className="inline-block">
+                  {word}
+                </span>
+                {index < MOTTO.split(' ').length - 1 ? ' ' : null}
+              </span>
             ))}
+          </h1>
+
+          <p data-intro-after className="mt-8 max-w-2xl md:[@media(max-height:800px)]:mt-5 text-lg leading-relaxed text-gray-600 md:text-xl">
+            {COMPANY.name} builds and runs its own software. Each product is made for the industry it serves, and every one of them is ours.
+          </p>
+          <div data-intro-after className="mt-10 flex md:[@media(max-height:800px)]:mt-7 w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
+            <a className={BUTTON_DARK} href="#products">
+              See our products
+            </a>
+            <a className={BUTTON_LIGHT} href="#people">
+              Meet the founders
+            </a>
           </div>
-        ))}
+        </div>
+        <HeroDevices />
       </div>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-black to-transparent md:w-40" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-black to-transparent md:w-40" />
-    </div>
+    </section>
   );
 }
 
@@ -255,9 +164,9 @@ function ProductVisual({ product, play = true }) {
   if (product.preview === 'tccos') return <TccosFilm play={play} />;
   if (product.slug === 'tea-os') {
     return (
-      <span className="flex items-end justify-center gap-3 md:gap-5">
+      <span className="flex items-center justify-center md:items-end md:gap-5">
         {product.shots.map((shot, index) => (
-          <Phone key={shot.src} shot={shot} className={`w-[30%] max-w-[210px] ${index === 1 ? 'mb-8' : ''}`} />
+          <Phone key={shot.src} shot={shot} className={index === 1 ? 'relative z-10 w-[46%] max-w-[210px] md:mb-8 md:w-[30%]' : `w-[38%] max-w-[210px] md:mx-0 md:w-[30%] ${index ? '-ml-[11%]' : '-mr-[11%]'}`} />
         ))}
       </span>
     );

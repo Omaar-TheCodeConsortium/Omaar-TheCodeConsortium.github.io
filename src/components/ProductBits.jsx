@@ -1,4 +1,5 @@
 import Fill from './Fill.jsx';
+import PhoneFrame from './PhoneFrame.jsx';
 
 export const LABEL = 'font-mono text-xs uppercase tracking-widest text-gray-500';
 
@@ -33,20 +34,12 @@ export function ModuleList({ modules }) {
   );
 }
 
-// A phone screen from the real app, in a plain black frame.
+// A phone screen from the real app, in a phone that keeps its shape at any size.
 export function Phone({ shot, eager = false, className = '' }) {
   return (
-    <span className={`block overflow-hidden rounded-[2rem] border-[6px] border-black bg-black shadow-[0_24px_48px_-24px_rgba(0,0,0,0.45)] ${className}`}>
-      <img
-        src={shot.src}
-        alt={shot.alt}
-        width={shot.width}
-        height={shot.height}
-        loading={eager ? 'eager' : 'lazy'}
-        decoding="async"
-        className="block h-auto w-full rounded-[1.6rem]"
-      />
-    </span>
+    <PhoneFrame bar={shot.bar} foot={shot.foot} className={className}>
+      <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={eager ? 'eager' : 'lazy'} decoding="async" className="block h-auto w-full" />
+    </PhoneFrame>
   );
 }
 

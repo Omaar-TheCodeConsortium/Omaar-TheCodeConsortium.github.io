@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import '@fontsource-variable/manrope';
@@ -618,8 +618,18 @@ const SHOTS = {
   housekeeping: { x: 60, y: 108, w: 520 },
 };
 const FULL = { x: 0, y: 0, w: W };
+// The same shots for a landscape screen: the small desktop in the home page's opening on phones.
+const WIDE_SHOTS = {
+  logo: { x: 170, y: 111, w: 700 },
+  toast: { x: 400, y: 0, w: 640 },
+  calendar: { x: 40, y: 62, w: 660 },
+  menu: { x: 64, y: 40, w: 660 },
+  ticket: { x: 400, y: 262, w: 640 },
+  folio: { x: 380, y: 150, w: 660 },
+  housekeeping: { x: 60, y: 108, w: 660 },
+};
 
-function build(root, phone, onTime) {
+function build(root, phone, onTime, shots = SHOTS) {
   const q = (name) => root.querySelector(`[data-sp="${name}"]`);
   const canvas = root.querySelector('[data-canvas]');
   const cursor = q('cursor');
@@ -670,9 +680,9 @@ function build(root, phone, onTime) {
   const card = [q('wordmark'), q('tagline')];
   tl.fromTo(card, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2, ease: 'power1.in' }, 0);
   tl.fromTo(q('intro-bg'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.5, ease: 'power1.out' }, 0.2);
-  if (phone) tl.set(canvas, { '--cx': SHOTS.toast.x, '--cy': SHOTS.toast.y, '--cw': SHOTS.toast.w }, 0.2);
+  if (phone) tl.set(canvas, { '--cx': shots.toast.x, '--cy': shots.toast.y, '--cw': shots.toast.w }, 0.2);
   tl.fromTo(q('toast'), { autoAlpha: 0, y: -18 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'back.out(1.4)', immediateRender: false }, 0.7);
-  cam(SHOTS.calendar, 2.3);
+  cam(shots.calendar, 2.3);
   wash('row204', 2.9);
   tl.fromTo(q('new-stay'), { autoAlpha: 0, scaleX: 0.15 }, { autoAlpha: 1, scaleX: 1, duration: 0.8, ease: 'power3.out', immediateRender: false }, 3.0);
   swap('let0', 'let1', 3.4);
@@ -683,7 +693,7 @@ function build(root, phone, onTime) {
   const t1 = 6.2;
   tl.addLabel('s1', t1);
   changeScene(0, 1, t1);
-  cam(SHOTS.menu, t1, 0.9);
+  cam(shots.menu, t1, 0.9);
   tl.set(cursor, { x: () => spot('ticket', 0.2, 0.9).x - 300, y: () => spot('ticket', 0.2, 0.9).y }, t1);
   tl.to(cursor, { autoAlpha: 1, duration: 0.3 }, t1 + 0.8);
   ORDER.forEach((dish, i) => {
@@ -694,7 +704,7 @@ function build(root, phone, onTime) {
     swap(`total${i}`, `total${i + 1}`, at + 0.9);
   });
   const t1b = t1 + 1.0 + ORDER.length * 1.15;
-  cam(SHOTS.ticket, t1b - 0.1);
+  cam(shots.ticket, t1b - 0.1);
   move('charge', t1b, 0.5, 0.5);
   click('charge', t1b + 0.85);
   swap('charge', 'posted', t1b + 0.95);
@@ -705,7 +715,7 @@ function build(root, phone, onTime) {
   const t2 = t1b + 2.6;
   tl.addLabel('s2', t2);
   changeScene(1, 2, t2);
-  cam(SHOTS.folio, t2, 0.9);
+  cam(shots.folio, t2, 0.9);
   tl.fromTo(q('folio-new'), { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: 'power3.out', immediateRender: false }, t2 + 1.1);
   wash('folio-new', t2 + 1.2);
   swap('bal0', 'bal1', t2 + 1.4);
@@ -716,7 +726,7 @@ function build(root, phone, onTime) {
   swap('settle', 'paid', t2 + 3.05);
   swap('open', 'settled', t2 + 3.15);
   tl.to(cursor, { autoAlpha: 0, duration: 0.3 }, t2 + 3.6);
-  cam(SHOTS.housekeeping, t2 + 3.6);
+  cam(shots.housekeeping, t2 + 3.6);
   show('hk', t2 + 4.2, { y: 0, x: 0, scale: 1 });
   tl.fromTo(q('rail-dot'), { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'back.out(2)', immediateRender: false }, t2 + 4.4);
   tl.addLabel('s2hold', t2 + 4.8);
@@ -725,7 +735,7 @@ function build(root, phone, onTime) {
   tl.set(q('wordmark'), { x: 0, y: 0, scale: 1, autoAlpha: 0 }, end);
   tl.set(q('tagline'), { y: 0, autoAlpha: 0 }, end);
   tl.fromTo(q('intro-bg'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: 'power1.in', immediateRender: false }, end);
-  if (phone) tl.set(canvas, { '--cx': SHOTS.logo.x, '--cy': SHOTS.logo.y, '--cw': SHOTS.logo.w }, end + 0.5);
+  if (phone) tl.set(canvas, { '--cx': shots.logo.x, '--cy': shots.logo.y, '--cw': shots.logo.w }, end + 0.5);
   tl.fromTo(card, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, stagger: 0.08, ease: 'power1.out', immediateRender: false }, end + 0.55);
   tl.set({}, {}, end + 2.2);
   if (!phone) tl.set(canvas, FULL_VARS, 0);
@@ -780,7 +790,9 @@ function buildIntro(root, phone, done, onComplete) {
   return tl;
 }
 
-export default function SpearPreview({ className = '' }) {
+// `bare` is the film alone, for a screen drawn around it: no controls or opening. It plays while
+// `live`, and calls onDone at the end of each scene, resting there until it is live again.
+export default function SpearPreview({ className = '', bare = false, live = false, onProgress, onDone }) {
   const root = useRef(null);
   const box = useRef(null);
   const film = useRef(null);
@@ -789,7 +801,8 @@ export default function SpearPreview({ className = '' }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
-  const state = useRef({ active: 0, visible: false, seen: false, introDone: false, paused: false, still: false });
+  const state = useRef({ active: 0, visible: false, seen: false, introDone: bare, paused: false, still: false, live: !bare });
+  const calls = useRef({});
 
   // Scale the drawing to the width it is given.
   useLayoutEffect(() => {
@@ -802,7 +815,7 @@ export default function SpearPreview({ className = '' }) {
     return () => observer.disconnect();
   }, []);
 
-  const sync = () => {
+  const sync = useCallback(() => {
     const tl = film.current;
     if (!tl) return;
     const { visible, seen, introDone, paused: held, still: frozen } = state.current;
@@ -811,8 +824,12 @@ export default function SpearPreview({ className = '' }) {
       intro.current.paused(held || !visible || !seen);
       return;
     }
-    tl.paused(held || frozen || !visible);
-  };
+    tl.paused(held || frozen || (bare ? !state.current.live : !visible));
+  }, [bare]);
+
+  useEffect(() => {
+    calls.current = { onProgress, onDone };
+  }, [onProgress, onDone]);
 
   useGSAP(
     () => {
@@ -825,18 +842,37 @@ export default function SpearPreview({ className = '' }) {
           const p = i < index ? 1 : i > index ? 0 : (t - starts[i]) / (starts[i + 1] - starts[i]);
           bar.style.transform = `scaleX(${Math.min(1, Math.max(0, p))})`;
         });
+        if (bare) {
+          if (index !== state.current.active) {
+            state.current.active = index;
+            tl.pause();
+            calls.current.onDone?.();
+          } else calls.current.onProgress?.((t - starts[index]) / (starts[index + 1] - starts[index]));
+          return;
+        }
         if (index !== state.current.active) {
           state.current.active = index;
           setActive(index);
         }
       };
       const mm = gsap.matchMedia();
-      mm.add({ phone: PHONE, desktop: `not all and ${PHONE}`, reduce: '(prefers-reduced-motion: reduce)' }, (context) => {
+      const small = bare ? '(max-width: 767px)' : PHONE;
+      mm.add({ phone: small, desktop: `not all and ${small}`, reduce: '(prefers-reduced-motion: reduce)' }, (context) => {
         const { phone, reduce } = context.conditions;
-        const tl = build(root.current, phone, onTime);
+        const tl = build(root.current, phone, onTime, bare ? WIDE_SHOTS : SHOTS);
         film.current = tl;
         state.current.still = reduce;
         setStill(reduce);
+        if (bare) {
+          // Rest on the wordmark until the first turn.
+          if (phone) gsap.set(root.current.querySelector('[data-canvas]'), shotVars(WIDE_SHOTS.logo));
+          state.current.active = 0;
+          if (reduce) tl.seek('s0hold');
+          sync();
+          return () => {
+            film.current = null;
+          };
+        }
         if (reduce) state.current.introDone = true;
         intro.current = buildIntro(root.current, phone, state.current.introDone, () => {
           state.current.introDone = true;
@@ -857,6 +893,12 @@ export default function SpearPreview({ className = '' }) {
     { scope: root },
   );
 
+  useEffect(() => {
+    if (!bare) return;
+    state.current.live = live;
+    sync();
+  }, [bare, live, sync]);
+
   // Play only while on screen.
   useLayoutEffect(() => {
     // The opening waits until a third of the preview is in view, so a quick scroll still catches it.
@@ -870,7 +912,7 @@ export default function SpearPreview({ className = '' }) {
     );
     observer.observe(box.current);
     return () => observer.disconnect();
-  }, []);
+  }, [sync]);
 
   const toggle = () => {
     state.current.paused = !state.current.paused;
@@ -885,13 +927,15 @@ export default function SpearPreview({ className = '' }) {
     else tl.seek(`s${index}`, false);
   };
 
+  const label = 'Spear OS at work: a Booking.com booking lands on the room calendar, the guest’s dinner at the bistro is charged to her room, and at checkout it is already on her bill.';
+
   return (
     <div ref={root} className={`w-full ${className}`}>
       <div
         ref={box}
         role="img"
-        aria-label="Spear OS at work: a Booking.com booking lands on the room calendar, the guest’s dinner at the bistro is charged to her room, and at checkout it is already on her bill."
-        className="relative aspect-[1040/680] w-full overflow-hidden rounded-xl bg-[#ede5d4] shadow-[0_30px_60px_-30px_rgba(34,27,22,0.45)] ring-1 ring-black/10 max-sm:aspect-[1/1.1]"
+        aria-label={label}
+        className={`relative aspect-[1040/680] w-full overflow-hidden bg-[#ede5d4] ${bare ? '' : 'rounded-xl shadow-[0_30px_60px_-30px_rgba(34,27,22,0.45)] ring-1 ring-black/10 max-sm:aspect-[1/1.1]'}`}
       >
         <div
           data-canvas=""
@@ -911,7 +955,7 @@ export default function SpearPreview({ className = '' }) {
         </div>
       </div>
 
-      <FilmControls scenes={SCENES} active={active} paused={paused} still={still} bars={bars} onToggle={toggle} onJump={jump} />
+      {bare ? null : <FilmControls scenes={SCENES} active={active} paused={paused} still={still} bars={bars} onToggle={toggle} onJump={jump} />}
     </div>
   );
 }

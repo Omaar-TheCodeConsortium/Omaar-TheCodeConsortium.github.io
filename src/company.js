@@ -131,9 +131,9 @@ export const PRODUCTS = [
       { what: 'First shop using it', when: null },
     ],
     shots: [
-      { src: '/products/tea-os-home.webp', alt: 'Spear Tea OS: the open tabs, with tonight’s takings at the top', width: 436, height: 940 },
-      { src: '/products/tea-os-tab.webp', alt: 'Spear Tea OS: one customer’s tab, with the menu as a grid of buttons', width: 372, height: 804 },
-      { src: '/products/tea-os-close.webp', alt: 'Spear Tea OS: closing a tab of Rs 1,950, paid in cash', width: 426, height: 922 },
+      { src: '/products/tea-os-home.webp', alt: 'Spear Tea OS: the open tabs, with tonight’s takings at the top', width: 434, height: 940, bar: '#f5f2ea', foot: '#ffffff' },
+      { src: '/products/tea-os-tab.webp', alt: 'Spear Tea OS: one customer’s tab, with the menu as a grid of buttons', width: 363, height: 801, bar: '#fefefe', foot: '#f5f2ea' },
+      { src: '/products/tea-os-close.webp', alt: 'Spear Tea OS: closing a tab of Rs 1,950, paid in cash', width: 426, height: 918, bar: '#9a9a9c', foot: '#ffffff' },
     ],
   },
   {

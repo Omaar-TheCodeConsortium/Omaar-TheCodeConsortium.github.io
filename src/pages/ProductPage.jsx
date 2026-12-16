@@ -66,7 +66,7 @@ export default function ProductPage({ slug }) {
               <TccosFilm className="max-w-3xl" />
             ) : phones ? (
               product.shots.map((shot, index) => (
-                <Phone key={shot.src} shot={shot} eager className={`w-1/3 max-w-[230px] ${index === 1 ? 'mb-12' : '-mb-6'}`} />
+                <Phone key={shot.src} shot={shot} eager className={index === 1 ? 'relative z-10 w-[48%] max-w-[230px] md:mb-12 md:w-1/3' : `w-[40%] max-w-[230px] -mb-6 md:mx-0 md:w-1/3 ${index ? '-ml-[15%]' : '-mr-[15%]'}`} />
               ))
             ) : (
               <Screen shot={product.shots[0]} label={`${product.name} screenshot from the pilot build`} />

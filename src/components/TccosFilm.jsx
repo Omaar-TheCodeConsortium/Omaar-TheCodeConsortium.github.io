@@ -19,7 +19,9 @@ const PHONE_QUERY = '(max-width: 639px)';
 
 const still = (index, phone) => `/wall/tccos-film-${index + 1}${phone ? '-phone' : ''}.webp`;
 
-export default function TccosFilm({ className = '', play = true }) {
+// `bare` is the film alone, for a screen drawn around it: no controls, always the wide layout. It plays
+// while `play` is true, calls onDone when a scene ends, and rests there until it plays again.
+export default function TccosFilm({ className = '', play = true, bare = false, onProgress, onDone }) {
   const box = useRef(null);
   const frame = useRef(null);
   const bars = useRef([]);
@@ -28,13 +30,25 @@ export default function TccosFilm({ className = '', play = true }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
-  const state = useRef({ visible: false, paused: false, play, ready: false });
+  const state = useRef({ visible: false, paused: false, play, ready: false, scene: null });
+  const calls = useRef({});
 
   const tell = useCallback((message) => frame.current?.contentWindow?.postMessage({ to: 'tccos-demo', ...message }, window.location.origin), []);
   const sync = useCallback(() => {
     const s = state.current;
-    if (s.ready) tell({ type: s.visible && s.play && !s.paused ? 'play' : 'pause' });
-  }, [tell]);
+    if (s.ready) tell({ type: (bare || s.visible) && s.play && !s.paused ? 'play' : 'pause' });
+  }, [tell, bare]);
+
+  useEffect(() => {
+    calls.current = { onProgress, onDone };
+  }, [onProgress, onDone]);
+
+  // Give up the turn if the app is still loading after a few seconds, rather than hold up the others.
+  useEffect(() => {
+    if (!bare || !play || ready) return undefined;
+    const timer = setTimeout(() => calls.current.onDone?.(), 6000);
+    return () => clearTimeout(timer);
+  }, [bare, play, ready]);
 
   useEffect(() => {
     state.current.play = play;
@@ -46,17 +60,19 @@ export default function TccosFilm({ className = '', play = true }) {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const phone = window.matchMedia(PHONE_QUERY);
     let near = false;
+    let wait;
     const choose = () => {
       setReduced(motion.matches);
       state.current.ready = false;
       setReady(false);
-      setSize(near && !motion.matches ? (phone.matches ? PHONE : WIDE) : null);
+      setSize(near && !motion.matches ? (phone.matches && !bare ? PHONE : WIDE) : null);
     };
     const load = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       near = true;
       load.disconnect();
-      choose();
+      // At the top of the home page, let the page itself finish loading first.
+      wait = setTimeout(choose, bare ? 2000 : 0);
     }, { rootMargin: '400px' });
     const watch = new IntersectionObserver(([entry]) => {
       state.current.visible = entry.intersectionRatio >= 0.3;
@@ -67,12 +83,13 @@ export default function TccosFilm({ className = '', play = true }) {
     motion.addEventListener('change', choose);
     phone.addEventListener('change', choose);
     return () => {
+      clearTimeout(wait);
       load.disconnect();
       watch.disconnect();
       motion.removeEventListener('change', choose);
       phone.removeEventListener('change', choose);
     };
-  }, [sync]);
+  }, [sync, bare]);
 
   // The camera: which part of the app fills the box.
   useLayoutEffect(() => {
@@ -97,10 +114,16 @@ export default function TccosFilm({ className = '', play = true }) {
         sync();
       }
       if (type === 'scene') {
+        if (bare && state.current.scene !== null && state.current.scene !== index) {
+          tell({ type: 'pause' });
+          calls.current.onDone?.();
+        }
+        state.current.scene = index;
         setReady(true);
         setActive(index);
         bars.current.forEach((bar, i) => bar && (bar.style.transform = `scaleX(${i < index ? 1 : 0})`));
       }
+      if (type === 'progress' && bare) calls.current.onProgress?.(p);
       if (type === 'progress' && bars.current[index]) bars.current[index].style.transform = `scaleX(${p})`;
       // On phones the app's own layout is already close up, so the camera stays still.
       if (type === 'camera' && size === WIDE) gsap.to(shot, { x, y, w: Math.min(size.w, w), duration: seconds, ease: 'power2.inOut', overwrite: true, onUpdate: draw });
@@ -111,7 +134,7 @@ export default function TccosFilm({ className = '', play = true }) {
       resize.disconnect();
       gsap.killTweensOf(shot);
     };
-  }, [size, sync]);
+  }, [size, sync, tell, bare]);
 
   const toggle = () => {
     state.current.paused = !state.current.paused;
@@ -132,7 +155,7 @@ export default function TccosFilm({ className = '', play = true }) {
         ref={box}
         role="img"
         aria-label="TCC OS at work, with sample data: a manager approves two days of leave, finds cover on the rota, plans eleven staff pick-ups into three vans, and opens a finished payslip."
-        className="relative aspect-[1040/680] w-full overflow-hidden rounded-xl bg-[#f8fafc] shadow-[0_30px_60px_-30px_rgba(15,23,42,0.45)] ring-1 ring-black/10 max-sm:aspect-[1/1.1]"
+        className={`relative aspect-[1040/680] w-full overflow-hidden bg-[#f8fafc] ${bare ? '' : 'rounded-xl shadow-[0_30px_60px_-30px_rgba(15,23,42,0.45)] ring-1 ring-black/10 max-sm:aspect-[1/1.1]'}`}
       >
         {size ? (
           <iframe
@@ -149,11 +172,11 @@ export default function TccosFilm({ className = '', play = true }) {
           />
         ) : null}
         <picture className={`absolute inset-0 transition-opacity duration-500 ${ready ? 'opacity-0' : ''}`}>
-          <source media={PHONE_QUERY} srcSet={still(reduced ? active : 0, true)} />
+          {bare ? null : <source media={PHONE_QUERY} srcSet={still(reduced ? active : 0, true)} />}
           <img src={still(reduced ? active : 0, false)} alt="" width="1360" height="889" loading="lazy" className="h-full w-full object-cover object-top" />
         </picture>
       </div>
-      <FilmControls scenes={SCENES} active={active} paused={paused} still={reduced} bars={bars} onToggle={toggle} onJump={jump} />
+      {bare ? null : <FilmControls scenes={SCENES} active={active} paused={paused} still={reduced} bars={bars} onToggle={toggle} onJump={jump} />}
     </div>
   );
 }

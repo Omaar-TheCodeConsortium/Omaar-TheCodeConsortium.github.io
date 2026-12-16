@@ -1,6 +1,7 @@
 // Pause button, one button per scene with its progress bar, and the line describing the scene on screen.
+// `named` keeps the names on small screens too.
 // `bars` is a ref holding an array; the film moves those elements directly.
-export default function FilmControls({ scenes, active, paused, still, bars, onToggle, onJump }) {
+export default function FilmControls({ scenes, active, paused, still, bars, onToggle, onJump, named = false }) {
   return (
     <>
       <div className="mt-4 flex items-stretch gap-2">
@@ -29,7 +30,7 @@ export default function FilmControls({ scenes, active, paused, still, bars, onTo
                 type="button"
                 onClick={() => onJump(i)}
                 aria-current={active === i ? 'step' : undefined}
-                className={`group relative flex h-full min-h-11 w-full flex-col justify-center overflow-hidden border-t-2 pt-2 text-left font-mono text-[11px] uppercase leading-tight tracking-widest transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
+                className={`group relative flex h-full min-h-11 w-full flex-col justify-center border-t-2 pt-2 text-left font-mono text-[11px] uppercase leading-tight tracking-widest transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
                   active === i ? 'border-gray-300 text-black' : 'border-gray-300 text-gray-500 hover:text-black'
                 }`}
               >
@@ -42,7 +43,7 @@ export default function FilmControls({ scenes, active, paused, still, bars, onTo
                   style={{ transform: 'scaleX(0)' }}
                 />
                 <span>
-                  {String(i + 1).padStart(2, '0')} <span className="max-sm:sr-only">{scene.title}</span>
+                  {String(i + 1).padStart(2, '0')} <span className={named ? 'max-sm:block' : 'max-sm:sr-only'}>{scene.title}</span>
                 </span>
               </button>
             </li>
@@ -50,7 +51,7 @@ export default function FilmControls({ scenes, active, paused, still, bars, onTo
         </ol>
       </div>
       <p className="mt-3 min-h-[3em] text-sm leading-relaxed text-gray-600">
-        <span className="font-semibold text-black sm:hidden">{scenes[active].title}. </span>
+        <span className="font-semibold text-black sm:hidden" hidden={named}>{scenes[active].title}. </span>
         {scenes[active].line}
       </p>
     </>
