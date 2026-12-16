@@ -1,0 +1,15 @@
+# Read by Cloudflare when it serves the site (see hosting/). File names in /assets/ change with their contents.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/demo/tccos/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# The workers.dev copy is for checking only.
+https://:project.:account.workers.dev/*
+  X-Robots-Tag: noindex
