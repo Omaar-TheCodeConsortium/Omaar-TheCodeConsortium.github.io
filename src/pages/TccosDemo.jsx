@@ -3,17 +3,24 @@ import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { BUTTON_DARK, LABEL, TEXT_LINK } from '../components/ProductBits.jsx';
+import TccosWorkflows from '../components/TccosWorkflows.jsx';
 
 const FRAME = 'max-w-screen-2xl mx-auto w-full border-l border-r border-gray-300 bg-white';
 
 // The places in the app worth opening first, and something to try in each.
 const PLACES = [
+  { path: '/recruitment', name: 'Recruitment', try: 'Press Add Applicant, choose a sample CV and watch the form fill in.' },
+  { path: '/kpi', name: 'Performance', try: 'Compare results on one chart, or open the AI Analyst and ask who handled the most calls.' },
   { path: '/time/approvals', name: 'Leave approvals', try: 'Approve Dilini’s request, then open the rota: her days are marked as leave.' },
   { path: '/time/rota', name: 'Master rota', try: 'Change anyone’s shift and save. Pick another client to see their team.' },
   { path: '/transport', name: 'Staff transport', try: 'Press Auto-Cluster to sort eleven pick-ups into three vans, then click a trip to see its stops.' },
   { path: '/payroll/reports', name: 'Payslips', try: 'Choose a name to open that month’s payslip. The compensation grid is where the figures come from.' },
+  { path: '/accounting', name: 'Finance reports', try: 'Press Generate Ledger for the month’s EPF, ETF and tax, and the cost of each client’s team.' },
+  { path: '/inventory/items', name: 'Equipment', try: 'Issue a headset to someone, then open its profile to see who has had it.' },
+  { path: '/it-desk', name: 'IT help desk', try: 'Claim the headset ticket, reply to it and mark it solved.' },
+  { path: '/utilities/id-studio', name: 'Staff card studio', try: 'Change the colours and publish, then print cards for the whole team.' },
   { path: '/personnel/hierarchy', name: 'Organisation chart', try: 'Drag a line from one manager to another person to move them to a new team.' },
-  { path: '/employees', name: 'Staff records', try: 'Open a profile for their documents, job history and bank details.' },
+  { path: '/employees/14', name: 'Staff records', try: 'One person’s documents, job history and disciplinary notes, on one page.' },
 ];
 
 // The product's own front end, running in the page with sample data (built by tools/tccos-demo).
@@ -38,8 +45,8 @@ export default function TccosDemo() {
   }, []);
 
   const tell = (message) => frame.current?.contentWindow?.postMessage({ to: 'tccos-demo', ...message }, window.location.origin);
-  const open = (place) => {
-    tell({ type: 'go', path: place.path });
+  const open = (to) => {
+    tell({ type: 'go', path: to });
     app.current.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
@@ -70,38 +77,40 @@ export default function TccosDemo() {
           </div>
         </section>
 
-        <section aria-labelledby="try-title" className={`${FRAME} grid grid-cols-1 border-b border-gray-300 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]`}>
-          <div className="flex flex-col gap-6 border-b border-gray-300 p-6 md:p-16 lg:border-b-0 lg:border-r">
-            <h2 id="try-title" className="text-4xl font-bold tracking-tight md:text-5xl">
-              Six things to try
+        <section aria-labelledby="try-title" className={`${FRAME} border-b border-gray-300`}>
+          <div className="grid gap-x-16 gap-y-6 p-6 md:p-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
+            <h2 id="try-title" className="text-balance text-4xl font-bold tracking-tight md:text-6xl">
+              Twelve things to try
             </h2>
-            <p className="max-w-md text-gray-600 md:text-lg">
-              You are signed in as an HR manager. Press a name and the demo above opens on that screen. TCC OS is still being built, so some screens are left out here.
-            </p>
-            <p>
+            <div className="flex flex-col items-start gap-6">
+              <p className="max-w-md text-gray-600 md:text-lg">
+                You are signed in as an HR manager who can see everything. Press a name and the demo above opens on that screen. The menu on its left has the rest.
+              </p>
               <Link className={BUTTON_DARK} to="/#contact">
                 Talk to us about TCC OS
               </Link>
-            </p>
+            </div>
           </div>
-          <ul>
+          <ul className="-mb-px grid border-t border-gray-300 sm:grid-cols-2 lg:grid-cols-3">
             {PLACES.map((place) => (
-              <li key={place.path} className="border-b border-gray-300 last:border-b-0">
+              <li key={place.path} className="border-b border-gray-300 sm:max-lg:odd:border-r lg:[&:not(:nth-child(3n))]:border-r">
                 <button
                   type="button"
-                  onClick={() => open(place)}
-                  className="group grid w-full grid-cols-1 gap-x-8 gap-y-1 p-6 text-left transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-black md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:px-12 md:py-8"
+                  onClick={() => open(place.path)}
+                  className="group flex h-full w-full flex-col gap-2 p-6 text-left transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-black md:px-8 md:py-9"
                 >
                   <span className="text-xl font-bold tracking-tight">
                     {place.name} <span aria-hidden="true" className="inline-block transition-transform group-hover:-translate-y-0.5">↑</span>
-                    {path === place.path ? <span className={`${LABEL} block pt-1`}>Open now</span> : null}
                   </span>
                   <span className="text-gray-600">{place.try}</span>
+                  {path === place.path ? <span className={LABEL}>Open now</span> : null}
                 </button>
               </li>
             ))}
           </ul>
         </section>
+
+        <TccosWorkflows open={open} frameClass={FRAME} />
       </main>
       <Footer />
     </div>

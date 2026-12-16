@@ -36,9 +36,8 @@ const edit = (file, changes) => {
   writeFileSync(path, text);
 };
 
-// Screens that are in the demo. Everything else is left out of the build altogether.
-const PAGES = ['Layout', 'Dashboard', 'EmployeeList', 'EmployeeProfile', 'AddEmployee', 'ClientManagement', 'StatutoryHolidays', 'ShiftManager', 'TimeAttendanceHub', 'MasterRota', 'LeaveManagement', 'LeaveApprovalDashboard', 'AttendanceUpload', 'AttendanceReconciliation', 'AttendanceReports', 'PayrollHub', 'CompensationGrid', 'GlobalSettings', 'RunPayroll', 'PayslipsDashboard', 'LoanDashboard', 'MyLeaves', 'MyPayslips', 'HierarchyBlueprint', 'TransportDashboard', 'FleetManagement'];
-const HIDDEN = ['/my-cv', '/accounting', '/utilities', '/utilities/id-studio', '/admin', '/admin/addons', '/my-transport', '/driver-pwa', '/transport/settings'];
+// Screens with nothing to show in a demo. Everything else in the product is in.
+const OUT = ['Login', 'ForgotPassword', 'ResetPassword'];
 
 edit('App.tsx', [
   ['BrowserRouter as Router', 'MemoryRouter as Router'],
@@ -46,8 +45,7 @@ edit('App.tsx', [
   ["import { AuthProvider }", "import DemoBridge from './demo/bridge';\nimport { AuthProvider }"],
   [/^import (\w+) from '(\.\/(?:pages|components)\/\w+)';.*$/gm, (line, name, path) =>
     name === 'ProtectedRoute' || name === 'AddonGatekeeper' || name === 'Layout' ? line
-      : PAGES.includes(name) ? `const ${name} = lazy(() => import('${path}')) as any;` : `const ${name} = (() => <Navigate to="/" replace />) as any;`],
-  [/^const (\w+) = safeLazy\(\(\) => import\('[^']+'\)\);.*$/gm, (line, name) => (PAGES.includes(name) ? line : `const ${name} = (() => <Navigate to="/" replace />) as any;`)],
+      : OUT.includes(name) ? `const ${name} = (() => <Navigate to="/" replace />) as any;` : `const ${name} = lazy(() => import('${path}')) as any;`],
 ]);
 // The lazy() calls above are used before React is imported lower down, so move that import to the top.
 const appPath = join(work, 'src/App.tsx');
@@ -58,15 +56,7 @@ writeFileSync(appPath, appText);
 edit('components/Layout.tsx', [
   // The film has the side menu folded, to give the screens more room.
   [/window\.innerWidth < 1280/g, "window.innerWidth < 1280 || window.location.search.includes('film')"],
-  ['const visibleItems = group.items.filter(item => {', `const visibleItems = group.items.filter(item => {\n        if (${JSON.stringify(HIDDEN)}.includes(item.href)) return false;`],
 ]);
-// Links to screens that are left out.
-const GONE = [...HIDDEN, '/account', '/my-tickets', '/recruitment', '/offboarding', '/utilities/id-generator', '/utilities/cv'];
-edit('components/Layout.tsx', [
-  [/<button\s+onClick=\{\(\) => navigate\('\/account'\)\}/, "<button hidden style={{ display: 'none' }} onClick={() => navigate('/account')}"],
-  [/<button\s+onClick=\{\(\) => navigate\('\/my-tickets'\)\}/, "<button hidden style={{ display: 'none' }} onClick={() => navigate('/my-tickets')}"],
-]);
-edit('components/SearchPalette.tsx', [['const localActions = ACTIONS.filter(a => {', `const localActions = ACTIONS.filter(a => {\n      if (${JSON.stringify(GONE)}.includes(a.url)) return false;`]]);
 edit('context/AuthContext.tsx', [["window.location.href = '/login'", 'window.location.reload()']]);
 edit('components/ProtectedRoute.tsx', [["window.location.href = '/'", 'window.location.reload()']]);
 edit('index.css', [[/^@import url\(['"]https:\/\/fonts\.googleapis[^\n]*$/m, '']]); // fonts are served from this site instead
@@ -83,10 +73,61 @@ edit('config/companyProfile.ts', [
   [/addressLine2: "[^"]+"/, 'addressLine2: "Colombo"'],
   [/phone: "[^"]+"/, 'phone: "+94 00 000 0000"'],
   [/phoneSecondary: "[^"]+"/, 'phoneSecondary: "+94 00 000 0000"'],
+  [/website: "[^"]+"/, 'website: "www.example.com"'],
+  [/websiteUrl: "[^"]+"/, 'websiteUrl: "https://www.example.com"'],
   [/email: "[^"]+"/, 'email: "hr@example.com"'],
   [/hrManagerName: "[^"]+"/, 'hrManagerName: "Nadeesha Fernando"'],
   [/hrManagerTitle: "[^"]+"/, 'hrManagerTitle: "HR Manager"'],
 ]);
+
+// The CV reader and the data questions are simulated, so do not name the service the product would use.
+edit('pages/RecruitmentPipeline.tsx', [
+  ['Analyzing CV with NVIDIA NIM...', 'Reading the CV'],
+  ['Extracting Identity & Experience Data', 'Simulated in this demo'],
+  [/<Input type="file" accept="\.pdf,\.doc,\.docx" onChange=\{handleCvChange\}[^>]*\/>/, '<SampleCvs onPick={handleCvChange} disabled={isParsing} />'],
+  ['CV Document', 'CV (choose a sample)'],
+  [/<a href=\{`\$\{window\.location\.origin\}(\/kiosk\/\$\{selectedDossier\.kioskToken\})`\} target="_blank" rel="noreferrer"( className="flex-1")>([\s\S]*?)<\/a>/, '<Link to={`$1`}$2>$3</Link>'],
+  ['`${API_BASE}/uploads/${selectedDossier.cvPath}`', 'cvLink(selectedDossier.cvPath)'],
+  ["import { Link } from 'react-router-dom';", "import { Link } from 'react-router-dom';\nimport SampleCvs from '../demo/samples';\nimport { cvLink } from '../demo/cvs';"],
+]);
+edit('pages/CvGenerator.tsx', [
+  ['Analyzing CV with NVIDIA NIM...', 'Reading the CV'],
+  ['Extracting Experience & Formatting Dossier', 'Simulated in this demo'],
+  ['onClick={() => fileInputRef.current?.click()}', 'onClick={() => handleAiUpload(pick(0))}'],
+  ["import { Link } from 'react-router-dom';", "import { Link } from 'react-router-dom';\nimport { pick } from '../demo/samples';"],
+]);
+edit('addons/kpi/KpiDashboard.tsx', [
+  ['Powered by NVIDIA NIM. Ask anything about the KPI ledger.', 'Ask about the sample team in plain English. Answers are simulated in this demo.'],
+  ['Who has the highest outbound calls this month?', 'Who handled the most calls this month?'],
+  [/ target="_blank"/g, ''],
+  // Open on a team that has results, rather than an empty page.
+  ['if (clients.length === 1 && !selectedClient) setSelectedClient(clients[0].id.toString());', "if (clients.length && !selectedClient) setSelectedClient('2');"],
+  ['if (departments.length === 1 && !selectedDepartment)', 'if (departments.length && !selectedDepartment)'],
+  ['if (selectedClient) setSelectedDepartment(\'\'); }, [selectedClient]', 'setSelectedPlotMetrics([]); if (selectedClient) setSelectedDepartment(departments[0]?.id?.toString() ?? \'\'); }, [selectedClient, departments[0]?.id]'],
+  // The product's prompts have gaps to fill in. Fill them, so each one works with a press.
+  ['top 5 employees for [Metric Name] this month', 'top 5 employees for Calls Handled this month'],
+  ['average [Metric Name] across', 'average Calls Handled across'],
+  ['How many [Metric Name] did the [Department Name] department', 'How many Chats Handled did the Live Chat department'],
+  ['performing agent for [Metric Name]', 'performing agent for Issues Solved'],
+  ["[Employee Name]'s KPIs", "Dilini's KPIs"],
+]);
+edit('addons/id-studio/IdStudio.tsx', [
+  ["firstName: 'Sarah', lastName: 'Connor', fullName: 'Sarah Connor'", "firstName: 'Dilini', lastName: 'Rathnayake', fullName: 'Dilini Rathnayake'"],
+  ['198512345V', 'SAMPLE-009'], ['+1 555-0198 (Jane)', '+94 00 111 0009'], [/SARAH <br\/> CONNOR/g, 'DILINI <br/> RATHNAYAKE'],
+]);
+// The add-on store: only the four add-ons that are built.
+edit('pages/AddonManager.tsx', [
+  [/const premiumAddons = \[[\s\S]*?\n {2}\];/, 'const premiumAddons: any[] = [];'],
+  [/<h2 [^>]*>Premium Ecosystem Expansions<\/h2>/, ''],
+]);
+edit('pages/UtilitiesHub.tsx', [[/<Card(?=[\s>])(?:(?!<Card[\s>])[\s\S])*?Birthday Automation[\s\S]*?<\/Card>/, '']]);
+for (const file of ['pages/RecruitmentPipeline.tsx', 'pages/EmployeeProfile.tsx']) edit(file, [['<strong>Commercial Bank</strong>', '<strong>Sample Bank</strong>']]);
+// An old working name for the product.
+for (const file of readdirSync(join(work, 'src'), { recursive: true }).filter((f) => /\.tsx?$/.test(f) && !f.startsWith('demo'))) {
+  const path = join(work, 'src', file);
+  const text = readFileSync(path, 'utf8');
+  if (/CCMS|ccms/.test(text)) writeFileSync(path, text.replace(/CCMS HRIS/g, 'TCC OS').replace(/CCMS/g, 'TCC OS').replace(/admin@ccms\.local/g, 'name@example.com').replace(/ccms/g, 'tccos'));
+}
 
 const run = (command, args) => execFileSync(command, args, { cwd: work, stdio: 'inherit' });
 if (!existsSync(join(work, 'node_modules/gsap'))) {
@@ -97,7 +138,7 @@ rmSync(out, { recursive: true, force: true });
 run('npx', ['vite', 'build', '--outDir', out, '--emptyOutDir']);
 
 // Nothing from the real system may end up in the public build.
-const FORBIDDEN = [/fonts\.googleapis/, /api\.thecodeconsortium\.com/, /localhost:3000/, /AIza[0-9A-Za-z_-]{20,}/, /Omaar/, /BEGIN [A-Z ]*PRIVATE KEY/];
+const FORBIDDEN = [/fonts\.googleapis/, /api\.thecodeconsortium\.com/, /localhost:3000/, /AIza[0-9A-Za-z_-]{20,}/, /Omaar/, /CCMS/i, /NVIDIA/i, /Llama/, /BEGIN [A-Z ]*PRIVATE KEY/];
 for (const file of readdirSync(out, { recursive: true, withFileTypes: true })) {
   if (!file.isFile() || !/\.(js|css|html)$/.test(file.name)) continue;
   const text = readFileSync(join(file.parentPath, file.name), 'utf8');

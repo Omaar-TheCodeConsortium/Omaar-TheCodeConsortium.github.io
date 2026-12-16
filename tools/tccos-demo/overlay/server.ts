@@ -5,6 +5,7 @@ import {
   CLIENTS, COMPONENTS, DRIVERS, HOLIDAYS, HQ, ROLES, SHIFTS, VEHICLES,
   makeEmployees, makeLeaves, payOf, today, type Employee,
 } from './data';
+import { moduleData, moduleRoutes } from './modules';
 
 export const ME = 4; // Nadeesha Fernando, HR Manager
 
@@ -43,6 +44,7 @@ export function resetData() {
     requests: transportRequests(employees),
     trips: [] as Any[],
     nextTrip: 41,
+    transport: { id: 1, homeBaseLat: HQ.lat, homeBaseLng: HQ.lng, maxRadiusKm: 20, transportPolicy: 'TWO_WAY', isActive: true },
     loans: loans(employees),
     advances: [advance(1, employees[10], 15000), advance(2, employees[15], 20000)],
     components: COMPONENTS.map((c) => ({ ...c })),
@@ -57,11 +59,23 @@ export function resetData() {
     ],
     notifications: [
       note(1, 'LEAVE', 'Leave request', 'Dilini Rathnayake asked for 2 days of annual leave.', '/time/approvals', 3),
+      note(4, 'RECRUITMENT', 'New applicant', 'Kavindi Jayawardena applied for Support Agent.', '/recruitment', 4),
       note(2, 'TRANSPORT', 'Transport bookings', 'New pick-ups are waiting to be planned into trips.', '/transport', 5),
       note(3, 'PAYROLL', 'Payroll', 'This month’s payslips are ready to check.', '/payroll/reports', 26, true),
     ],
     nextId: 9000,
   };
+  Object.assign(db, moduleData(employees, { name, seeded, me: ME }));
+  // The film starts with no trips. Visitors get one evening run, so the driver's screen has something on it.
+  if (!window.location.search.includes('film')) {
+    const late = [15, 18, 11].map((id, i) => {
+      const e = employees[id - 1];
+      return { id: 290 + i, employeeId: id, employee: name(e), status: 'PENDING', direction: 'DROP', isOvertime: true, customDepartureTime: '20:00', shift: null, locationLat: e.home.lat, locationLng: e.home.lng, locationAddress: e.home.name, requestDate: today().toISODate() };
+    });
+    db.requests.push(...late);
+    db.nextTrip = 40;
+    makeTrip(late, db.vehicles[2], db.drivers[2]);
+  }
 }
 
 const name = (e: Employee) => ({ id: e.id, firstName: e.firstName, lastName: e.lastName, fullName: e.fullName, epfNo: e.epfNo, nicNumber: e.nicNumber, contactNumber: e.contactNumber, currentAddress: e.currentAddress });
@@ -231,8 +245,7 @@ const on: [string, RegExp, Handler][] = [];
 const route = (method: string, path: string, handler: Handler) =>
   on.push([method, new RegExp(`^${path.replace(/:[a-z]+/gi, '([^/]+)')}$`), handler]);
 
-route('GET', '/admin/addons/list', () => [{ id: 'TRANSPORT_MANAGER', name: 'Transport Manager', isActive: true }]);
-route('GET', '/admin/addons/status/:id', ({ p }) => ({ isActive: p[0] === 'TRANSPORT_MANAGER' }));
+moduleRoutes({ route, db: () => db, find, name, payslip, cycleOf, seeded, me: ME });
 
 route('GET', '/notifications', () => db.notifications);
 route('GET', '/notifications/unread-count', () => ({ count: db.notifications.filter((n: Any) => !n.isRead).length, unreadCount: db.notifications.filter((n: Any) => !n.isRead).length }));
@@ -464,8 +477,16 @@ route('POST', '/loan/:id/pause', ({ p, body }) => { const l = db.loans.find((x: 
 route('PATCH', '/loan/:id/status', ({ p, body }) => { db.loans.find((l: Any) => l.id === Number(p[0])).status = body.status; return {}; });
 
 const T = '/api/v1/transport';
-route('GET', `${T}/settings`, () => ({ id: 1, homeBaseLat: HQ.lat, homeBaseLng: HQ.lng, maxRadiusKm: 20, isActive: true }));
+route('GET', `${T}/settings`, () => ({ ...db.transport }));
+route('PUT', `${T}/settings`, ({ body }) => Object.assign(db.transport, body));
 route('GET', `${T}/requests`, () => db.requests);
+route('GET', `${T}/requests/my`, () => db.requests.filter((r: Any) => r.employeeId === ME).map((r: Any) => ({ ...r, trip: db.trips.find((t: Any) => t.id === r.tripId) ?? null })).reverse());
+route('POST', `${T}/requests`, ({ body }) => {
+  const e = find(ME);
+  const row = { customDepartureTime: null, isOvertime: false, ...body, id: db.nextId++, employeeId: ME, employee: name(e), status: 'PENDING', shift: db.shifts.find((s: Any) => s.id === e.shiftId), locationAddress: body.locationAddress || e.home.name };
+  db.requests.push(row);
+  return row;
+});
 route('POST', `${T}/requests/manual`, ({ body }) => {
   const e = find(body.employeeId);
   db.requests.push({ id: db.nextId++, employeeId: e.id, employee: name(e), status: 'PENDING', direction: body.direction, isOvertime: !!body.isOvertime, customDepartureTime: body.customDepartureTime, shift: db.shifts.find((s: Any) => s.id === e.shiftId), locationLat: e.home.lat, locationLng: e.home.lng, locationAddress: body.locationAddress || e.home.name });
@@ -502,7 +523,7 @@ export async function answer(input: RequestInfo | URL, init: RequestInit = {}) {
     const match = new RegExp(`^${verb}$`).test(method) && url.pathname.match(pattern);
     if (!match) continue;
     try {
-      return json(handler({ p: match.slice(1).map(decodeURIComponent), q: url.searchParams, body }));
+      return json(await handler({ p: match.slice(1).map(decodeURIComponent), q: url.searchParams, body }));
     } catch (error) {
       return json({ message: (error as Error).message }, 400);
     }

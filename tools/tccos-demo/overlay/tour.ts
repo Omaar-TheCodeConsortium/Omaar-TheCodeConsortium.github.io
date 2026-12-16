@@ -2,8 +2,11 @@
 // The page around it holds the camera and the controls, and hears about both by message.
 import { gsap } from 'gsap';
 import { app } from './bridge';
+import { CLIPS, tidy } from './clips';
 
-export const FILM = new URLSearchParams(window.location.search).has('film');
+const wanted = new URLSearchParams(window.location.search);
+export const FILM = wanted.has('film');
+const CLIP = CLIPS[wanted.get('film') ?? '']; // one of the short films, or none for the main one
 
 const say = (message: object) => window.parent.postMessage({ from: 'tccos-demo', ...message }, window.location.origin);
 class Cut extends Error {}
@@ -12,6 +15,7 @@ let run = 0;
 let cursor: HTMLElement;
 let ripple: HTMLElement;
 let ring: HTMLElement;
+let veil: HTMLElement;
 const at = { x: 900, y: 620 };
 
 // ---------------------------------------------------------------- Moves. Each stops dead if another scene has been asked for.
@@ -25,7 +29,7 @@ const scrollBox = (el: Element): Element => {
   return document.scrollingElement!;
 };
 
-type Stage = ReturnType<typeof stage>;
+export type Stage = ReturnType<typeof stage>;
 function stage(mine: number) {
   const play = (tween: gsap.core.Animation) => new Promise<void>((done) => { tween.eventCallback('onComplete', () => done()); }).then(() => guard(mine));
   const wait = (seconds: number) => play(gsap.to({}, { duration: seconds }));
@@ -48,8 +52,10 @@ function stage(mine: number) {
     camera(r.left + r.width / 2 + dx, r.top + r.height / 2 + dy, w, seconds);
   };
 
-  const bringInto = async (el: Element, where = 0.45) => {
-    const box = scrollBox(el);
+  // `page` scrolls the whole screen rather than the nearest list.
+  const bringInto = async (el: Element, where = 0.45, page = false) => {
+    let box = scrollBox(el);
+    if (page) for (let p: Element | null = box; p; p = p.parentElement) if (p.scrollHeight > p.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(p).overflowY)) box = p as typeof box;
     const r = el.getBoundingClientRect();
     const by = r.top + r.height / 2 - window.innerHeight * where;
     const to = Math.max(0, Math.min(box.scrollHeight - box.clientHeight, box.scrollTop + by));
@@ -89,7 +95,9 @@ function stage(mine: number) {
     gsap.set(ring, { left: r.left - 5, top: r.top - 5, width: r.width + 10, height: r.height + 10 });
     gsap.timeline().fromTo(ring, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' }).to(ring, { opacity: 0, duration: 0.4 }, seconds);
   };
-  return { play, wait, find, text, camera, wide, focusOn, bringInto, moveTo, press, click, highlight };
+  const step = (index: number) => say({ type: 'step', index });
+  const place = (x: number, y: number) => { at.x = x; at.y = y; gsap.set(cursor, { x, y }); };
+  return { step, place, play, wait, find, text, camera, wide, focusOn, bringInto, moveTo, press, click, highlight };
 }
 
 // ---------------------------------------------------------------- Scenes
@@ -189,7 +197,7 @@ async function pay(s: Stage) {
 }
 
 // Rough lengths, for the progress bars. The bar waits at the end if a scene runs over.
-const SCENES = [{ play: leave, length: 7.8 }, { play: rota, length: 10 }, { play: transport, length: 11 }, { play: pay, length: 11 }];
+const SCENES = CLIP ? [CLIP] : [{ play: leave, length: 7.8 }, { play: rota, length: 10 }, { play: transport, length: 11 }, { play: pay, length: 11 }];
 
 async function from(index: number) {
   run += 1;
@@ -201,10 +209,17 @@ async function from(index: number) {
     for (let i = index; ; i = (i + 1) % SCENES.length) {
       // The first scene starts a fresh week. Jumping ahead approves the leave the later scenes rely on.
       if (i === 0 || i === index) {
+        if (CLIP) {
+          // Start over from the first screen, behind a plain cover.
+          tidy();
+          gsap.set(cursor, { opacity: 0 });
+          app.go!('/');
+        }
         app.reset!();
         if (i > 0) await window.fetch('/leave/1/approve', { method: 'PATCH' });
         guard(mine);
       }
+      if (CLIP) { await s.wait(0.5); gsap.to(veil, { opacity: 0, duration: 0.5, delay: 0.5 }); }
       say({ type: 'scene', index: i });
       const bar = { p: 0 };
       const clock = gsap.to(bar, { p: 1, duration: SCENES[i].length, ease: 'none', onUpdate: () => say({ type: 'progress', index: i, p: bar.p }) });
@@ -215,6 +230,7 @@ async function from(index: number) {
       console.debug(`film: scene ${i} took ${(gsap.globalTimeline.time() - began).toFixed(1)}s`);
       clock.kill();
       say({ type: 'progress', index: i, p: 1 });
+      if (CLIP) { await s.play(gsap.to(veil, { opacity: 1, duration: 0.5 })); say({ type: 'done' }); }
     }
   } catch (error) {
     if (error instanceof Cut) return;
@@ -240,6 +256,8 @@ export function startTour() {
   cursor = add('demo-cursor', '<svg viewBox="0 0 34 34"><path d="M5 3l8.2 24.6 4.4-10.3 10.5-4.1z" fill="#0f172a" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>');
   ripple = add('demo-ripple');
   ring = add('demo-ring');
+  veil = add('demo-veil');
+  gsap.set(veil, { opacity: CLIP ? 1 : 0 });
   gsap.set(cursor, { x: at.x, y: at.y, transformOrigin: '5px 3px' });
 
   gsap.globalTimeline.pause();

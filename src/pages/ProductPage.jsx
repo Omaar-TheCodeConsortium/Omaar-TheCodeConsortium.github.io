@@ -78,6 +78,16 @@ export default function ProductPage({ slug }) {
 
         {product.modules.some((module) => module.group) ? (
           <ModuleMap product={product} frame={FRAME} />
+        ) : product.modules.length > 12 && product.modules.every((module) => module.status === 'built') ? (
+          <section aria-labelledby="does-title" className={FRAME}>
+            <div className="grid gap-x-16 gap-y-6 p-6 md:p-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
+              <h2 id="does-title" className="text-4xl font-bold tracking-tight md:text-5xl">
+                What it does
+              </h2>
+              <p className="max-w-md text-gray-600 md:text-lg">{product.modules.length} parts, all built, all sharing one set of staff records.</p>
+            </div>
+            <ModuleList modules={product.modules} wide />
+          </section>
         ) : (
           <section aria-labelledby="does-title" className={`${FRAME} grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]`}>
             <div className="border-b border-gray-300 p-6 md:border-b-0 md:border-r md:p-16">

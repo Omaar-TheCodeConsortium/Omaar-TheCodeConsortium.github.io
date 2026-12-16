@@ -13,6 +13,7 @@ export default defineConfig({
     alias: [
       { find: '@vis.gl/react-google-maps', replacement: demo('map.tsx') },
       { find: 'socket.io-client', replacement: demo('socket.ts') },
+      { find: '@zxing/library', replacement: demo('scanner.ts') },
       { find: /^.*\/MapRadiusCircle$/, replacement: demo('map.tsx') },
     ],
   },

@@ -154,19 +154,28 @@ export const PRODUCTS = [
     audience: 'BPOs, contact centres and other large companies that work in shifts.',
     pricing: null, // the page says to ask us
     modules: [
-      { name: 'People records', detail: 'Every employee, their documents and their place in the organisation.', status: 'built' },
-      { name: 'Rosters', detail: 'Shift patterns, rotations and the master rota.', status: 'built' },
+      { name: 'People records', detail: 'Every employee, their documents and job history, with a warning when something is missing.', status: 'built' },
+      { name: 'Rosters', detail: 'The master rota: who works when, for every team and client.', status: 'built' },
+      { name: 'Shift library and holidays', detail: 'Reusable shifts set in each client’s own time zone, and the public holiday calendar.', status: 'built' },
       { name: 'Leave and attendance', detail: 'Applications, approvals and biometric clock-ins.', status: 'built' },
       { name: 'Payroll', detail: 'Salaries, income tax, EPF and ETF, and statutory holidays.', status: 'built' },
+      { name: 'Finance reports', detail: 'EPF and ETF files, income tax and what each client’s team costs, taken from the payslips.', status: 'built' },
+      { name: 'Staff self-service', detail: 'Staff ask for leave, open their payslips, request an advance, book a lift and raise IT tickets.', status: 'built' },
       { name: 'Staff transport', detail: 'Routes and manifests for the vans that bring shifts in, with a screen for the driver’s phone.', status: 'built' },
       { name: 'Organisation chart', detail: 'Restructure teams by dragging the lines between people.', status: 'built' },
-      { name: 'Recruitment', detail: 'Applicants from first CV to signed offer, then straight into the staff list.', status: 'built' },
+      { name: 'Recruitment', detail: 'Applicants from first CV to job offer, with a lobby tablet where they fill in their own details.', status: 'built' },
+      { name: 'CV reader', detail: 'AI reads a CV and fills in the applicant’s details, skills and work history.', status: 'built' },
       { name: 'IT help desk', detail: 'Staff raise tickets, IT assigns and answers them, and response times are reported.', status: 'built' },
-      { name: 'Equipment and stock', detail: 'Laptops, headsets and supplies: who holds what, purchase orders and stock checks.', status: 'built' },
-      { name: 'Performance', detail: 'Targets and scores for each team, with a leaderboard for the office screen.', status: 'built' },
+      { name: 'Equipment and stock', detail: 'Laptops, headsets and supplies: who holds what, repairs, stock checks and what it is all worth.', status: 'built' },
+      { name: 'Purchasing', detail: 'Supplier quotes side by side, purchase orders, and checking deliveries in.', status: 'built' },
+      { name: 'Performance and trends', detail: 'Daily results checked by the team leader, up to four measures on one chart, and a leaderboard for the office screen.', status: 'built' },
+      { name: 'Ask your data', detail: 'Managers ask about performance in plain English, and AI answers with a table.', status: 'built' },
       { name: 'Staff loans', detail: 'Loans and advances, paid back out of each month’s salary.', status: 'built' },
-      { name: 'Leavers', detail: 'Exit steps, returned equipment and the final settlement.', status: 'built' },
-      { name: 'Letters and ID cards', detail: 'Official letters and printed staff cards, filled in from the employee’s record.', status: 'built' },
+      { name: 'Disciplinary records', detail: 'Verbal and written warnings, kept on the employee’s own file.', status: 'built' },
+      { name: 'Leavers', detail: 'Notice dates, returned equipment, the service letter and closing the account.', status: 'built' },
+      { name: 'Staff card studio', detail: 'Design the staff card once, then print everyone’s from their records.', status: 'built' },
+      { name: 'Letters and client CVs', detail: 'Offer and service letters, and staff profiles laid out to send to clients.', status: 'built' },
+      { name: 'Roles and audit log', detail: 'Eight ready-made roles decide who sees what, and key changes are recorded.', status: 'built' },
       { name: 'Client accounts', detail: 'Each client, its departments and the people assigned to it.', status: 'built' },
     ],
     milestones: [
@@ -205,7 +214,7 @@ export const LAB = [
 // Pages that hold a working demo, with the name each should go by.
 export const DEMO_PAGES = [
   ...LAB.map((item) => ({ path: item.path, name: item.name, line: item.line, kind: 'experiment' })),
-  { path: '/products/tccos/demo', name: 'TCC OS', line: 'TCC OS, the people system for companies that work in shifts. Approve leave, fix the rota, plan the staff vans and open a payslip.', kind: 'live demo' },
+  { path: '/products/tccos/demo', name: 'TCC OS', line: 'TCC OS, the people system for companies that work in shifts. Watch it read a CV, approve leave, plan the staff vans and open a payslip.', kind: 'live demo' },
 ];
 
 // The order in which the company's story has happened. The section stays off the home page until

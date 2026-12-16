@@ -17,7 +17,20 @@ export function Stage({ product }) {
   );
 }
 
-export function ModuleList({ modules }) {
+// `wide` is for long lists where every part has the same status: several columns, and the page states the status once.
+export function ModuleList({ modules, wide = false }) {
+  if (wide) {
+    return (
+      <ul className="-mb-px grid border-t border-gray-300 sm:grid-cols-2 lg:grid-cols-3">
+        {modules.map((module) => (
+          <li key={module.name} className="border-b border-gray-300 p-6 sm:max-lg:odd:border-r md:px-8 md:py-7 lg:[&:not(:nth-child(3n))]:border-r">
+            <strong className="block text-lg font-semibold tracking-tight">{module.name}</strong>
+            <span className="mt-1 block text-gray-600">{module.detail}</span>
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
     <ul className="border-t border-gray-300">
       {modules.map((module) => (
