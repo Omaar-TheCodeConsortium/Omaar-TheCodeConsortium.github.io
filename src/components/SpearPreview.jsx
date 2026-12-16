@@ -317,7 +317,7 @@ function TillScene() {
   return (
     <div data-sp="scene1" className="invisible absolute inset-0 opacity-0">
       <div className="absolute left-7 top-6">
-        <p className="text-[24px] font-semibold tracking-[-0.02em]">Azure Bistro</p>
+        <p className="text-[24px] font-semibold tracking-[-0.02em]">Marlowe Bistro</p>
         <p className="mt-0.5 text-[14px] text-[#5c4f44]">Evening service · 14 of 22 tables seated</p>
       </div>
       <ul className="absolute left-7 top-[96px] flex gap-2 text-[14px] font-semibold">
@@ -473,7 +473,7 @@ function DeskScene() {
         <div data-sp="folio-new" className="invisible -mx-2 grid grid-cols-[96px_1fr_auto] items-center rounded-lg border-b border-[rgba(199,154,69,0.16)] px-2 py-3 text-[15px] opacity-0">
           <span className="text-[#5c4f44]">Thu 4 Oct</span>
           <span className="leading-tight">
-            Azure Bistro · Table 5
+            Marlowe Bistro · Table 5
             <span className="block text-[12px] text-[#5c4f44]">From the restaurant till, 20:42</span>
           </span>
           <span className="tabular-nums">$82</span>
@@ -539,7 +539,7 @@ function Window() {
       <header data-sp="header" className="absolute left-16 right-0 top-0 flex h-14 items-center justify-between border-b border-[rgba(199,154,69,0.28)] bg-[#ede5d4]/70 px-6">
         <div className="leading-tight">
           <img data-sp="head-wordmark" src="/products/spear-wordmark.webp" alt="" width={1280} height={143} className="mb-1 block h-auto" style={{ width: HEAD_MARK_W }} />
-          <p className="text-[12px] text-[#5c4f44]">The Grand Azure Hotel &amp; Bistro</p>
+          <p className="text-[12px] text-[#5c4f44]">Marlowe Bay Hotel &amp; Bistro</p>
         </div>
         <div className="flex h-9 w-[300px] items-center gap-2 rounded-full border border-[rgba(199,154,69,0.28)] bg-[#f7f1e6] px-4 text-[13px] text-[#5c4f44]">
           <Icon size={15} className="text-[#7c5801]">

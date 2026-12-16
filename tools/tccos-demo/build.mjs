@@ -76,10 +76,10 @@ edit('utils/apiFetch.ts', [
   [/^const isLocal = .*$/m, ''],
 ]);
 edit('config/companyProfile.ts', [
-  [/name: "[^"]+"/, 'name: "Sample Company (Pvt) Ltd"'],
-  [/legalName: "[^"]+"/, 'legalName: "Sample Company (Pvt) Ltd"'],
+  [/name: "[^"]+"/, 'name: "Meridale Support (Pvt) Ltd"'],
+  [/legalName: "[^"]+"/, 'legalName: "Meridale Support (Pvt) Ltd"'],
   [/systemName: "[^"]+"/, 'systemName: "TCC OS"'],
-  [/addressLine1: "[^"]+"/, 'addressLine1: "1 Sample Street"'],
+  [/addressLine1: "[^"]+"/, 'addressLine1: "28 Lake Road"'],
   [/addressLine2: "[^"]+"/, 'addressLine2: "Colombo"'],
   [/phone: "[^"]+"/, 'phone: "+94 00 000 0000"'],
   [/phoneSecondary: "[^"]+"/, 'phoneSecondary: "+94 00 000 0000"'],
