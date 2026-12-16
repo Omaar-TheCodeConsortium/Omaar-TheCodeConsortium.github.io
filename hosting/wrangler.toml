@@ -5,6 +5,9 @@ compatibility_date = "2025-06-01"
 # Its own Cloudflare address, for checking a build. public/_headers keeps it out of search engines.
 workers_dev = true
 
+# The public address. Works while the www record in Cloudflare DNS is set to Proxied.
+routes = [{ pattern = "www.thecodeconsortium.com/*", zone_name = "thecodeconsortium.com" }]
+
 # Serves the built files and nothing else. There is no script, so requests are free and unlimited.
 [assets]
 directory = "../dist"

@@ -20,10 +20,13 @@ To go back to an earlier version: Cloudflare > Workers & Pages > tcc-website > D
 
 ## Switching the domain from GitHub Pages (once)
 
-Only the records for `www` and the bare domain change. Leave every MX and TXT record alone: they carry the email.
+Both Workers are already connected to their addresses by a route (`routes` in the two `wrangler.toml` files). A route only works while the DNS record is **Proxied**, so the switch is made in Cloudflare > thecodeconsortium.com > DNS > Records:
 
-1. Note the old records, in case of going back. `www`: CNAME `the-code-consortium.github.io`. Bare domain: A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-2. Add `routes = [{ pattern = "www.thecodeconsortium.com", custom_domain = true }]` to `hosting/wrangler.toml`, above `[assets]`, and publish.
-3. `cd worker && npx wrangler deploy --config ../hosting/apex/wrangler.toml`.
-4. Check the site, both addresses, the forms and email.
-5. On GitHub, in the landing-page repository: Settings > Pages, remove the custom domain and unpublish.
+1. Set the `www` CNAME record (`the-code-consortium.github.io`) to **Proxied**.
+2. Set the four A records of the bare domain (`185.199.108.153` to `185.199.111.153`) to **Proxied**.
+
+Leave every MX and TXT record alone: they carry the email. To go back to the old site, set the same five records to **DNS only**.
+
+Cloudflare refuses a Worker "custom domain" on an address that already has a record, which is why routes are used here.
+
+Once everything has worked for a week or two, unpublish the old copy on GitHub: landing-page repository > Settings > Pages.
