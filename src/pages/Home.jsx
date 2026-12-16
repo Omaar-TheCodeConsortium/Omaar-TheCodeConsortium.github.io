@@ -5,10 +5,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import Fill from '../components/Fill.jsx';
 import { BUTTON_DARK, BUTTON_LIGHT, ExternalLink, LABEL, Phone, Screen, Stage, TEXT_LINK } from '../components/ProductBits.jsx';
 import HeroDevices from '../components/HeroDevices.jsx';
 import SpearPreview from '../components/SpearPreview.jsx';
+import Silhouette from '../components/Silhouette.jsx';
 import TccosFilm from '../components/TccosFilm.jsx';
 import { COMPANY, FOUNDERS, FOUNDER_NOTE, LAB, PRODUCTS, TIMELINE } from '../company.js';
 import { LISTED } from '../concepts/registry.js';
@@ -25,13 +25,16 @@ const PAD = 'px-6 py-20 md:px-16 md:py-28';
 const H2 = 'text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl';
 const MOTION = '(prefers-reduced-motion: no-preference)';
 
+// The story so far is shown once every step in it has a date (see src/company.js).
+const SHOW_JOURNEY = TIMELINE.every((step) => step.when);
+
 const SECTIONS = [
   { id: 'hero', label: 'The Code Consortium' },
   { id: 'products', label: 'Products' },
   { id: 'approach', label: 'How we build' },
   { id: 'lab', label: 'Lab' },
   { id: 'concepts', label: 'Concept builds' },
-  { id: 'journey', label: 'So far' },
+  ...(SHOW_JOURNEY ? [{ id: 'journey', label: 'So far' }] : []),
   { id: 'people', label: 'People' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -175,15 +178,15 @@ function ProductVisual({ product, play = true }) {
     return (
       <span className="relative block pb-[12%] pr-[10%]">
         <span className="absolute bottom-0 right-0 w-[78%] opacity-90">
-          <Screen shot={product.shots[1]} label="" />
+          <Screen shot={product.shots[1]} />
         </span>
         <span className="relative block w-[90%]">
-          <Screen shot={product.shots[0]} label="" />
+          <Screen shot={product.shots[0]} />
         </span>
       </span>
     );
   }
-  return <Screen shot={product.shots[0]} label={`${product.name} screenshot from the pilot build`} />;
+  return <Screen shot={product.shots[0]} />;
 }
 
 function ProductLinks({ product }) {
@@ -371,8 +374,8 @@ function Lab() {
   return (
     <section id="lab" aria-labelledby="lab-title" className={FRAME}>
       <div className={`${PAD} border-b border-gray-300`}>
-        <Heading label="Lab" id="lab-title" title="Experiments, ready to deploy">
-          Ideas we built to test. Each one works, and we can set it up for a business that wants it.
+        <Heading label="Lab" id="lab-title" title="Experiments">
+          Ideas we built to test. Each one is a working demo with sample data, yours to try.
         </Heading>
       </div>
       <ul className="grid grid-cols-1 md:grid-cols-2">
@@ -386,7 +389,7 @@ function Lab() {
               </span>
               <span className={`${LABEL} flex items-center gap-2`}>
                 <span aria-hidden="true" className="h-2 w-2 rounded-full border border-black" />
-                Experiment · Ready to deploy
+                Lab demo
               </span>
               <h3 className="text-3xl font-bold tracking-tight md:text-4xl">{item.name}</h3>
               <span className="max-w-md text-gray-600">{item.line}</span>
@@ -493,7 +496,7 @@ function Journey() {
             <li key={step.what} className="flex gap-6 md:flex-col md:gap-0" data-reveal>
               <span className="hidden font-mono text-xs uppercase tracking-widest text-gray-500 md:mb-6 md:block md:h-5">
                 <span>
-                  <Fill value={step.when} label={index === TIMELINE.length - 1 ? 'What comes next' : 'Date'} />
+                  {step.when}
                 </span>
               </span>
               <span
@@ -502,7 +505,7 @@ function Journey() {
               />
               <span className="flex flex-col gap-1">
                 <span className="font-mono text-xs uppercase tracking-widest text-gray-500 md:hidden">
-                  <Fill value={step.when} label={index === TIMELINE.length - 1 ? 'What comes next' : 'Date'} />
+                  {step.when}
                 </span>
                 <strong className="text-lg font-semibold leading-snug md:text-xl">{step.what}</strong>
               </span>
@@ -516,16 +519,27 @@ function Journey() {
 
 // ---------------------------------------------------------------- People
 
-// The founders' portraits sit side by side as one strip (cropped to match by scripts/team-photos.mjs),
-// with each person's name, role and links underneath. On screens with a pointer they rest in black
-// and white; pointing at a founder lifts their portrait and details slightly and brings in the colour.
-const LIFT = 'transition-[transform,filter,box-shadow,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]';
+// The founders' portraits sit side by side as one strip, with each person's name, role and links
+// underneath. With a pointer, pointing at a founder lifts their portrait and details slightly and
+// brings in the colour. On a phone there is room for one founder at a time: each portrait carries a
+// first name, and tapping it opens that person's details below.
+const LIFT = 'transition-[transform,filter,box-shadow,color,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]';
+const founderId = (person) => `founder-${person.name.split(' ')[0].toLowerCase()}`;
 
-function FounderPortrait({ person, active, hold }) {
+function FounderPortrait({ person, active, hold, chosen, choose }) {
+  const picture = `block aspect-[3/4] h-auto w-full ${LIFT} ${chosen ? '' : 'max-sm:opacity-40'}`;
   return (
-    <div
+    <button
+      type="button"
+      onClick={choose}
       onPointerEnter={hold}
-      className={`relative ${LIFT} ${active ? 'z-10 motion-safe:scale-[1.04] shadow-[0_24px_48px_-16px_rgba(0,0,0,0.55)]' : 'z-0'}`}
+      onFocus={hold}
+      aria-pressed={chosen}
+      aria-controls={founderId(person)}
+      aria-label={`Show ${person.name}`}
+      className={`relative block w-full cursor-default text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black max-sm:cursor-pointer ${LIFT} ${
+        active ? 'sm:z-10 sm:motion-safe:scale-[1.04] sm:shadow-[0_24px_48px_-16px_rgba(0,0,0,0.55)]' : 'z-0'
+      }`}
     >
       {person.photo ? (
         <img
@@ -535,30 +549,30 @@ function FounderPortrait({ person, active, hold }) {
           height={800}
           loading="lazy"
           decoding="async"
-          className={`block aspect-[3/4] h-auto w-full object-cover ${LIFT} ${active ? '' : '[@media(hover:hover)]:grayscale'}`}
+          className={`${picture} object-cover ${active ? '' : '[@media(hover:hover)]:grayscale'}`}
         />
       ) : (
-        <span className={`flex aspect-[3/4] items-center justify-center border border-gray-300 font-mono text-xs uppercase tracking-widest ${DOTS}`}>
-          <Fill value={null} label="Portrait" />
-        </span>
+        <Silhouette className={picture} lit={active} />
       )}
-    </div>
+      <span
+        aria-hidden="true"
+        className={`mt-2 flex min-h-[36px] items-center justify-center border-b-2 text-sm transition-colors duration-300 sm:hidden ${
+          chosen ? 'border-black font-semibold text-black' : 'border-gray-200 text-gray-500'
+        }`}
+      >
+        {person.name.split(' ')[0]}
+      </span>
+    </button>
   );
 }
 
-function Founder({ person, index, active, hold }) {
+function Founder({ person, active, hold, chosen }) {
   return (
-    <li data-reveal onPointerEnter={hold} onFocus={hold}>
-      <div className={`flex h-full flex-col items-center gap-2 text-center ${LIFT} ${active ? 'motion-safe:scale-[1.03]' : ''}`}>
-        <h3 className="text-2xl font-bold tracking-tight">
-          <Fill value={person.name} label={`Founder ${index + 1}`} />
-        </h3>
-        <p className={LABEL}>
-          <Fill value={person.role} label="Role" />
-        </p>
-        <p className={`max-w-xs text-sm leading-relaxed ${LIFT} ${active ? 'text-gray-900' : 'text-gray-600'}`}>
-          <Fill value={person.bio} label="A line on their background" />
-        </p>
+    <li id={founderId(person)} data-reveal onPointerEnter={hold} onFocus={hold} className={chosen ? 'max-sm:animate-[founder-in_0.4s_cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none' : 'max-sm:hidden'}>
+      <div className={`flex h-full flex-col items-center gap-2 text-center ${LIFT} ${active ? 'sm:motion-safe:scale-[1.03]' : ''}`}>
+        <h3 className="text-2xl font-bold tracking-tight">{person.name}</h3>
+        <p className={LABEL}>{person.role}</p>
+        <p className={`max-w-xs text-sm leading-relaxed ${LIFT} ${active ? 'text-gray-900' : 'text-gray-600'}`}>{person.bio}</p>
         <p className="mt-auto flex flex-wrap justify-center gap-x-6 gap-y-2 pt-2">
           {person.linkedin ? (
             <ExternalLink className={TEXT_LINK} href={person.linkedin}>
@@ -570,7 +584,6 @@ function Founder({ person, index, active, hold }) {
               GitHub
             </ExternalLink>
           ) : null}
-          {person.linkedin || person.github ? null : <Fill value={null} label="LinkedIn or GitHub" />}
         </p>
       </div>
     </li>
@@ -580,6 +593,8 @@ function Founder({ person, index, active, hold }) {
 function People() {
   // The founder being pointed at, or focused by keyboard; null when the pointer leaves the group.
   const [active, setActive] = useState(null);
+  // The founder whose details are open on a phone, where there is room for one at a time.
+  const [chosen, setChosen] = useState(0);
 
   return (
     <section id="people" aria-labelledby="people-title" className={FRAME}>
@@ -597,21 +612,22 @@ function People() {
       >
         <div className="grid grid-cols-3 gap-3 sm:gap-6" data-reveal>
           {FOUNDERS.map((person, index) => (
-            <FounderPortrait key={person.name ?? index} person={person} active={active === index} hold={() => setActive(index)} />
+            <FounderPortrait key={person.name} person={person} active={active === index} hold={() => setActive(index)} chosen={chosen === index} choose={() => setChosen(index)} />
           ))}
         </div>
+        {FOUNDERS.some((person) => !person.photo) ? <p className={`${LABEL} mt-6 text-center`}>Photographs to follow</p> : null}
         <ul className="mt-8 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-6 md:mt-10">
           {FOUNDERS.map((person, index) => (
-            <Founder key={person.name ?? index} person={person} index={index} active={active === index} hold={() => setActive(index)} />
+            <Founder key={person.name} person={person} active={active === index} hold={() => setActive(index)} chosen={chosen === index} />
           ))}
         </ul>
       </div>
-      <figure className="m-0 border-t border-gray-300 px-6 py-16 md:px-16 md:py-24" data-reveal>
-        <blockquote className="max-w-4xl text-2xl font-semibold leading-snug tracking-tight md:text-4xl">
-          <Fill value={FOUNDER_NOTE ? `“${FOUNDER_NOTE}”` : null} label="A few sentences from the founders: why you started, and what you are building towards" />
-        </blockquote>
-        <figcaption className={`${LABEL} mt-8`}>The founders</figcaption>
-      </figure>
+      {FOUNDER_NOTE ? (
+        <figure className="m-0 border-t border-gray-300 px-6 py-16 md:px-16 md:py-24" data-reveal>
+          <blockquote className="max-w-4xl text-2xl font-semibold leading-snug tracking-tight md:text-4xl">“{FOUNDER_NOTE}”</blockquote>
+          <figcaption className={`${LABEL} mt-8`}>The founders</figcaption>
+        </figure>
+      ) : null}
       <div className="flex flex-col gap-4 border-t border-gray-300 bg-gray-50 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-16">
         <p className="max-w-xl text-gray-600">As the team grows, everyone who works on our products will be here.</p>
         <a className={TEXT_LINK} href="#contact">
@@ -662,10 +678,11 @@ function Contact() {
   };
 
   const facts = [
-    ['Registered as', <Fill key="legal" value={COMPANY.legalName} label="Company name" />],
-    ['Registration', <Fill key="reg" value={COMPANY.registration} label="Number" />],
-    ['Based in', <span key="city"><Fill value={COMPANY.city} label="City" />, {COMPANY.country}</span>],
-    ['Email', COMPANY.email ? <a key="mail" href={`mailto:${COMPANY.email}`} className="underline underline-offset-4">{COMPANY.email}</a> : <Fill key="mail" value={null} label="Address" />],
+    ['Registered as', COMPANY.legalName],
+    ['Registration', COMPANY.registration],
+    ['Founded', COMPANY.founded],
+    ['Based in', [COMPANY.city, COMPANY.country].filter(Boolean).join(', ')],
+    ['Email', <a key="mail" href={`mailto:${COMPANY.email}`} className="underline underline-offset-4">{COMPANY.email}</a>],
     [
       'Elsewhere',
       <span key="links" className="flex gap-4">
@@ -676,12 +693,10 @@ function Contact() {
           <ExternalLink className="underline decoration-gray-300 underline-offset-4 hover:decoration-black" href={COMPANY.linkedin}>
             LinkedIn
           </ExternalLink>
-        ) : (
-          <Fill value={null} label="LinkedIn" />
-        )}
+        ) : null}
       </span>,
     ],
-  ];
+  ].filter(([, value]) => value);
 
   return (
     <section id="contact" aria-labelledby="contact-title" className={FRAME}>
@@ -741,7 +756,7 @@ function Contact() {
               {status.state === 'sending' ? 'Sending…' : 'Send message'}
             </button>
             <p role="status" className="min-h-[1.5rem] text-sm">
-              {status.state === 'sent' ? <span className="font-mono text-xs uppercase tracking-widest">Sent. A copy is on its way to your inbox, and we’ll reply by email.</span> : null}
+              {status.state === 'sent' ? <span className="font-mono text-xs uppercase tracking-widest">Sent. We’ll reply by email within two working days.</span> : null}
               {status.state === 'failed' ? <span className="text-red-700">{status.error}</span> : null}
             </p>
           </form>
@@ -767,8 +782,12 @@ export default function Home() {
         <Gap />
         <Concepts />
         <Gap />
-        <Journey />
-        <Gap />
+        {SHOW_JOURNEY ? (
+          <>
+            <Journey />
+            <Gap />
+          </>
+        ) : null}
         <People />
         <Gap />
         <Contact />

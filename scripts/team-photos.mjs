@@ -1,3 +1,6 @@
+// NOT IN USE: these portraits were taken off the site in December 2026, because Google counts AI-generated
+// headshots against a site. Real photographs need no T-shirt print, only a trim to 600 × 800.
+//
 // Founder portraits: the three photos from the November 2026 shoot (photo-originals/team/<name>-2.jpg),
 // framed alike already, trimmed to 3:4 and given a faint TCC_ print on the T-shirt.
 // Colours are left as photographed apart from the print.

@@ -50,7 +50,7 @@ export const FIRM = ['Yes, the date is fixed', 'No, it’s flexible'];
 export const CURRENCIES = ['LKR', 'USD', 'GBP', 'EUR', 'AUD'];
 
 // Files we accept, matching worker/src/index.js.
-export const FILE_LIMITS = { count: 10, total: 20 * 1024 * 1024 };
+export const FILE_LIMITS = { count: 10, total: 12 * 1024 * 1024 };
 export const FILE_ACCEPT = '.png,.jpg,.jpeg,.webp,.gif,.heic,.heif,.pdf,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx';
 const FILE_TYPES = {
   png: 'image/png',

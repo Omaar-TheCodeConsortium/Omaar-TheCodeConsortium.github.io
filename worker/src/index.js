@@ -1,6 +1,6 @@
 // The Code Consortium forms: receives the contact form and the project brief from the website,
-// checks they came from a person, and emails them to the company with a copy to the sender.
-// Nothing is stored. Runs on Cloudflare Workers; email goes out through Resend.
+// checks they came from a person, and emails them to the company.
+// Nothing is stored. Runs on Cloudflare Workers, and email goes out through Cloudflare too.
 //
 // POST /contact  multipart form: name, email, topic, message
 // POST /brief    multipart form: brief (JSON), pdf (the brief as a PDF), files[] (attachments)
@@ -11,7 +11,7 @@ const LIMITS = {
   body: 30 * MB, // whole request
   pdf: 6 * MB,
   files: 10,
-  filesTotal: 20 * MB, // stays under the email size limit once encoded
+  filesTotal: 12 * MB, // with the PDF, stays under Cloudflare's 25 MB email limit once encoded
   text: 20000,
 };
 // A real person takes at least this long to fill in each form, in milliseconds.
@@ -108,8 +108,7 @@ async function contact(form, env) {
   await limitAddress(email, env);
 
   await send(env, {
-    to: [env.TO_EMAIL],
-    reply_to: email,
+    replyTo: email,
     subject: `Message from the website: ${topic} (${name})`,
     html: page([
       heading('New message from the website'),
@@ -118,17 +117,6 @@ async function contact(form, env) {
         ['Email', email],
         ['About', topic],
       ]),
-      paragraph(message),
-    ]),
-  });
-  await send(env, {
-    to: [email],
-    reply_to: env.TO_EMAIL,
-    subject: 'We have your message',
-    html: page([
-      heading(`Thank you, ${name}`),
-      paragraph('We have your message and will reply to this address, usually within two working days. Here is a copy of what you sent.'),
-      facts([['About', topic]]),
       paragraph(message),
     ]),
   });
@@ -158,21 +146,20 @@ async function brief(form, env) {
 
   const files = form.getAll('files').filter((file) => file instanceof File && file.size > 0);
   if (files.length > LIMITS.files) throw new Refusal(413, `Please attach at most ${LIMITS.files} files.`);
-  if (files.reduce((sum, file) => sum + file.size, 0) > LIMITS.filesTotal) throw new Refusal(413, 'The files add up to more than 20 MB. Share the large ones as a link instead.');
+  if (files.reduce((sum, file) => sum + file.size, 0) > LIMITS.filesTotal) throw new Refusal(413, 'The files add up to more than 12 MB. Share the large ones as a link instead.');
   for (const file of files) {
     if (!FILE_TYPES.has(file.type)) throw new Refusal(415, `${file.name} is a kind of file we can't accept. Send images, PDFs or office documents.`);
   }
 
-  const briefFile = { filename: `${reference}.pdf`, content: base64(pdfBytes) };
-  const attachments = [briefFile, { filename: `${reference}.json`, content: base64(new TextEncoder().encode(JSON.stringify(data, null, 2))) }];
-  for (const file of files) attachments.push({ filename: safeName(file.name), content: base64(new Uint8Array(await file.arrayBuffer())) });
+  const briefFile = { filename: `${reference}.pdf`, type: 'application/pdf', disposition: 'attachment', content: base64(pdfBytes) };
+  const attachments = [briefFile, { filename: `${reference}.json`, type: 'application/json', disposition: 'attachment', content: base64(new TextEncoder().encode(JSON.stringify(data, null, 2))) }];
+  for (const file of files) attachments.push({ filename: safeName(file.name), type: file.type, disposition: 'attachment', content: base64(new Uint8Array(await file.arrayBuffer())) });
 
   const business = clip(data?.contact?.business, 160);
   const KIND_NAMES = { website: 'website', shop: 'online shop', booking: 'bookings', system: 'business system', app: 'mobile app', other: 'something else' };
   const kinds = Array.isArray(data?.project?.kinds) ? data.project.kinds.map((kind) => KIND_NAMES[kind] ?? clip(kind, 60)).join(', ') : '';
   await send(env, {
-    to: [env.TO_EMAIL],
-    reply_to: email,
+    replyTo: email,
     subject: `Project brief ${reference}: ${business || name}${kinds ? ` (${kinds})` : ''}`,
     html: page([
       heading(`Project brief ${reference}`),
@@ -189,21 +176,10 @@ async function brief(form, env) {
     ]),
     attachments,
   });
-  await send(env, {
-    to: [email],
-    reply_to: env.TO_EMAIL,
-    subject: `Your project brief ${reference}`,
-    html: page([
-      heading(`Thank you, ${name}`),
-      paragraph(`We have your project brief, reference ${reference}. A copy is attached. We read every brief and will reply to this address within three working days, either with questions or to arrange a call.`),
-      paragraph('If anything changes in the meantime, reply to this email.'),
-    ]),
-    attachments: [briefFile],
-  });
   return { reference };
 }
 
-// One address may send a couple of forms a minute, so the copy email can't be used to flood a stranger.
+// One address may send a couple of forms a minute, so nobody can flood our inbox under one name.
 async function limitAddress(email, env) {
   if (!env.LIMITER) return;
   const { success } = await env.LIMITER.limit({ key: `to:${email.toLowerCase()}` });
@@ -249,16 +225,13 @@ const facts = (rows) =>
 const page = (parts) =>
   `<div style="max-width:560px;margin:0 auto;padding:32px 24px;background:#fff"><p style="font-family:Menlo,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 24px;color:#000">The Code Consortium</p>${parts.join('')}<p style="${FONT}font-size:12px;color:#6b7280;margin:32px 0 0;border-top:1px solid #e5e7eb;padding-top:16px">The Code Consortium · thecodeconsortium.com</p></div>`;
 
+// Goes out through Cloudflare's own email service. On the free plan it only delivers to addresses
+// verified in our Cloudflare account, so it can write to us but not to the person who sent the form.
 async function send(env, message) {
-  const email = { from: env.FROM_EMAIL, ...message };
+  const email = { from: { email: env.FROM_EMAIL, name: 'TCC website' }, to: env.TO_EMAIL, ...message };
   if (env.DRY_RUN === '1') {
-    console.log(JSON.stringify({ dryRun: true, to: email.to, reply_to: email.reply_to, subject: email.subject, attachments: (email.attachments ?? []).map((file) => `${file.filename} (${Math.round((file.content.length * 3) / 4 / 1024)} KB)`) }));
+    console.log(JSON.stringify({ dryRun: true, to: email.to, replyTo: email.replyTo, subject: email.subject, attachments: (email.attachments ?? []).map((file) => `${file.filename} (${Math.round((file.content.length * 3) / 4 / 1024)} KB)`) }));
     return;
   }
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(email),
-  });
-  if (!response.ok) throw new Error(`Resend refused the email: ${response.status} ${await response.text()}`);
+  await env.EMAIL.send(email);
 }

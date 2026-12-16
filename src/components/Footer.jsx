@@ -8,8 +8,8 @@ const LINKS = [
   { label: 'Lab', to: '/lab/' },
   { label: 'Concept builds', to: '/concepts/' },
   { label: 'GitHub', href: COMPANY.github },
-  { label: 'Privacy', to: '/privacy' },
-  { label: 'Terms', to: '/terms' },
+  { label: 'Privacy', to: '/privacy/' },
+  { label: 'Terms', to: '/terms/' },
 ];
 
 export default function Footer({ isDarkTheme = false, theme = "" }) {

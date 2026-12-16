@@ -1,30 +1,32 @@
 // Facts about the company, its people and its products, kept in one place.
 //
-// A value left as null shows on the page as a marked gap, such as "[City]", so the preview
-// can be reviewed before every fact is in. A production build stops while any gap is left
-// (see scripts/prerender.mjs), so a gap can never go live.
+// A value left as null is left off the page, along with its label or section, and appears by
+// itself once it is filled in. Everything left out is listed in docs/after-launch.md, and each
+// build says how many items are still open there, so that nothing is forgotten.
 
 export const COMPANY = {
   name: 'The Code Consortium',
-  legalName: null, // as registered, e.g. "The Code Consortium (Private) Limited"
+  legalName: null, // as registered; registration is planned for January 2027
   registration: null, // company registration number
-  founded: null, // year, e.g. 2024
-  city: null,
+  founded: 'July 2026',
+  foundedIso: '2026-07',
+  city: 'Kandy',
   country: 'Sri Lanka',
   email: 'contact@thecodeconsortium.com',
   github: 'https://github.com/The-Code-Consortium',
-  linkedin: null, // the company's LinkedIn page, if it has one
+  linkedin: 'https://www.linkedin.com/company/the-code-consortium',
 };
 
 // Each founder needs a public profile link: programmes check the team against outside sources.
-// photo is a path under public/, cropped 4:5 from photo-originals/team/.
+// photo is a path under public/, 600 × 800. null shows a silhouette until there is a real photograph:
+// AI-generated portraits must not go back on the site (see docs/after-launch.md).
 export const FOUNDERS = [
   {
     name: 'Bhagya Ekanayake',
     role: 'Co-founder and Chief Executive Officer',
     github: 'https://github.com/poornabhagya',
     linkedin: 'https://www.linkedin.com/in/bhagyaekanayake/',
-    photo: '/team/bhagya.webp',
+    photo: null,
     bio: 'Bhagya leads company vision and technical direction at The Code Consortium and oversees its product development and cloud architecture. His background is in full-stack software engineering and cloud systems.',
   },
   {
@@ -32,7 +34,7 @@ export const FOUNDERS = [
     role: 'Co-founder and Chief Operating Officer',
     github: 'https://github.com/Omaar-TheCodeConsortium',
     linkedin: 'https://www.linkedin.com/in/omaar-fazey-b7504726a',
-    photo: '/team/omaar.webp',
+    photo: null,
     bio: 'Omaar leads operations and sales at The Code Consortium and oversees its backend development. His background is in sales and business intelligence.',
   },
   {
@@ -40,7 +42,7 @@ export const FOUNDERS = [
     role: 'Co-founder and Chief Financial Officer',
     github: 'https://github.com/ManukaYashan',
     linkedin: 'https://www.linkedin.com/in/manukayashan/',
-    photo: '/team/manuka.webp',
+    photo: null,
     bio: 'Manuka oversees financial planning and business strategy at The Code Consortium while contributing to frontend development and product design. His background is in frontend engineering, UI/UX design, and modern web technologies.',
   },
 ];
@@ -48,7 +50,7 @@ export const FOUNDERS = [
 // Why we are building Spear, in the founders' own words. Three to five sentences.
 export const FOUNDER_NOTE = null;
 
-// status: 'built', 'building' or 'planned'. null shows as a gap.
+// A module's status is 'built', 'building' or 'planned'. Without one, the page shows none.
 export const PRODUCTS = [
   {
     slug: 'spear-os',
@@ -58,38 +60,38 @@ export const PRODUCTS = [
     path: '/products/spear-os/',
     site: 'https://spear-os.com/',
     siteLabel: 'spear-os.com',
-    stage: 'Built',
-    stageNote: 'Going live with its first customer',
+    stage: 'In development',
+    stageNote: 'Launch planned for February 2027',
     live: false,
     line: 'One system for running a hotel and its restaurant.',
     summary:
       'Spear OS runs the rooms, the restaurant, the kitchen, the guests and the staff of a hotel in one system. Bookings from every channel land on one calendar, dinner is charged straight to the room, and a stay and everything charged to it end up on one bill.',
     audience: 'Boutique hotels, B&Bs, hostels and resorts, and the restaurants, cafés and bars inside them or on their own.',
-    pricing: 'A monthly subscription per property, in three packages: Restaurant, Hotel, or both in one. Hosting, updates and support included.',
+    pricing: 'A monthly subscription per property, in three packages: Restaurant, Hotel, or both in one.',
     modules: [
-      { group: 'Hotel', name: 'Hotel PMS', detail: 'Rooms, reservations and the guest folio in one record.', status: 'built' },
-      { group: 'Hotel', name: 'Booking engine', detail: 'Commission-free bookings on the hotel’s own website.', status: 'built' },
-      { group: 'Hotel', name: 'Channel manager', detail: 'Booking.com, Expedia, Agoda and Airbnb kept in step, to prevent double bookings.', status: 'built' },
-      { group: 'Hotel', name: 'Revenue management', detail: 'Rates that follow occupancy and demand, sent to every channel at once.', status: 'built' },
-      { group: 'Hotel', name: 'Sales and banqueting', detail: 'Event orders that block rooms, hold spaces and order the food.', status: 'built' },
-      { group: 'Restaurant', name: 'Offline POS', detail: 'A desktop till that keeps trading when the internet drops.', status: 'built' },
-      { group: 'Restaurant', name: 'QR and tablet ordering', detail: 'Guests order from the table, waiters from a tablet.', status: 'built' },
-      { group: 'Restaurant', name: 'Menus and recipes', detail: 'Every dish costed to the gram.', status: 'built' },
-      { group: 'Restaurant', name: 'Kitchen display', detail: 'Tickets on any screen, coloured by how long they have waited.', status: 'built' },
-      { group: 'Restaurant', name: 'Kitchen inventory', detail: 'Stock deducted with every sale.', status: 'built' },
-      { group: 'Restaurant', name: 'Reservations and floor plan', detail: 'Tables booked from the plan the restaurant draws; seating a party opens its bill.', status: 'built' },
-      { group: 'Restaurant', name: 'Buffet management', detail: 'Prep planned by headcount, refills by line.', status: 'built' },
-      { group: 'Guests', name: 'Desk check-in', detail: 'ID checked at the desk, then the stay handed to the guest’s phone.', status: 'built' },
-      { group: 'Guests', name: 'Guest messaging', detail: 'WhatsApp, SMS and email in one inbox.', status: 'built' },
-      { group: 'Guests', name: 'Guest profiles', detail: 'Preferences and spend across stays and meals.', status: 'built' },
-      { group: 'Guests', name: 'Smart locks', detail: 'Room keys in Apple and Google Wallet that follow the stay dates.', status: 'built' },
-      { group: 'Property and staff', name: 'Housekeeping and supplies', detail: 'Cleaning jobs and amenities, room by room.', status: 'built' },
-      { group: 'Property and staff', name: 'Staff and timeclock', detail: 'Rotas, and clock-ins verified on site.', status: 'built' },
-      { group: 'Property and staff', name: 'Hotel website', detail: 'The hotel’s own site, booking rooms and tables straight from Spear.', status: 'built' },
+      { group: 'Hotel', name: 'Hotel PMS', detail: 'Rooms, reservations and the guest folio in one record.' },
+      { group: 'Hotel', name: 'Booking engine', detail: 'Commission-free bookings on the hotel’s own website.' },
+      { group: 'Hotel', name: 'Channel manager', detail: 'Booking.com, Expedia, Agoda and Airbnb kept in step, to prevent double bookings.' },
+      { group: 'Hotel', name: 'Revenue management', detail: 'Rates that follow occupancy and demand, sent to every channel at once.' },
+      { group: 'Hotel', name: 'Sales and banqueting', detail: 'Event orders that block rooms, hold spaces and order the food.' },
+      { group: 'Restaurant', name: 'Offline POS', detail: 'A desktop till that keeps trading when the internet drops.' },
+      { group: 'Restaurant', name: 'QR and tablet ordering', detail: 'Guests order from the table, waiters from a tablet.' },
+      { group: 'Restaurant', name: 'Menus and recipes', detail: 'Every dish costed to the gram.' },
+      { group: 'Restaurant', name: 'Kitchen display', detail: 'Tickets on any screen, coloured by how long they have waited.' },
+      { group: 'Restaurant', name: 'Kitchen inventory', detail: 'Stock deducted with every sale.' },
+      { group: 'Restaurant', name: 'Reservations and floor plan', detail: 'Tables booked from the plan the restaurant draws; seating a party opens its bill.' },
+      { group: 'Restaurant', name: 'Buffet management', detail: 'Prep planned by headcount, refills by line.' },
+      { group: 'Guests', name: 'Desk check-in', detail: 'ID checked at the desk, then the stay handed to the guest’s phone.' },
+      { group: 'Guests', name: 'Guest messaging', detail: 'WhatsApp, SMS and email in one inbox.' },
+      { group: 'Guests', name: 'Guest profiles', detail: 'Preferences and spend across stays and meals.' },
+      { group: 'Guests', name: 'Smart locks', detail: 'Room keys in Apple and Google Wallet that follow the stay dates.' },
+      { group: 'Property and staff', name: 'Housekeeping and supplies', detail: 'Cleaning jobs and amenities, room by room.' },
+      { group: 'Property and staff', name: 'Staff and timeclock', detail: 'Rotas, and clock-ins verified on site.' },
+      { group: 'Property and staff', name: 'Hotel website', detail: 'The hotel’s own site, booking rooms and tables straight from Spear.' },
     ],
     milestones: [
+      { what: 'Launch', when: 'Planned for February 2027' },
       { what: 'First customer live', when: null },
-      { what: 'Open to new customers', when: null },
     ],
     // How modules hand work to each other, shown beside the module list.
     connections: [
@@ -111,7 +113,7 @@ export const PRODUCTS = [
     siteLabel: 'teashopos.spear-os.com',
     app: 'https://teashopos.spear-os.com/app/',
     stage: 'Released',
-    stageNote: 'First shop lined up',
+    stageNote: 'Available now',
     live: true,
     line: 'A running tab for every customer, on the shop’s own phone.',
     summary:
@@ -143,21 +145,29 @@ export const PRODUCTS = [
     tags: ['BPOs', 'Rosters and payroll', 'Staff transport'],
     path: '/products/tccos/',
     site: null,
-    stage: 'In development',
-    stageNote: 'Not on sale yet',
+    stage: 'Built',
+    stageNote: 'Ask us about using it',
     live: false,
     line: 'The people system for companies that run around the clock.',
     summary:
-      'TCC OS runs the staff side of a BPO or any large shift-based business: who works where and when, leave and attendance, payroll, and the vans that bring people in for the night shift.',
+      'TCC OS runs the staff side of a BPO or any large shift-based business: who works where and when, leave and attendance, payroll, hiring, the IT help desk, and the vans that bring people in for the night shift.',
     audience: 'BPOs, contact centres and other large companies that work in shifts.',
-    pricing: null,
+    pricing: null, // the page says to ask us
     modules: [
-      { name: 'People records', detail: 'Every employee, their documents and their place in the organisation.', status: null },
-      { name: 'Rosters', detail: 'Shift patterns, rotations and the master rota.', status: null },
-      { name: 'Leave and attendance', detail: 'Applications, approvals and biometric clock-ins.', status: null },
-      { name: 'Payroll', detail: 'Salaries, EPF and ETF, and statutory holidays.', status: null },
-      { name: 'Staff transport', detail: 'Routes and manifests for the vans that bring shifts in.', status: null },
-      { name: 'Organisation chart', detail: 'Restructure teams by dragging the lines between people.', status: null },
+      { name: 'People records', detail: 'Every employee, their documents and their place in the organisation.', status: 'built' },
+      { name: 'Rosters', detail: 'Shift patterns, rotations and the master rota.', status: 'built' },
+      { name: 'Leave and attendance', detail: 'Applications, approvals and biometric clock-ins.', status: 'built' },
+      { name: 'Payroll', detail: 'Salaries, income tax, EPF and ETF, and statutory holidays.', status: 'built' },
+      { name: 'Staff transport', detail: 'Routes and manifests for the vans that bring shifts in, with a screen for the driver’s phone.', status: 'built' },
+      { name: 'Organisation chart', detail: 'Restructure teams by dragging the lines between people.', status: 'built' },
+      { name: 'Recruitment', detail: 'Applicants from first CV to signed offer, then straight into the staff list.', status: 'built' },
+      { name: 'IT help desk', detail: 'Staff raise tickets, IT assigns and answers them, and response times are reported.', status: 'built' },
+      { name: 'Equipment and stock', detail: 'Laptops, headsets and supplies: who holds what, purchase orders and stock checks.', status: 'built' },
+      { name: 'Performance', detail: 'Targets and scores for each team, with a leaderboard for the office screen.', status: 'built' },
+      { name: 'Staff loans', detail: 'Loans and advances, paid back out of each month’s salary.', status: 'built' },
+      { name: 'Leavers', detail: 'Exit steps, returned equipment and the final settlement.', status: 'built' },
+      { name: 'Letters and ID cards', detail: 'Official letters and printed staff cards, filled in from the employee’s record.', status: 'built' },
+      { name: 'Client accounts', detail: 'Each client, its departments and the people assigned to it.', status: 'built' },
     ],
     milestones: [
       { what: 'First customer live', when: null },
@@ -174,7 +184,7 @@ export const PRODUCTS = [
 
 export const productBySlug = (slug) => PRODUCTS.find((product) => product.slug === slug);
 
-// Experiments: built to test an idea, finished enough to deploy for a business that wants one.
+// Experiments: demos built to test an idea.
 export const LAB = [
   {
     path: '/project/bakery-os',
@@ -198,11 +208,12 @@ export const DEMO_PAGES = [
   { path: '/products/tccos/demo', name: 'TCC OS', line: 'TCC OS, the people system for companies that work in shifts. Approve leave, fix the rota, plan the staff vans and open a payslip.', kind: 'live demo' },
 ];
 
-// The order in which the company's story has happened. null dates show as gaps.
+// The order in which the company's story has happened. The section stays off the home page until
+// every step has a date.
 export const TIMELINE = [
   { what: 'The Code Consortium founded', when: COMPANY.founded },
   { what: 'Spear Tea OS released', when: null },
   { what: 'Spear OS goes live with its first customer', when: null },
-  { what: 'TCC OS in development', when: null },
+  { what: 'TCC OS built', when: null },
   { what: 'Next', when: null, detail: null },
 ];

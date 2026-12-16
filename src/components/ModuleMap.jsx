@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import Fill from './Fill.jsx';
 import { LABEL } from './ProductBits.jsx';
 
 const STATUS_TEXT = { built: 'Built', building: 'In progress', planned: 'Planned' };
@@ -173,7 +172,7 @@ export default function ModuleMap({ product, frame }) {
                     <span className={`row-span-2 font-mono text-xs transition-colors duration-300 ${module.index === current ? 'text-black' : 'text-gray-400'}`}>{pad(module.index + 1)}</span>
                     <strong className="font-semibold">{module.name}</strong>
                     <span className="row-span-2 self-start font-mono text-[11px] uppercase tracking-widest text-gray-500">
-                      <Fill value={STATUS_TEXT[module.status]} label="Status" />
+                      {STATUS_TEXT[module.status] ?? null}
                     </span>
                     <span className="text-sm text-gray-600">{module.detail}</span>
                   </li>

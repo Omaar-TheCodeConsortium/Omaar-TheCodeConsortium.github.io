@@ -7,7 +7,7 @@ import { LAB, productBySlug } from '../company.js';
 
 const DOTS = 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]';
 
-// The Lab: experiments built to test an idea, each finished enough to deploy.
+// The Lab: experiments built to test an idea, each one a working demo.
 export default function ShowcaseArchive() {
   const tccos = productBySlug('tccos');
 
@@ -22,10 +22,10 @@ export default function ShowcaseArchive() {
         <div className="grid gap-6 border-b border-gray-300 px-6 py-20 md:grid-cols-2 md:items-end md:px-16 md:py-28">
           <div>
             <p className={`${LABEL} mb-5`}>Lab</p>
-            <h1 className="text-5xl font-bold tracking-tight md:text-7xl">Experiments, ready to deploy</h1>
+            <h1 className="text-5xl font-bold tracking-tight md:text-7xl">Experiments</h1>
           </div>
           <p className="max-w-xl text-gray-600 md:text-lg">
-            Ideas we built to test. Each one works with sample data, and we can set it up for a business that wants it.
+            Ideas we built to test. Each one is a working demo with sample data, yours to try.
           </p>
         </div>
 
@@ -38,7 +38,7 @@ export default function ShowcaseArchive() {
                     <Screen shot={{ src: item.image, alt: item.alt, width: 1600, height: 740 }} />
                   </span>
                 </span>
-                <span className={LABEL}>Experiment · Ready to deploy</span>
+                <span className={LABEL}>Lab demo</span>
                 <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{item.name}</h2>
                 <span className="max-w-md text-gray-600">{item.line}</span>
                 <span className={`${TEXT_LINK} mt-auto`}>Open the demo →</span>

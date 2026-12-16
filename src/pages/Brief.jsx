@@ -34,7 +34,7 @@ import { briefSections, conceptImage, fileSize } from '../brief/summary.js';
 
 // The project brief: a checklist a customer fills in (or we fill in with them on a call) to tell us
 // what they want built. Reached only by link. Answers are kept on this device until sent; sending
-// emails them to us as a PDF with a copy to the customer. Nothing is stored on our side.
+// emails them to us as a PDF and the customer can download a copy. Nothing is stored on our side.
 
 const DRAFT_KEY = 'tcc-brief-draft';
 const FIELD =
@@ -333,7 +333,7 @@ function StepLook({ brief, set, files, setFiles }) {
     for (const file of incoming) {
       if (!fileType(file)) refused.push(`${file.name} is a kind of file we can’t take.`);
       else if (next.length >= FILE_LIMITS.count) refused.push(`Only ${FILE_LIMITS.count} files can be attached.`);
-      else if (next.reduce((sum, entry) => sum + entry.size, 0) + file.size > FILE_LIMITS.total) refused.push(`${file.name} takes the files over 20 MB. Share large files as a link instead.`);
+      else if (next.reduce((sum, entry) => sum + entry.size, 0) + file.size > FILE_LIMITS.total) refused.push(`${file.name} takes the files over 12 MB. Share large files as a link instead.`);
       else if (!next.some((entry) => entry.name === file.name && entry.size === file.size)) next.push(file);
     }
     setFiles(next);
@@ -436,7 +436,7 @@ function StepLook({ brief, set, files, setFiles }) {
 
       <section className="space-y-3">
         <h3 className={`${LABEL} text-black`}>Files</h3>
-        <p className="-mt-1 text-sm text-gray-500">Your logo, photos, sketches, menus, price lists, documents. Up to {FILE_LIMITS.count} files and 20 MB in all.</p>
+        <p className="-mt-1 text-sm text-gray-500">Your logo, photos, sketches, menus, price lists, documents. Up to {FILE_LIMITS.count} files and 12 MB in all.</p>
         <label
           onDragOver={(event) => {
             event.preventDefault();
@@ -837,7 +837,7 @@ export default function Brief() {
               <p className={LABEL}>Sent · {brief.reference}</p>
               <h2 className="text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl">Thank you. We have your brief.</h2>
               <p className="text-gray-600 md:text-lg">
-                A copy is on its way to <strong className="text-black">{status.email}</strong>. We read every brief and will reply within three working days, with questions or to arrange a call.
+                We read every brief and will reply to <strong className="text-black">{status.email}</strong> within three working days, with questions or to arrange a call.
               </p>
               <div className="flex flex-wrap gap-4 pt-2">
                 <button type="button" onClick={() => download(status.pdf, `${brief.reference}.pdf`)} className={BUTTON_DARK}>

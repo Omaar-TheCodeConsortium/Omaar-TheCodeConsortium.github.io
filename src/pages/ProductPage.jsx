@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import Fill from '../components/Fill.jsx';
 import { BUTTON_DARK, BUTTON_LIGHT, ExternalLink, LABEL, ModuleList, Phone, Screen, Stage, TEXT_LINK } from '../components/ProductBits.jsx';
 import SpearPreview from '../components/SpearPreview.jsx';
 import TccosFilm from '../components/TccosFilm.jsx';
@@ -17,6 +16,7 @@ const DOTS = 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size
 export default function ProductPage({ slug }) {
   const product = productBySlug(slug);
   const others = PRODUCTS.filter((entry) => entry.slug !== slug);
+  const dates = product.milestones.filter((step) => step.when);
   const phones = product.shots.length > 0 && product.shots[0].height > product.shots[0].width;
 
   useEffect(() => {
@@ -69,7 +69,7 @@ export default function ProductPage({ slug }) {
                 <Phone key={shot.src} shot={shot} eager className={index === 1 ? 'relative z-10 w-[48%] max-w-[230px] md:mb-12 md:w-1/3' : `w-[40%] max-w-[230px] -mb-6 md:mx-0 md:w-1/3 ${index ? '-ml-[15%]' : '-mr-[15%]'}`} />
               ))
             ) : (
-              <Screen shot={product.shots[0]} label={`${product.name} screenshot from the pilot build`} />
+              <Screen shot={product.shots[0]} />
             )}
           </div>
         </section>
@@ -97,32 +97,36 @@ export default function ProductPage({ slug }) {
           <h2 id="facts-title" className="border-b border-gray-300 p-6 text-4xl font-bold tracking-tight md:p-16 md:text-5xl">
             Where it stands
           </h2>
-          <dl className="grid grid-cols-1 md:grid-cols-3">
+          <dl className={`grid grid-cols-1 ${dates.length ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
             <div className="border-b border-gray-300 p-6 md:border-b-0 md:border-r md:p-12">
               <dt className={LABEL}>Who it’s for</dt>
               <dd className="mt-3 text-lg">{product.audience}</dd>
             </div>
-            <div className="border-b border-gray-300 p-6 md:border-b-0 md:border-r md:p-12">
+            <div className={`p-6 md:p-12 ${dates.length ? 'border-b border-gray-300 md:border-b-0 md:border-r' : ''}`}>
               <dt className={LABEL}>How it’s paid for</dt>
               <dd className="mt-3 text-lg">
-                <Fill value={product.pricing} label="Subscription, licence, or both" />
+                {product.pricing ?? (
+                  <Link to="/#contact" className="underline decoration-gray-300 underline-offset-4 hover:decoration-black">
+                    Get in touch and we’ll talk through pricing
+                  </Link>
+                )}
               </dd>
             </div>
-            <div className={`p-6 md:p-12 ${DOTS}`}>
-              <dt className={LABEL}>Dates</dt>
-              <dd className="mt-3">
-                <ol className="space-y-2">
-                  {product.milestones.map((step) => (
-                    <li key={step.what} className="flex justify-between gap-4 border-b border-gray-300 pb-2 last:border-b-0">
-                      <span>{step.what}</span>
-                      <span className="font-mono text-sm">
-                        <Fill value={step.when} label="Month and year" />
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </dd>
-            </div>
+            {dates.length ? (
+              <div className={`p-6 md:p-12 ${DOTS}`}>
+                <dt className={LABEL}>Dates</dt>
+                <dd className="mt-3">
+                  <ol className="space-y-2">
+                    {dates.map((step) => (
+                      <li key={step.what} className="flex flex-wrap justify-between gap-x-4 border-b border-gray-300 pb-2 last:border-b-0">
+                        <span>{step.what}</span>
+                        <span className="font-mono text-sm">{step.when}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </dd>
+              </div>
+            ) : null}
           </dl>
         </section>
 

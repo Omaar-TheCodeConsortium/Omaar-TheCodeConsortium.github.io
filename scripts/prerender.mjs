@@ -13,9 +13,13 @@ const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
 const server = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
-const { render, prerenderRoutes, getMeta, isIndexable, LIBRARY_PATH, MAIN_ROUTES, SITE_URL, SITE_NAME, IS_PREVIEW } = server;
+const { render, prerenderRoutes, getMeta, isIndexable, LIBRARY_PATH, MAIN_ROUTES, SITE_URL, SITE_NAME, SHARE_HOST, SHARE_IMAGE, FORMS_CONNECTED, ANALYTICS_TOKEN, IS_PREVIEW } = server;
 
-const template = await readFile(path.join(dist, 'index.html'), 'utf8');
+let template = await readFile(path.join(dist, 'index.html'), 'utf8');
+if (!IS_PREVIEW && ANALYTICS_TOKEN) {
+  const beacon = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: ANALYTICS_TOKEN })}'></script>`;
+  template = template.replace('</body>', `  ${beacon}\n  </body>`);
+}
 
 // Vite's manifest maps each source file to the hashed CSS and JS it was built into.
 const manifestPath = path.join(dist, '.vite', 'manifest.json');
@@ -74,9 +78,18 @@ function headTags(meta) {
     `<meta property="og:url" content="${meta.canonical}" data-seo>`,
     `<meta property="og:type" content="${meta.ogType}" data-seo>`,
     `<meta property="og:site_name" content="${escapeAttr(SITE_NAME)}" data-seo>`,
-    `<meta name="twitter:card" content="summary" data-seo>`,
+    `<meta property="og:image" content="${SHARE_HOST}${SHARE_IMAGE.path}">`,
+    `<meta property="og:image:width" content="${SHARE_IMAGE.width}">`,
+    `<meta property="og:image:height" content="${SHARE_IMAGE.height}">`,
+    `<meta property="og:image:alt" content="${escapeAttr(SHARE_IMAGE.alt)}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
     `<script type="application/ld+json" data-seo>${jsonLd}</script>`,
   ].join('\n    ');
+}
+
+// With Cloudflare's test key the live contact form would refuse every message.
+if (!IS_PREVIEW && !FORMS_CONNECTED) {
+  throw new Error('prerender: the contact form is not connected. Set TURNSTILE_SITE_KEY in src/forms/config.js (see worker/README.md).');
 }
 
 let written = 0;
@@ -87,9 +100,9 @@ for (const route of prerenderRoutes) {
 
   const body = await render(route);
   if (!body.includes('<h1')) throw new Error(`prerender: ${route} rendered without an H1`);
-  // A gap is a fact still missing from src/company.js. The preview may show them; the live site may not.
+  // data-todo marks something unfinished. The preview may show it; the live site may not.
   if (!IS_PREVIEW && body.includes('data-todo')) {
-    throw new Error(`prerender: ${route} still has gaps marked in it. Fill in the missing facts in src/company.js.`);
+    throw new Error(`prerender: ${route} still has unfinished parts marked data-todo.`);
   }
 
   let html = template
@@ -131,7 +144,7 @@ const llms = [
   '',
   ...MAIN_ROUTES.filter((route) => route.startsWith('/products/')).map((route) => `- [${getMeta(route).title}](${SITE_URL}${route}): ${getMeta(route).description}`),
   '',
-  `- [Lab](${SITE_URL}/lab/): Experiments built to test ideas, ready to deploy.`,
+  `- [Lab](${SITE_URL}/lab/): Working demos built to test ideas.`,
   '',
   '## Concept builds',
   '',
@@ -160,3 +173,9 @@ await rm(ssrDir, { recursive: true, force: true });
 await rm(path.join(dist, '.vite'), { recursive: true, force: true });
 
 console.log(`prerender: wrote ${written} pages, sitemap.xml (${indexable.length} addresses) and llms.txt`);
+
+// What was left out of the launch, so that it is not forgotten.
+const later = await readFile(path.join(root, 'docs', 'after-launch.md'), 'utf8');
+const open = later.split('\n').filter((line) => line.startsWith('- [ ]')).length;
+if (!IS_PREVIEW && !ANALYTICS_TOKEN) console.log('Page visits are not being counted: set ANALYTICS_TOKEN in src/analytics.js');
+if (open) console.log(`Still to bring back: ${open} items in docs/after-launch.md`);

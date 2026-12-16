@@ -48,6 +48,14 @@ html.concept-root::-webkit-scrollbar-thumb {
   }
 }
 
+/* The founder picked on a phone, on the home page. */
+@keyframes founder-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
 @keyframes tcc-rise {
   from {
     opacity: 0;

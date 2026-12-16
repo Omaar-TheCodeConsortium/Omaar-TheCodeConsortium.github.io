@@ -7,6 +7,11 @@ import { COMPANY, DEMO_PAGES, FOUNDERS, PRODUCTS } from '../company.js';
 export const SITE_URL = 'https://www.thecodeconsortium.com';
 export const SITE_NAME = 'The Code Consortium';
 
+// The picture shown when a link to the site is shared, drawn by scripts/share-image.html.
+export const SHARE_IMAGE = { path: '/share.png', width: 1200, height: 630, alt: 'The Code Consortium: software built to solve, not just run.' };
+// The preview's links must point at the preview's own copy, because the live site may not have it yet.
+export const SHARE_HOST = import.meta.env.VITE_PREVIEW === '1' ? 'https://omaar-thecodeconsortium.github.io' : SITE_URL;
+
 const ORGANISATION = {
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
@@ -22,7 +27,7 @@ function organisationInFull() {
   return known({
     ...ORGANISATION,
     legalName: COMPANY.legalName,
-    foundingDate: COMPANY.founded ? String(COMPANY.founded) : null,
+    foundingDate: COMPANY.foundedIso,
     address: { '@type': 'PostalAddress', addressCountry: COMPANY.country, ...(COMPANY.city ? { addressLocality: COMPANY.city } : {}) },
     email: COMPANY.email,
     sameAs: [COMPANY.github, COMPANY.linkedin].filter(Boolean),
@@ -48,7 +53,7 @@ function mainMeta(path) {
   if (path === '/') {
     return {
       title: `${SITE_NAME}: software built to solve, not just run`,
-      description: `${SITE_NAME} is a software company in ${COMPANY.country} that builds and runs its own products: ${PRODUCTS.map((product) => `${product.name} (${product.industry.toLowerCase()})`).join(', ')}.`,
+      description: `${SITE_NAME} is a software company in ${COMPANY.city}, ${COMPANY.country} that builds and runs its own products: ${PRODUCTS.map((product) => `${product.name} (${product.industry.toLowerCase()})`).join(', ')}.`,
       canonical: `${SITE_URL}/`,
       robots: 'index,follow',
       ogType: 'website',
@@ -63,7 +68,7 @@ function mainMeta(path) {
   if (product) {
     return {
       title: `${product.name}: ${product.line.replace(/\.$/, '')} | ${SITE_NAME}`,
-      description: `${product.summary} ${product.stage}: ${product.stageNote.toLowerCase()}. Built and run by ${SITE_NAME}.`,
+      description: `${product.summary} ${product.stage}. ${product.stageNote}. Made by ${SITE_NAME}.`,
       canonical: `${SITE_URL}${path}`,
       robots: 'index,follow',
       ogType: 'website',
@@ -88,7 +93,7 @@ function mainMeta(path) {
     return {
       title: `${legal} | ${SITE_NAME}`,
       description: `${legal} for ${SITE_NAME} and its websites.`,
-      canonical: `${SITE_URL}${path.slice(0, -1)}`,
+      canonical: `${SITE_URL}${path}`,
       robots: 'index,follow',
       ogType: 'website',
       jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: legal, publisher: ORGANISATION },
@@ -110,7 +115,7 @@ function mainMeta(path) {
   if (path === '/lab/') {
     return {
       title: `Lab | ${SITE_NAME}`,
-      description: `Experiments ${SITE_NAME} built to test ideas, each finished enough to deploy: a bakery till and a salon system.`,
+      description: `Experiments ${SITE_NAME} built to test ideas, as working demos: a bakery till and a salon system.`,
       canonical: `${SITE_URL}${path}`,
       robots: 'index,follow',
       ogType: 'website',
@@ -123,7 +128,7 @@ function mainMeta(path) {
 
 // Every page of the company's own site that is written out as HTML at build time.
 // /brief/ is among them so it loads like a company page, but it is noindex and stays out of the sitemap.
-export const MAIN_ROUTES = ['/', ...PRODUCTS.map((product) => product.path), '/products/tccos/demo/', '/lab/', '/brief/'];
+export const MAIN_ROUTES = ['/', ...PRODUCTS.map((product) => product.path), '/products/tccos/demo/', '/lab/', '/brief/', '/privacy/', '/terms/'];
 
 const normalise = (pathname) => (pathname.endsWith('/') ? pathname : `${pathname}/`);
 

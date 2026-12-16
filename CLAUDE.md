@@ -11,6 +11,13 @@ Vite + React single-page site, deployed to GitHub Pages (www.thecodeconsortium.c
 - `npm run check:contrast`: check every concept palette for readable contrast
 - `node tools/tccos-demo/build.mjs <path to the HRIS repository>`: rebuild the TCC OS demo
 
+## Facts and things left out
+
+- `src/company.js` holds every fact about the company and its products. A value of `null` is left off the page and appears by itself once filled in.
+- `docs/after-launch.md` lists what was left out of the launch. Tick an item off when it is back. The build prints how many are open.
+- Founders' portraits must be real photographs. Until then the site shows silhouettes.
+- `scripts/share-image.html` is the source of the picture shown when a link is shared (`public/share.png`).
+
 ## Concept builds (`/concepts/`)
 
 Demo sites for sample Chinese export brands, used as sales material. The full plan, brand list and build order are in `docs/showcase-plan.md`. Read it before working on a concept.

@@ -1,4 +1,3 @@
-import Fill from './Fill.jsx';
 import PhoneFrame from './PhoneFrame.jsx';
 
 export const LABEL = 'font-mono text-xs uppercase tracking-widest text-gray-500';
@@ -25,7 +24,7 @@ export function ModuleList({ modules }) {
         <li key={module.name} className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 border-b border-gray-300 py-4">
           <strong className="font-semibold">{module.name}</strong>
           <span className="row-span-2 self-start font-mono text-[11px] uppercase tracking-widest text-gray-500">
-            <Fill value={STATUS_TEXT[module.status]} label="Status" />
+            {STATUS_TEXT[module.status] ?? null}
           </span>
           <span className="text-sm text-gray-600">{module.detail}</span>
         </li>
@@ -43,8 +42,8 @@ export function Phone({ shot, eager = false, className = '' }) {
   );
 }
 
-// A wide product screen in a plain browser frame, or a marked gap until one is supplied.
-export function Screen({ shot, label }) {
+// A wide product screen in a plain browser frame.
+export function Screen({ shot }) {
   return (
     <span className="block w-full border border-gray-300 bg-white shadow-[0_24px_48px_-28px_rgba(0,0,0,0.35)]">
       <span aria-hidden="true" className="flex gap-1.5 border-b border-gray-300 px-3 py-2.5">
@@ -52,13 +51,7 @@ export function Screen({ shot, label }) {
         <span className="h-2 w-2 rounded-full bg-gray-300" />
         <span className="h-2 w-2 rounded-full bg-gray-300" />
       </span>
-      {shot ? (
-        <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" className="block h-auto w-full" />
-      ) : (
-        <span className="flex aspect-[16/10] items-center justify-center bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] p-6 text-center font-mono text-xs uppercase tracking-widest">
-          <Fill value={null} label={label} />
-        </span>
-      )}
+      <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" className="block h-auto w-full" />
     </span>
   );
 }
