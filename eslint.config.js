@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'dist-ssr', '.claude', 'worker/node_modules', 'worker/.wrangler']),
+  globalIgnores(['dist', 'public/demo', 'dist-ssr', '.claude', 'worker/node_modules', 'worker/.wrangler']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -25,7 +25,7 @@ export default defineConfig([
   },
   {
     // Build scripts run in Node, not the browser.
-    files: ['scripts/**/*.mjs'],
+    files: ['scripts/**/*.mjs', 'tools/**/*.mjs'],
     languageOptions: { globals: globals.node },
   },
 ])

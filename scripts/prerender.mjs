@@ -121,7 +121,7 @@ const sitemap = [
 await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 
 // llms.txt: a plain-text guide for AI assistants. A convention, not a standard.
-// Like the sitemap, it lists the concept library but not the fictional sites inside it.
+// Like the sitemap, it lists the concept library but not the demo sites inside it.
 const llms = [
   `# ${SITE_NAME}`,
   '',
@@ -135,7 +135,7 @@ const llms = [
   '',
   '## Concept builds',
   '',
-  `- [Concept Builds](${SITE_URL}${LIBRARY_PATH}): Concept websites built for fictional companies, from export brands to a local salon, to show the range of work. None of the companies shown are real.`,
+  `- [Concept Builds](${SITE_URL}${LIBRARY_PATH}): Demo websites, from export brands to a local salon, that show the range of work. The brands and their products are samples, not customers.`,
   '',
 ].join('\n');
 await writeFile(path.join(dist, 'llms.txt'), llms);

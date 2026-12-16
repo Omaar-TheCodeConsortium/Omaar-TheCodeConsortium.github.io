@@ -25,9 +25,9 @@ const allProjects = [
     },
     {
         id: 'ecommerce',
-        title: 'HRIS Command Center',
-        to: '/project/hris-command-center',
-        image: '/image(5).png'
+        title: 'TCC OS',
+        to: '/products/tccos/demo/',
+        image: '/wall/tccos-film-2.webp'
     },
     {
         id: 'booking',

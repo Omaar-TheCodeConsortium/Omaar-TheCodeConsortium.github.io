@@ -29,7 +29,7 @@
 }
 
 /* The way back to the library. Deliberately in The Code Consortium's voice, not the brand's,
-   so it also works as the visible "this is a fictional demo" label. */
+   so it also works as the visible "this is a demo" label. */
 .concept-return {
   position: fixed;
   left: 16px;

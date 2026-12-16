@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import Fill from '../components/Fill.jsx';
 import { BUTTON_DARK, BUTTON_LIGHT, ExternalLink, LABEL, ModuleList, Phone, Screen, Stage, TEXT_LINK } from '../components/ProductBits.jsx';
 import SpearPreview from '../components/SpearPreview.jsx';
+import TccosFilm from '../components/TccosFilm.jsx';
 import ModuleMap from '../components/ModuleMap.jsx';
 import { COMPANY, PRODUCTS, productBySlug } from '../company.js';
 
@@ -53,14 +54,16 @@ export default function ProductPage({ slug }) {
               ) : null}
               {product.demo ? (
                 <Link className={BUTTON_DARK} to={product.demo}>
-                  See an early build
+                  Try the demo
                 </Link>
               ) : null}
             </p>
           </div>
           <div className={`flex items-end justify-center gap-4 overflow-hidden px-6 pt-10 md:px-12 ${phones ? '' : 'items-center pb-10'} ${DOTS}`}>
-            {product.preview ? (
+            {product.preview === 'spear' ? (
               <SpearPreview className="max-w-3xl" />
+            ) : product.preview === 'tccos' ? (
+              <TccosFilm className="max-w-3xl" />
             ) : phones ? (
               product.shots.map((shot, index) => (
                 <Phone key={shot.src} shot={shot} eager className={`w-1/3 max-w-[230px] ${index === 1 ? 'mb-12' : '-mb-6'}`} />

@@ -9,10 +9,11 @@ Vite + React single-page site, deployed to GitHub Pages (www.thecodeconsortium.c
 - `npm run build`: client build, then pre-renders the concept pages into `dist/`
 - `npm run preview`: serve the built site, including the pre-rendered pages
 - `npm run check:contrast`: check every concept palette for readable contrast
+- `node tools/tccos-demo/build.mjs <path to the HRIS repository>`: rebuild the TCC OS demo
 
 ## Concept builds (`/concepts/`)
 
-Mock sites for fictional Chinese export brands, used as sales material. The full plan, brand list and build order are in `docs/showcase-plan.md`. Read it before working on a concept.
+Demo sites for sample Chinese export brands, used as sales material. The full plan, brand list and build order are in `docs/showcase-plan.md`. Read it before working on a concept.
 
 ### Rules
 
@@ -26,6 +27,8 @@ Mock sites for fictional Chinese export brands, used as sales material. The full
 - **SEO on every page:** exactly one H1, ordered headings, semantic regions, a unique title and description, descriptive alt text. Do not add review or rating structured data: the reviews are invented.
 - **Interaction quality:** use the `apple-hig-designer` skill in `.claude/skills/` for behaviour only (press feedback, 44px touch targets, easing, focus rings, reduced motion). Do not use its colours, fonts or iOS-style components.
 
+- **Call them demos, not fictional.** In anything a visitor reads, say "demo" and "sample". Never "fictional", "made-up" or "invented". Every page must still say it is a demo.
+
 ### How it fits together
 
 - `src/concepts/registry.js`: the one list of concepts. Routes, the library page, the transition, head tags and pre-rendering all read from it. Set `status: 'live'` when a concept is finished. Concept pages are never indexed or listed in the sitemap, only the library page is.
@@ -36,3 +39,13 @@ Mock sites for fictional Chinese export brands, used as sales material. The full
 - `scripts/prerender.mjs`: runs after the build and writes each concept route as a complete HTML file, plus `sitemap.xml` and `llms.txt`.
 - Internal links to concept pages end with a slash (`/concepts/grandstar/`), matching how GitHub Pages serves them.
 - Code that runs during rendering must not touch `window` or `document`; pre-rendering runs it in Node. Use effects.
+
+## TCC OS demo (`/products/tccos/demo/` and the film on `/products/tccos/`)
+
+Both run the product's real front end, not a copy drawn for the website. `tools/tccos-demo/build.mjs` takes a checkout of the private HRIS repository, adds the files in `tools/tccos-demo/overlay/`, and writes a minified build to `public/demo/tccos`. Do not edit that folder by hand.
+
+- **The HRIS source stays private.** Never commit it here: this repository is public. The build fails if the real API address, a key or a founder's name ends up in the output.
+- `overlay/data.ts` and `overlay/server.ts` answer every request the app makes from sample data held in memory. Nothing goes to a network.
+- `overlay/map.tsx` replaces Google Maps, which needs a paid key.
+- `overlay/tour.ts` is the GSAP film: it presses the app's real buttons, found by their text. If a label changes in the product, the film needs the same change.
+- `src/components/TccosFilm.jsx` holds the camera and controls; `src/pages/TccosDemo.jsx` is the page visitors can use.

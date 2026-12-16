@@ -98,7 +98,7 @@ export const PRODUCTS = [
       { from: 'Hotel website', to: 'Reservations and floor plan', line: 'Guests book their own table on the floor plan the restaurant drew.' },
       { from: 'Hotel PMS', to: 'Housekeeping and supplies', line: 'Checking a guest out sends the room to be cleaned.' },
     ],
-    preview: true, // shown as the animated preview in src/components/SpearPreview.jsx
+    preview: 'spear', // shown as the animated preview in src/components/SpearPreview.jsx
     shots: [],
   },
   {
@@ -163,7 +163,8 @@ export const PRODUCTS = [
       { what: 'First customer live', when: null },
       { what: 'On sale', when: null },
     ],
-    demo: '/project/hris-command-center',
+    demo: '/products/tccos/demo/',
+    preview: 'tccos',
     shots: [
       { src: '/wall/tccos-command-lg.webp', alt: 'TCC OS command centre: the overview screen of the workforce system', width: 1600, height: 790 },
       { src: '/wall/tccos-rota-lg.webp', alt: 'TCC OS master rota: a week of shifts for each employee', width: 1600, height: 785 },
@@ -194,7 +195,7 @@ export const LAB = [
 // Pages that hold a working demo, with the name each should go by.
 export const DEMO_PAGES = [
   ...LAB.map((item) => ({ path: item.path, name: item.name, line: item.line, kind: 'experiment' })),
-  { path: '/project/hris-command-center', name: 'TCC OS', line: 'An early build of TCC OS, the people system for shift-based companies.', kind: 'early build' },
+  { path: '/products/tccos/demo', name: 'TCC OS', line: 'TCC OS, the people system for companies that work in shifts. Approve leave, fix the rota, plan the staff vans and open a payslip.', kind: 'live demo' },
 ];
 
 // The order in which the company's story has happened. null dates show as gaps.

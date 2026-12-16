@@ -8,6 +8,7 @@ import Footer from '../components/Footer';
 import Fill from '../components/Fill.jsx';
 import { BUTTON_DARK, BUTTON_LIGHT, ExternalLink, LABEL, Phone, Screen, Stage, TEXT_LINK } from '../components/ProductBits.jsx';
 import SpearPreview from '../components/SpearPreview.jsx';
+import TccosFilm from '../components/TccosFilm.jsx';
 import { COMPANY, FOUNDERS, FOUNDER_NOTE, LAB, PRODUCTS, TIMELINE } from '../company.js';
 import { LISTED } from '../concepts/registry.js';
 import { usePortal } from '../concepts/portal/portalContext.js';
@@ -248,8 +249,10 @@ function ProductWall() {
 
 // ---------------------------------------------------------------- Products
 
-function ProductVisual({ product }) {
-  if (product.preview) return <SpearPreview />;
+// `play` is false while another product is on show, so hidden films do not run.
+function ProductVisual({ product, play = true }) {
+  if (product.preview === 'spear') return <SpearPreview />;
+  if (product.preview === 'tccos') return <TccosFilm play={play} />;
   if (product.slug === 'tea-os') {
     return (
       <span className="flex items-end justify-center gap-3 md:gap-5">
@@ -292,7 +295,7 @@ function ProductLinks({ product }) {
       ) : null}
       {product.demo ? (
         <Link className={TEXT_LINK} to={product.demo}>
-          See an early build →
+          Try the demo →
         </Link>
       ) : null}
     </p>
@@ -373,7 +376,7 @@ function Products() {
                 }`}
               >
                 <div className="w-full">
-                  <ProductVisual product={product} />
+                  <ProductVisual product={product} play={active === index} />
                 </div>
               </div>
             ))}
@@ -503,7 +506,7 @@ function Concepts() {
     <section id="concepts" aria-labelledby="concepts-title" className={FRAME}>
       <div className={`${PAD} border-b border-gray-300`}>
         <Heading label="Concept builds" id="concepts-title" title="We design and build websites, too.">
-          Six complete sites for fictional companies, from Chinese exporters to a Colombo hair salon with a booking demo. Each has its own brand and working parts. If your business needs one, talk to us.
+          Six complete demo sites, from Chinese exporters to a Colombo hair salon you can book. Each has its own brand and working parts. If your business needs one, talk to us.
         </Heading>
       </div>
       <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 py-10 md:grid md:snap-none md:grid-cols-3 md:gap-6 md:overflow-visible md:p-12">

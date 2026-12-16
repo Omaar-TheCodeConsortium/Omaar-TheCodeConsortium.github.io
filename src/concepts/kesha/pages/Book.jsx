@@ -364,7 +364,7 @@ export default function Book() {
                   </p>
                 ) : (
                   <p id="kh-phone-hint" className="kh-muted">
-                    Any made-up number works on this demo.
+                    This is a demo, so any number will do.
                   </p>
                 )}
               </div>

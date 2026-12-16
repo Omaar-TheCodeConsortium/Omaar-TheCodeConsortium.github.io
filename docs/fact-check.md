@@ -7,7 +7,7 @@ Done 16 December 2026, because Google's October 2026 guidance asks for every AI-
 | # | The site says | Why it is open |
 |---|---|---|
 | 1 | Spear OS is "Built", with all 19 modules marked built | spear-os.com says "actively being built" and lists 20 modules |
-| 2 | Spear OS is "going live with its first customer" | No date. Still true? |
+| 2 | Spear OS is "going live with its first customer" | Settled 16 December 2026: the customer is real but not live yet, so it is not shown or named. Give a date when there is one |
 | 3 | Spear OS hosting, updates and support are included in the subscription | spear-os.com shows prices but does not say this |
 | 4 | Spear Tea OS: "first shop lined up" | Still true, or is the shop using it now? |
 | 5 | BakeryOS and Bespoke Salon are "ready to deploy" | The demos on this site run on sample data with no server behind them. Is there a full version? |
@@ -22,7 +22,7 @@ Still blank in `src/company.js`: legal name, registration number, year founded, 
 
 ## Corrected
 
-- **Demo pages (BakeryOS, Bespoke Salon, TCC OS early build):** removed three named clients, performance figures ("dropped by 45%", "zero ledger failures"), technology lists and security claims with nothing behind them. They now describe what the screens show and say the data is made up. Support campaigns named after Amazon, Google, Apple and Microsoft were renamed.
+- **Demo pages (BakeryOS, Bespoke Salon, TCC OS early build):** removed three named clients, performance figures ("dropped by 45%", "zero ledger failures"), technology lists and security claims with nothing behind them. They now describe what the screens show and say the data is sample data. The founders confirmed on 16 December 2026 that none of those clients were real. The TCC OS page has since been replaced by the real product running on sample data. Support campaigns named after Amazon, Google, Apple and Microsoft were renamed.
 - **Home:** products no longer claim "its own customers" or "its own site", which is not yet true of all three. "Support line" is now "support". Kesha's "live bookings" is now "a booking demo".
 - **Spear OS:** "so no room is sold twice" is now "to prevent double bookings".
 - **Concept library:** the description said five companies and now says six. The 44-pixel touch target claim was dropped, because some links are smaller.

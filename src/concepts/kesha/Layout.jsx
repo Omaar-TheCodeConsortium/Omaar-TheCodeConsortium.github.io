@@ -140,7 +140,7 @@ export default function Layout({ children }) {
             ))}
           </nav>
         </div>
-        <p className="kh-foot-small">Kesha is a made-up salon, created by The Code Consortium as a demo. The people, photographs, prices and reviews are invented, and nothing booked here is real.</p>
+        <p className="kh-foot-small">Kesha is a demo salon, designed and built by The Code Consortium. The people, photographs, prices and reviews are samples, and bookings made here are not sent anywhere.</p>
       </footer>
     </div>
   );

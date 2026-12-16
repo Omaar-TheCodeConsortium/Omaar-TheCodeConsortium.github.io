@@ -174,8 +174,8 @@ export default function Layout({ children }) {
             <p>TW 4471 9026 0318 CN</p>
           </div>
           <p className="tw-label-small">
-            Tradewin is a fictional company, created by The Code Consortium as a concept build. Its products, prices,
-            stock figures, ratings, reseller account and reviews are invented, and nothing ordered here is charged or shipped.
+            Tradewin is a demo brand, designed and built by The Code Consortium. Its products, prices, stock
+            figures, ratings, reseller account and reviews are samples, and nothing ordered here is charged or shipped.
           </p>
         </div>
       </footer>

@@ -955,7 +955,7 @@ const BakeryDashboard = () => {
                     </motion.div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        {/* Card 1: HRIS Command Center */}
+                        {/* Card 1: TCC OS */}
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -963,25 +963,25 @@ const BakeryDashboard = () => {
                             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                         >
                             <Link
-                                to="/project/hris-command-center"
+                                to="/products/tccos/demo/"
                                 className="group block bg-white/80 hover:bg-white border border-orange-200 hover:border-orange-400 rounded-2xl p-6 transition-all duration-500 hover:shadow-[0_15px_40px_rgba(234,88,12,0.06)] flex flex-col justify-between h-[360px]"
                             >
                                 <div className="overflow-hidden rounded-xl border border-orange-100 relative aspect-[16/9] mb-6">
                                     <img
-                                        alt="TCC OS command centre: staff, leave and client totals"
+                                        alt="TCC OS master rota: a week of shifts for one team, with two days of approved leave marked"
                                         className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
-                                        src="/image(5).png"
+                                        src="/wall/tccos-film-2.webp"
                                     />
                                     <div className="absolute inset-0 bg-orange-900/5 group-hover:bg-transparent transition-colors duration-500"></div>
                                 </div>
                                 <div className="flex justify-between items-end border-l border-orange-500/40 pl-4 mt-auto">
                                     <div>
-                                        <span className="text-[9px] font-mono text-orange-600 uppercase tracking-[0.2em] block mb-1">EARLY BUILD / 01</span>
+                                        <span className="text-[9px] font-mono text-orange-600 uppercase tracking-[0.2em] block mb-1">LIVE DEMO / 01</span>
                                         <h3 className="font-sans text-xl font-bold text-slate-800 group-hover:text-orange-600 transition-colors leading-snug">
-                                            HRIS Command Center
+                                            TCC OS
                                         </h3>
                                         <p className="text-xs text-slate-500 mt-1.5 leading-relaxed max-w-sm">
-                                            An early build of TCC OS: rosters, leave, payroll and staff transport for shift-based companies.
+                                            The live demo of TCC OS: rosters, leave, payroll and staff transport for shift-based companies.
                                         </p>
                                     </div>
                                     <span className="material-symbols-outlined text-orange-600 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">

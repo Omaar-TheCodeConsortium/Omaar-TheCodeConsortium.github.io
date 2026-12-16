@@ -44,7 +44,7 @@ export default function ConceptShell({ concept, children }) {
 
       <a className="concept-return" href={LIBRARY_PATH} onClick={handleReturn}>
         <span aria-hidden="true">←</span>
-        <span>Fictional demo by The Code Consortium</span>
+        <span>Demo site by The Code Consortium</span>
       </a>
     </div>
   );

@@ -131,8 +131,8 @@ export default function Layout({ children }) {
           </div>
 
           <p className="tf-foot-small">
-            Topforce Sports is a fictional company, created by The Code Consortium as a concept build. Its products,
-            prices, test figures and reviews are invented, and nothing ordered here is charged or shipped.
+            Topforce Sports is a demo brand, designed and built by The Code Consortium. Its products, prices,
+            test figures and reviews are samples, and nothing ordered here is charged or shipped.
           </p>
         </div>
       </footer>

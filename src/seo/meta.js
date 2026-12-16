@@ -75,11 +75,11 @@ function mainMeta(path) {
   if (prototype) {
     return {
       title: `${prototype.name}: ${prototype.kind} | ${SITE_NAME}`,
-      description: `${prototype.line} A working demo with made-up data, built by ${SITE_NAME}.`,
-      canonical: `${SITE_URL}${prototype.path}`,
+      description: `${prototype.line} A working demo with sample data, built by ${SITE_NAME}.`,
+      canonical: `${SITE_URL}${prototype.path}/`,
       robots: 'index,follow',
       ogType: 'website',
-      jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: prototype.name, url: `${SITE_URL}${prototype.path}`, publisher: ORGANISATION },
+      jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: prototype.name, url: `${SITE_URL}${prototype.path}/`, publisher: ORGANISATION },
     };
   }
 
@@ -123,7 +123,7 @@ function mainMeta(path) {
 
 // Every page of the company's own site that is written out as HTML at build time.
 // /brief/ is among them so it loads like a company page, but it is noindex and stays out of the sitemap.
-export const MAIN_ROUTES = ['/', ...PRODUCTS.map((product) => product.path), '/lab/', '/brief/'];
+export const MAIN_ROUTES = ['/', ...PRODUCTS.map((product) => product.path), '/products/tccos/demo/', '/lab/', '/brief/'];
 
 const normalise = (pathname) => (pathname.endsWith('/') ? pathname : `${pathname}/`);
 
@@ -131,7 +131,7 @@ function libraryMeta() {
   return {
     title: `Concept Builds | ${SITE_NAME}`,
     description:
-      'Six websites designed and built by The Code Consortium for fictional companies: five exporters, from industrial moulds to fitness equipment, and a hair salon in Colombo.',
+      'Six demo websites designed and built by The Code Consortium: five exporters, from industrial moulds to fitness equipment, and a hair salon in Colombo.',
     canonical: `${SITE_URL}${LIBRARY_PATH}`,
     robots: 'index,follow',
     ogType: 'website',
@@ -141,7 +141,7 @@ function libraryMeta() {
       name: 'Concept Builds',
       url: `${SITE_URL}${LIBRARY_PATH}`,
       description:
-        'Concept websites built by The Code Consortium for fictional companies, from export brands to a local salon. None of the companies shown are real.',
+        'Demo websites designed and built by The Code Consortium, from export brands to a local salon, with sample products, prices and reviews.',
       publisher: ORGANISATION,
       mainEntity: {
         '@type': 'ItemList',
@@ -157,7 +157,7 @@ function libraryMeta() {
   };
 }
 
-// Concept sites show invented companies, people and reviews, so none of their pages are offered to
+// Concept sites show sample companies, people and reviews, so none of their pages are offered to
 // search engines. The library page, which says what they are, is the one that gets indexed. Crawlers
 // must still be able to fetch the pages to see this tag, so robots.txt does not block them.
 const CONCEPT_ROBOTS = 'noindex,follow';
@@ -165,7 +165,7 @@ const CONCEPT_ROBOTS = 'noindex,follow';
 function conceptMeta(concept) {
   return {
     title: `${concept.name} | Concept build by ${SITE_NAME}`,
-    description: `${concept.summary} ${concept.name} is a fictional company: this is a concept build by ${SITE_NAME}.`,
+    description: `${concept.summary} ${concept.name} is a demo brand, designed and built by ${SITE_NAME}.`,
     canonical: `${SITE_URL}${concept.path}`,
     robots: CONCEPT_ROBOTS,
     ogType: 'website',
@@ -174,7 +174,7 @@ function conceptMeta(concept) {
       '@type': 'WebPage',
       name: concept.name,
       url: `${SITE_URL}${concept.path}`,
-      description: `${concept.summary} A concept build by ${SITE_NAME}; ${concept.name} is a fictional company.`,
+      description: `${concept.summary} A demo site, designed and built by ${SITE_NAME}.`,
       isPartOf: { '@type': 'CollectionPage', name: 'Concept Builds', url: `${SITE_URL}${LIBRARY_PATH}` },
       creator: ORGANISATION,
     },
@@ -185,7 +185,7 @@ function conceptMeta(concept) {
 function pageMeta(concept, page) {
   const url = `${SITE_URL}${page.path}`;
   const isHome = page.path === concept.path;
-  const fictional = `${concept.name} is a fictional company: this is a concept build by ${SITE_NAME}.`;
+  const demo = `${concept.name} is a demo brand, designed and built by ${SITE_NAME}.`;
 
   const breadcrumbs = [
     { name: 'Concept Builds', item: `${SITE_URL}${LIBRARY_PATH}` },
@@ -195,7 +195,7 @@ function pageMeta(concept, page) {
 
   return {
     title: isHome ? `${concept.name}: ${page.title}` : `${page.title} | ${concept.name}`,
-    description: `${page.description} ${fictional}`,
+    description: `${page.description} ${demo}`,
     canonical: url,
     robots: CONCEPT_ROBOTS,
     ogType: 'website',
@@ -207,7 +207,7 @@ function pageMeta(concept, page) {
           '@id': url,
           url,
           name: page.title,
-          description: `${page.description} ${fictional}`,
+          description: `${page.description} ${demo}`,
           isPartOf: { '@type': 'WebSite', name: concept.name, url: `${SITE_URL}${concept.path}` },
           creator: ORGANISATION,
         },

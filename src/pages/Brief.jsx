@@ -346,7 +346,7 @@ function StepLook({ brief, set, files, setFiles }) {
         <div>
           <h3 className="text-xl font-bold tracking-tight">Designs of ours you like</h3>
           <p className="mt-1 text-sm text-gray-500">
-            Concept websites we built for made-up brands. Choose any you like and tell us what about them.{' '}
+            Concept websites we built for demo brands. Choose any you like and tell us what about them.{' '}
             <a href="/concepts/" target="_blank" rel="noopener" className="underline underline-offset-4">
               See them in full ↗
             </a>

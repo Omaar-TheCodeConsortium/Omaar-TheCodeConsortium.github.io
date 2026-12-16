@@ -2,7 +2,7 @@ import { Suspense, lazy } from 'react';
 import { Navigate, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import BakeryDashboard from './pages/BakeryDashboard';
-import HrisDashboard from './pages/HrisDashboard';
+import TccosDemo from './pages/TccosDemo';
 import BespokeSalon from './pages/BespokeSalon';
 import TermsOfService from './pages/TermsOfService';
 import PrivacyPolicy from './pages/PrivacyPolicy';
@@ -35,7 +35,8 @@ export default function App() {
           <Route path="/lab/" element={<ShowcaseArchive />} />
           <Route path="/prototypes" element={<Navigate to="/lab/" replace />} />
           <Route path="/project/bakery-os" element={<BakeryDashboard />} />
-          <Route path="/project/hris-command-center" element={<HrisDashboard />} />
+          <Route path="/products/tccos/demo/" element={<TccosDemo />} />
+          <Route path="/project/hris-command-center" element={<Navigate to="/products/tccos/demo/" replace />} />
           <Route path="/project/bespoke-salon" element={<BespokeSalon />} />
           {/* Old addresses: Spear used to leave for its own site; the project archive is now the Lab. */}
           <Route path="/project/spear" element={<Navigate to="/products/spear-os/" replace />} />

@@ -85,8 +85,8 @@ export default function Layout({ children }) {
         </div>
 
         <p className="mt-10 max-w-[80ch] text-sm font-medium leading-relaxed">
-          Hoxen is a fictional company, created by The Code Consortium as a concept build. Its products, prices and
-          test figures are invented, device figures are illustrative, and nothing ordered here is charged or shipped.
+          Hoxen is a demo brand, designed and built by The Code Consortium. Its products, prices and
+          figures are samples, and nothing ordered here is charged or shipped.
         </p>
       </footer>
     </div>

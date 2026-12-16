@@ -169,7 +169,7 @@ Decided 16 December 2026, replacing the decision of 10 November to index them. I
 
 - Every concept page is `noindex,follow` and is left out of sitemap.xml and llms.txt. The library page stays indexed.
 - robots.txt does not block the concept pages, because a crawler has to fetch a page to see its noindex tag.
-- Every page carries a fixed "Fictional demo by The Code Consortium" label, and each footer says what is invented.
+- Every page carries a fixed "Demo site by The Code Consortium" label, and each footer says what is sample content. (Wording softened on 16 December 2026: say "demo" and "sample", not "fictional" or "invented".).
 - The cost: Lighthouse marks a noindex page down in its SEO score. Quote concept SEO scores with that check set aside.
 
 ## 7. Build order

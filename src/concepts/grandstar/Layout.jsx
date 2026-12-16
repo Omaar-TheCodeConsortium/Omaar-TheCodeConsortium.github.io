@@ -95,8 +95,8 @@ export default function Layout({ children }) {
         </div>
 
         <p className="mt-10 max-w-[80ch] text-sm leading-relaxed text-[color:var(--gs-steel)]">
-          Grandstar Precision is a fictional company, created by The Code Consortium as a concept build. Its plant,
-          people, customers and figures are invented, and no enquiry sent from this site goes anywhere.
+          Grandstar Precision is a demo brand, designed and built by The Code Consortium. Its plant, people,
+          customers and figures are samples, and no enquiry sent from this site goes anywhere.
         </p>
       </footer>
     </div>

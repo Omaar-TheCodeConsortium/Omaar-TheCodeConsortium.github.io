@@ -172,8 +172,8 @@ export default function Layout({ over, tone, children }) {
             <span>{COMPANY.legalName}</span>
             <span>{COMPANY.address}</span>
             <span className="basis-full max-w-[90ch]">
-              Sunloom International is a fictional company, created by The Code Consortium as a concept build. Its
-              products, prices and reviews are invented, and nothing can be bought or sent from this site.
+              Sunloom International is a demo brand, designed and built by The Code Consortium. Its
+              products, prices and reviews are samples, and nothing can be bought or sent from this site.
             </span>
           </div>
         </footer>

@@ -1,0 +1,9 @@
+.demo-cursor { position: fixed; left: 0; top: 0; z-index: 2147483647; pointer-events: none; width: 34px; height: 34px; opacity: 0; will-change: transform; }
+.demo-cursor svg { display: block; filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.35)); }
+.demo-ripple { position: fixed; left: 0; top: 0; z-index: 2147483646; pointer-events: none; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 3px solid #4f46e5; opacity: 0; }
+.demo-ring { position: fixed; z-index: 2147483645; pointer-events: none; border: 3px solid #4f46e5; border-radius: 14px; opacity: 0; }
+/* In the film nobody scrolls, so the bars would only be clutter. */
+.demo-film * { scrollbar-width: none; }
+.demo-film *::-webkit-scrollbar { display: none; }
+/* Buttons that lead to screens left out of the demo. */
+a[href^='/my-cv'], a[href^='/utilities'] { display: none; }
