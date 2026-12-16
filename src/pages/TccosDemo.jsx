@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { BUTTON_DARK, LABEL, TEXT_LINK } from '../components/ProductBits.jsx';
-import TccosWorkflows from '../components/TccosWorkflows.jsx';
 
 const FRAME = 'max-w-screen-2xl mx-auto w-full border-l border-r border-gray-300 bg-white';
 
@@ -34,8 +33,15 @@ export default function TccosDemo() {
   useEffect(() => {
     window.scrollTo(0, 0);
     const frameId = requestAnimationFrame(() => setSrc('/demo/tccos/index.html'));
+    // The films on the About page link here with the screen they were showing.
+    let first = new URLSearchParams(window.location.search).get('screen');
     const hear = (event) => {
-      if (event.source === frame.current?.contentWindow && event.origin === window.location.origin && event.data?.type === 'path') setPath(event.data.path);
+      if (event.source !== frame.current?.contentWindow || event.origin !== window.location.origin) return;
+      if (event.data?.type === 'path') setPath(event.data.path);
+      if (event.data?.type === 'ready' && /^\/[\w/-]+$/.test(first ?? '')) {
+        frame.current.contentWindow.postMessage({ to: 'tccos-demo', type: 'go', path: first }, window.location.origin);
+        first = null;
+      }
     };
     window.addEventListener('message', hear);
     return () => {
@@ -62,7 +68,10 @@ export default function TccosDemo() {
               </h1>
               <p className="text-sm text-gray-600">The real product with sample data. Nothing you change is saved or sent.</p>
             </div>
-            <p className="flex items-center gap-6 text-sm">
+            <p className="flex flex-wrap items-center gap-x-4 text-sm sm:gap-x-6">
+              <a href="#try" className={`${TEXT_LINK} inline-flex min-h-11 items-center`}>
+                What to try <span aria-hidden="true">&nbsp;↓</span>
+              </a>
               <button type="button" onClick={() => tell({ type: 'reset' })} className={`${TEXT_LINK} min-h-11`}>
                 Start again
               </button>
@@ -77,14 +86,14 @@ export default function TccosDemo() {
           </div>
         </section>
 
-        <section aria-labelledby="try-title" className={`${FRAME} border-b border-gray-300`}>
+        <section id="try" aria-labelledby="try-title" className={`${FRAME} scroll-mt-20 border-b border-gray-300`}>
           <div className="grid gap-x-16 gap-y-6 p-6 md:p-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
             <h2 id="try-title" className="text-balance text-4xl font-bold tracking-tight md:text-6xl">
               Twelve things to try
             </h2>
             <div className="flex flex-col items-start gap-6">
               <p className="max-w-md text-gray-600 md:text-lg">
-                You are signed in as an HR manager who can see everything. Press a name and the demo above opens on that screen. The menu on its left has the rest.
+                You are signed in as an HR manager who can see everything. Press a name and the demo above opens on that screen. The menu inside the demo has the rest.
               </p>
               <Link className={BUTTON_DARK} to="/#contact">
                 Talk to us about TCC OS
@@ -109,8 +118,6 @@ export default function TccosDemo() {
             ))}
           </ul>
         </section>
-
-        <TccosWorkflows open={open} frameClass={FRAME} />
       </main>
       <Footer />
     </div>

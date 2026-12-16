@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import { BUTTON_DARK, BUTTON_LIGHT, ExternalLink, LABEL, ModuleList, Phone, Screen, Stage, TEXT_LINK } from '../components/ProductBits.jsx';
 import SpearPreview from '../components/SpearPreview.jsx';
 import TccosFilm from '../components/TccosFilm.jsx';
+import TccosWorkflows from '../components/TccosWorkflows.jsx';
 import ModuleMap from '../components/ModuleMap.jsx';
 import { COMPANY, PRODUCTS, productBySlug } from '../company.js';
 
@@ -57,6 +58,11 @@ export default function ProductPage({ slug }) {
                   Try the demo
                 </Link>
               ) : null}
+              {product.preview === 'tccos' ? (
+                <a className={BUTTON_LIGHT} href="#films">
+                  Watch six jobs done <span aria-hidden="true">&nbsp;↓</span>
+                </a>
+              ) : null}
             </p>
           </div>
           <div className={`flex items-end justify-center gap-4 overflow-hidden px-6 pt-10 md:px-12 ${phones ? '' : 'items-center pb-10'} ${DOTS}`}>
@@ -75,6 +81,13 @@ export default function ProductPage({ slug }) {
         </section>
 
         <div aria-hidden="true" className="h-16 w-full border-b border-t border-gray-300 bg-gray-50" />
+
+        {product.preview === 'tccos' ? (
+          <>
+            <TccosWorkflows frameClass={FRAME} />
+            <div aria-hidden="true" className="h-16 w-full border-b border-t border-gray-300 bg-gray-50" />
+          </>
+        ) : null}
 
         {product.modules.some((module) => module.group) ? (
           <ModuleMap product={product} frame={FRAME} />

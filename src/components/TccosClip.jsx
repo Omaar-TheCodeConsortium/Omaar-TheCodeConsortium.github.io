@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import { give, hasTurn, join, passOn, settle } from './filmTurns.js';
 
 // One short film of TCC OS doing a job: the real front end in a frame, driven by tools/tccos-demo/overlay/clips.ts.
 // `children` gets the step it is on, so the text beside it can follow along.
@@ -7,27 +8,6 @@ import { gsap } from 'gsap';
 const WIDE = { w: 1360, h: 889 };
 const PHONE = { w: 640, h: 704 }; // the app's own small-screen layout
 const PHONE_QUERY = '(max-width: 639px)';
-
-// Only one film plays at a time. Films on screen take turns, in page order.
-const line = [];
-let current = null;
-const give = (clip) => {
-  if (current === clip) return;
-  const before = current;
-  current = clip;
-  before?.sync();
-  clip?.sync();
-};
-const inOrder = () => line.filter((clip) => clip.visible && !clip.paused).sort((a, b) => a.top() - b.top());
-const settle = () => {
-  if (!current || !line.includes(current) || !current.visible || current.paused) give(inOrder()[0] ?? null);
-};
-const passOn = (clip) => {
-  const waiting = inOrder();
-  if (waiting.length < 2) return false;
-  give(waiting[(waiting.indexOf(clip) + 1) % waiting.length]);
-  return true;
-};
 
 export default function TccosClip({ id, alt, onStep, controls }) {
   const box = useRef(null);
@@ -53,13 +33,13 @@ export default function TccosClip({ id, alt, onStep, controls }) {
       loaded: false,
       top: () => el.getBoundingClientRect().top * 4 + el.getBoundingClientRect().left / 100,
       sync: () => {
-        const on = current === clip && !clip.paused;
+        const on = hasTurn(clip) && !clip.paused;
         setPlaying(on);
         if (clip.loaded) tell(on ? 'play' : 'pause');
       },
     };
     self.current = clip;
-    line.push(clip);
+    const leave = join(clip);
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const phone = window.matchMedia(PHONE_QUERY);
@@ -90,9 +70,7 @@ export default function TccosClip({ id, alt, onStep, controls }) {
       watch.disconnect();
       motion.removeEventListener('change', choose);
       phone.removeEventListener('change', choose);
-      line.splice(line.indexOf(clip), 1);
-      if (current === clip) current = null;
-      settle();
+      leave();
     };
   }, [tell]);
 

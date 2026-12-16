@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import FilmControls from './FilmControls.jsx';
+import { give, hasTurn, isWaiting, join, settle } from './filmTurns.js';
 
 // TCC OS at work. This is the product's own front end running with sample data, in a frame:
 // a GSAP script inside it (tools/tccos-demo/overlay/tour.ts) moves the pointer and presses the real buttons.
@@ -30,13 +31,15 @@ export default function TccosFilm({ className = '', play = true, bare = false, o
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [waiting, setWaiting] = useState(false); // another film on the page has the turn
+  const turn = useRef(null);
   const state = useRef({ visible: false, paused: false, play, ready: false, scene: null });
   const calls = useRef({});
 
   const tell = useCallback((message) => frame.current?.contentWindow?.postMessage({ to: 'tccos-demo', ...message }, window.location.origin), []);
   const sync = useCallback(() => {
     const s = state.current;
-    if (s.ready) tell({ type: (bare || s.visible) && s.play && !s.paused ? 'play' : 'pause' });
+    if (s.ready) tell({ type: (bare || (s.visible && hasTurn(turn.current))) && s.play && !s.paused ? 'play' : 'pause' });
   }, [tell, bare]);
 
   useEffect(() => {
@@ -54,6 +57,21 @@ export default function TccosFilm({ className = '', play = true, bare = false, o
     state.current.play = play;
     sync();
   }, [play, sync]);
+
+  // Share the page with the other films. The bare one is run by the home page instead.
+  useEffect(() => {
+    if (bare) return undefined;
+    turn.current = {
+      visible: false,
+      paused: false,
+      top: () => box.current?.getBoundingClientRect().top ?? 0,
+      sync: () => {
+        setWaiting(isWaiting(turn.current));
+        sync();
+      },
+    };
+    return join(turn.current);
+  }, [bare, sync]);
 
   // Load when the film comes near the screen; play only while it is on it.
   useEffect(() => {
@@ -76,7 +94,11 @@ export default function TccosFilm({ className = '', play = true, bare = false, o
     }, { rootMargin: '400px' });
     const watch = new IntersectionObserver(([entry]) => {
       state.current.visible = entry.intersectionRatio >= 0.3;
-      sync();
+      if (turn.current) {
+        turn.current.visible = state.current.visible && !motion.matches;
+        settle();
+        turn.current.sync();
+      } else sync();
     }, { threshold: [0, 0.3] });
     load.observe(box.current);
     watch.observe(box.current);
@@ -137,8 +159,11 @@ export default function TccosFilm({ className = '', play = true, bare = false, o
   }, [size, sync, tell, bare]);
 
   const toggle = () => {
-    state.current.paused = !state.current.paused;
+    state.current.paused = !state.current.paused && !waiting;
     setPaused(state.current.paused);
+    turn.current.paused = state.current.paused;
+    if (!state.current.paused) give(turn.current);
+    else settle();
     sync();
   };
   const jump = (index) => {
@@ -146,6 +171,9 @@ export default function TccosFilm({ className = '', play = true, bare = false, o
     if (reduced || !state.current.ready) return;
     state.current.paused = false;
     setPaused(false);
+    turn.current.paused = false;
+    give(turn.current);
+    sync();
     tell({ type: 'scene', index });
   };
 
@@ -176,7 +204,7 @@ export default function TccosFilm({ className = '', play = true, bare = false, o
           <img src={still(reduced ? active : 0, false)} alt="" width="1360" height="889" loading="lazy" className="h-full w-full object-cover object-top" />
         </picture>
       </div>
-      {bare ? null : <FilmControls scenes={SCENES} active={active} paused={paused} still={reduced} bars={bars} onToggle={toggle} onJump={jump} />}
+      {bare ? null : <FilmControls scenes={SCENES} active={active} paused={paused || waiting} still={reduced} bars={bars} onToggle={toggle} onJump={jump} />}
     </div>
   );
 }

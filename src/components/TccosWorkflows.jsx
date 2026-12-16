@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import TccosClip from './TccosClip.jsx';
 import { TEXT_LINK } from './ProductBits.jsx';
 
-// The films under the demo. Each runs the real app; the names of its steps are lit as the film reaches them.
+// The films on the TCC OS page, under the hero. Each runs the real app; the names of its steps are lit as the film reaches them.
 const FILMS = {
   cv: {
     path: '/recruitment',
@@ -48,7 +49,7 @@ const FILMS = {
   },
 };
 
-function Film({ id, open, layout = 'stack' }) {
+function Film({ id, layout = 'stack' }) {
   const film = FILMS[id];
   const [step, setStep] = useState(-1);
   const words = (
@@ -79,9 +80,9 @@ function Film({ id, open, layout = 'stack' }) {
         alt={film.alt}
         onStep={setStep}
         controls={
-          <button type="button" onClick={() => open(film.path)} className={`${TEXT_LINK} min-h-11 text-sm`}>
+          <Link to={`/products/tccos/demo/?screen=${film.path}`} className={`${TEXT_LINK} inline-flex min-h-11 items-center text-sm`}>
             Try this in the demo
-          </button>
+          </Link>
         }
       />
     </div>
@@ -102,29 +103,29 @@ function Film({ id, open, layout = 'stack' }) {
   );
 }
 
-export default function TccosWorkflows({ open, frameClass }) {
+export default function TccosWorkflows({ frameClass }) {
   const pair = 'grid border-t border-gray-300 lg:grid-cols-2 [&>*+*]:border-t [&>*+*]:border-gray-300 lg:[&>*+*]:border-l lg:[&>*+*]:border-t-0';
   return (
-    <section aria-labelledby="films-title" className={`${frameClass} border-b border-gray-300`}>
+    <section id="films" aria-labelledby="films-title" className={`${frameClass} scroll-mt-20`}>
       <div className="grid gap-x-16 gap-y-6 p-6 md:p-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
-        <h2 id="films-title" className="text-balance text-4xl font-bold tracking-tight md:text-6xl">
+        <h2 id="films-title" className="text-balance text-4xl font-bold tracking-tight md:text-5xl">
           Watch it do the work
         </h2>
         <p className="max-w-md text-gray-600 md:text-lg">Six jobs from start to finish, done by the real app with sample data. The AI replies are simulated here.</p>
       </div>
       <div className="border-t border-gray-300">
-        <Film id="cv" open={open} layout="right" />
+        <Film id="cv" layout="right" />
       </div>
       <div className={pair}>
-        <Film id="ask" open={open} />
-        <Film id="trends" open={open} />
+        <Film id="ask" />
+        <Film id="trends" />
       </div>
       <div className="border-t border-gray-300">
-        <Film id="buy" open={open} layout="left" />
+        <Film id="buy" layout="left" />
       </div>
       <div className={pair}>
-        <Film id="money" open={open} />
-        <Film id="cards" open={open} />
+        <Film id="money" />
+        <Film id="cards" />
       </div>
     </section>
   );

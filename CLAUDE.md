@@ -57,6 +57,6 @@ Both run the product's real front end, not a copy drawn for the website. `tools/
 - `overlay/cvs.ts` holds the three sample CVs; `overlay/scanner.ts` stands in for the barcode camera.
 - `overlay/map.tsx` replaces Google Maps, which needs a paid key.
 - `overlay/tour.ts` is the GSAP film: it presses the app's real buttons, found by their text. If a label changes in the product, the film needs the same change.
-- `overlay/clips.ts` holds the six short films under the demo (`?film=cv`, `ask`, `trends`, `buy`, `money`, `cards`). `src/components/TccosClip.jsx` plays them one at a time; the words beside them are in `src/components/TccosWorkflows.jsx`. Their still pictures are `public/wall/tccos-clip-*.webp`.
+- `overlay/clips.ts` holds the six short films on the product page (`/products/tccos/`), between the hero and "What it does" (`?film=cv`, `ask`, `trends`, `buy`, `money`, `cards`). `src/components/TccosClip.jsx` plays them; `src/components/filmTurns.js` makes sure only one film on a page plays at a time, the hero film included; the words beside them are in `src/components/TccosWorkflows.jsx`. Their still pictures are `public/wall/tccos-clip-*.webp`.
 - Smart Roster AI, Shift Bidding and birthday greetings are not built in the product, so the demo build leaves them out. Do not list them.
 - `src/components/TccosFilm.jsx` holds the camera and controls; `src/pages/TccosDemo.jsx` is the page visitors can use.
