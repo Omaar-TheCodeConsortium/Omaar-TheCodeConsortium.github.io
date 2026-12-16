@@ -1,6 +1,6 @@
 # The Code Consortium website
 
-Vite + React single-page site, hosted on Cloudflare (www.thecodeconsortium.com). `npm run publish:site` publishes it; `hosting/README.md` explains how and has the steps for moving the domain off GitHub Pages. GitHub only runs lint and build. The preview is still on GitHub Pages.
+Vite + React single-page site, hosted on Cloudflare (www.thecodeconsortium.com). A commit on `main` is checked, built and published by `.github/workflows/deploy.yml`; pull requests run lint and build only. `hosting/README.md` has the details and how to roll back. The preview is still on GitHub Pages.
 
 ## Commands
 

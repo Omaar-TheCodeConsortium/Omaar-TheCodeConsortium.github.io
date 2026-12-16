@@ -1,36 +1,59 @@
-# Checks only. The site is published to Cloudflare with `npm run publish:site`; see hosting/README.md.
-name: Build and check
+# Checks every pull request, and publishes to Cloudflare when a commit lands on main. See hosting/README.md.
+name: Build and publish
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# One publish at a time; a newer commit waits for the one before it.
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  build-and-check:
+  site:
     runs-on: ubuntu-latest
+    env:
+      PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'The-Code-Consortium/landing-page' }}
 
     steps:
-      - name: Step 1 - Checkout Repo
+      - name: Get the code
         uses: actions/checkout@v4
 
-      - name: Step 2 - Setup Node.js & Cache
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            worker/package-lock.json
 
-      - name: Step 3 - Install Dependencies
+      - name: Install
         run: npm ci
 
-      - name: Step 4 - Run Linting (Quality Check)
+      - name: Check the code
         run: npm run lint
 
-      - name: Step 5 - Build Artifact
+      - name: Build
         run: npm run build
+
+      - name: Publish to Cloudflare
+        if: env.PUBLISH == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Not published. Add the repository secret CLOUDFLARE_API_TOKEN; hosting/README.md says how."
+            exit 1
+          fi
+          npm ci --prefix worker
+          cd worker
+          npx wrangler deploy --config ../hosting/wrangler.toml

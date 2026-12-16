@@ -13,13 +13,9 @@ const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
 const server = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
-const { render, prerenderRoutes, getMeta, isIndexable, LIBRARY_PATH, MAIN_ROUTES, SITE_URL, SITE_NAME, SHARE_HOST, SHARE_IMAGE, FORMS_CONNECTED, ANALYTICS_TOKEN, IS_PREVIEW } = server;
+const { render, prerenderRoutes, getMeta, isIndexable, LIBRARY_PATH, MAIN_ROUTES, SITE_URL, SITE_NAME, SHARE_HOST, SHARE_IMAGE, FORMS_CONNECTED, IS_PREVIEW } = server;
 
-let template = await readFile(path.join(dist, 'index.html'), 'utf8');
-if (!IS_PREVIEW && ANALYTICS_TOKEN) {
-  const beacon = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: ANALYTICS_TOKEN })}'></script>`;
-  template = template.replace('</body>', `  ${beacon}\n  </body>`);
-}
+const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 
 // Vite's manifest maps each source file to the hashed CSS and JS it was built into.
 const manifestPath = path.join(dist, '.vite', 'manifest.json');
@@ -177,5 +173,4 @@ console.log(`prerender: wrote ${written} pages, sitemap.xml (${indexable.length}
 // What was left out of the launch, so that it is not forgotten.
 const later = await readFile(path.join(root, 'docs', 'after-launch.md'), 'utf8');
 const open = later.split('\n').filter((line) => line.startsWith('- [ ]')).length;
-if (!IS_PREVIEW && !ANALYTICS_TOKEN) console.log('Page visits are not being counted: set ANALYTICS_TOKEN in src/analytics.js');
 if (open) console.log(`Still to bring back: ${open} items in docs/after-launch.md`);

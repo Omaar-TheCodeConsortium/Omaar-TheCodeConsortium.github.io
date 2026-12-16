@@ -10,7 +10,7 @@ Nothing here shows as missing on the site: the label or section is simply not th
 - [ ] **Founders' note.** Three to five sentences on why the company was started and where it is going. `FOUNDER_NOTE`
 - [ ] **"Where we are" timeline.** Needs a date for every step, and the last step needs its text: Spear Tea OS released, Spear OS live with its first customer, TCC OS built, and what comes next. `TIMELINE`
 
-- [ ] **Page-visit analytics.** Cloudflare Web Analytics, agreed December 2026 and named in the Privacy Policy. Put the token in `src/analytics.js`; best done before launch.
+- [x] **Page-visit analytics.** On since 17 December 2026. Cloudflare adds Web Analytics to every page by itself ("Automatic setup"), so there is no code for it here.
 - [ ] **Legal check.** Have a lawyer read the Privacy Policy and Terms when the company is registered.
 - [ ] **Privacy pages for Spear OS and Spear Tea OS.** Neither product site has one.
 
