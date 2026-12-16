@@ -152,8 +152,8 @@ The fix is pre-rendering: at build time, every concept page is written out as a 
 
 ### Site-wide
 
-- **sitemap.xml and robots.txt** covering the concept pages
-- **llms.txt:** a plain-text summary of each site for AI assistants. This is a new convention, not a standard, and it is uncertain how many AI systems read it. It is cheap to include
+- **sitemap.xml and robots.txt** covering the company's own pages and the concept library
+- **llms.txt:** a plain-text summary of the company's pages for AI assistants. This is a new convention, not a standard, and it is uncertain how many AI systems read it. It is cheap to include
 
 ### What is deliberately left out
 
@@ -163,11 +163,14 @@ The fix is pre-rendering: at build time, every concept page is written out as a 
 
 Each concept is run through Google's Lighthouse audit and its structured-data test. The library page shows each concept's measured scores. Only measured numbers are shown.
 
-### Decided: concept pages are indexed
+### Decided: concept pages are not indexed
 
-Decided 10 November 2026. Search engines may index the concept pages, so audit scores are complete and prospects can verify them.
+Decided 16 December 2026, replacing the decision of 10 November to index them. In October 2026 Google's guidance named AI-generated headshots and made-up names, used to pass content off as the work of human experts, as deceptive. The concepts are openly fictional, but there is no search value worth the risk of being misread.
 
-Each page carries a visible "concept build by The Code Consortium" label, and the same wording appears in its description for search engines, so nobody mistakes the brand for a real company.
+- Every concept page is `noindex,follow` and is left out of sitemap.xml and llms.txt. The library page stays indexed.
+- robots.txt does not block the concept pages, because a crawler has to fetch a page to see its noindex tag.
+- Every page carries a fixed "Fictional demo by The Code Consortium" label, and each footer says what is invented.
+- The cost: Lighthouse marks a noindex page down in its SEO score. Quote concept SEO scores with that check set aside.
 
 ## 7. Build order
 

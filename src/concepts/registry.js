@@ -1,8 +1,9 @@
 // Single source of truth for the concept builds.
 // Read by the library page, the router, the transition, the SEO layer and the pre-render script.
 //
-// status: 'planned' -> holding page, hidden from search engines and the sitemap
-//         'live'    -> full site, indexed
+// status: 'planned' -> holding page
+//         'live'    -> full site
+// Either way the pages stay out of search engines and the sitemap (see src/seo/meta.js).
 //
 // palette: two quiet colours and one loud one. `onLoud` is the text colour that
 // passes contrast on top of `loud`. Run `npm run check:contrast` after changing any of these.

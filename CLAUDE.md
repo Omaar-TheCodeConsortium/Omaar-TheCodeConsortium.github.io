@@ -28,7 +28,7 @@ Mock sites for fictional Chinese export brands, used as sales material. The full
 
 ### How it fits together
 
-- `src/concepts/registry.js`: the one list of concepts. Routes, the library page, the transition, head tags and pre-rendering all read from it. Set `status: 'live'` when a concept is finished; until then it is hidden from search engines and the sitemap.
+- `src/concepts/registry.js`: the one list of concepts. Routes, the library page, the transition, head tags and pre-rendering all read from it. Set `status: 'live'` when a concept is finished. Concept pages are never indexed or listed in the sitemap, only the library page is.
 - `src/concepts/<brand>/index.jsx`: the entry for each concept, loaded on demand. Import that brand's fonts here (self-hosted through `@fontsource`), so they are only downloaded for that concept.
 - `src/concepts/ConceptShell.jsx`: wraps every concept. Sets the palette variables, switches off the main site's 92% page zoom, and provides the way back to the library.
 - `src/concepts/portal/`: the full-screen transition between the library and a concept.

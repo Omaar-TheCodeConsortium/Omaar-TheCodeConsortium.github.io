@@ -157,14 +157,17 @@ function libraryMeta() {
   };
 }
 
+// Concept sites show invented companies, people and reviews, so none of their pages are offered to
+// search engines. The library page, which says what they are, is the one that gets indexed. Crawlers
+// must still be able to fetch the pages to see this tag, so robots.txt does not block them.
+const CONCEPT_ROBOTS = 'noindex,follow';
+
 function conceptMeta(concept) {
-  const live = concept.status === 'live';
   return {
     title: `${concept.name} | Concept build by ${SITE_NAME}`,
     description: `${concept.summary} ${concept.name} is a fictional company: this is a concept build by ${SITE_NAME}.`,
     canonical: `${SITE_URL}${concept.path}`,
-    // Unfinished concepts stay out of search results until they are built.
-    robots: live ? 'index,follow' : 'noindex,follow',
+    robots: CONCEPT_ROBOTS,
     ogType: 'website',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -194,7 +197,7 @@ function pageMeta(concept, page) {
     title: isHome ? `${concept.name}: ${page.title}` : `${page.title} | ${concept.name}`,
     description: `${page.description} ${fictional}`,
     canonical: url,
-    robots: concept.status === 'live' ? 'index,follow' : 'noindex,follow',
+    robots: CONCEPT_ROBOTS,
     ogType: 'website',
     jsonLd: {
       '@context': 'https://schema.org',

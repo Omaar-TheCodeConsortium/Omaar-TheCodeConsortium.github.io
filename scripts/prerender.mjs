@@ -13,7 +13,7 @@ const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
 const server = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
-const { render, prerenderRoutes, getMeta, isIndexable, CONCEPTS, LIBRARY_PATH, MAIN_ROUTES, SITE_URL, SITE_NAME, IS_PREVIEW } = server;
+const { render, prerenderRoutes, getMeta, isIndexable, LIBRARY_PATH, MAIN_ROUTES, SITE_URL, SITE_NAME, IS_PREVIEW } = server;
 
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 
@@ -121,7 +121,7 @@ const sitemap = [
 await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 
 // llms.txt: a plain-text guide for AI assistants. A convention, not a standard.
-const liveConcepts = CONCEPTS.filter((concept) => concept.status === 'live');
+// Like the sitemap, it lists the concept library but not the fictional sites inside it.
 const llms = [
   `# ${SITE_NAME}`,
   '',
@@ -136,16 +136,6 @@ const llms = [
   '## Concept builds',
   '',
   `- [Concept Builds](${SITE_URL}${LIBRARY_PATH}): Concept websites built for fictional companies, from export brands to a local salon, to show the range of work. None of the companies shown are real.`,
-  ...liveConcepts.flatMap((concept) => [
-    '',
-    `### ${concept.name}`,
-    '',
-    `${concept.summary} Fictional company; concept build by ${SITE_NAME}.`,
-    '',
-    ...(concept.routes ?? [{ path: concept.path, title: concept.name, description: concept.summary }]).map(
-      (page) => `- [${page.title}](${SITE_URL}${page.path}): ${page.description}`,
-    ),
-  ]),
   '',
 ].join('\n');
 await writeFile(path.join(dist, 'llms.txt'), llms);
