@@ -32,7 +32,7 @@ const SECTIONS = [
   {
     title: 'Services We Use',
     text: [
-      'These companies handle data for us so that the Site works: GitHub hosts the Site; Cloudflare runs our domain’s DNS, receives our forms, checks that the sender is a person, emails the forms to us and counts visits; Zoho and Spacemail provide our mailboxes; and Google Fonts supplies the typefaces, which means your browser contacts Google when a page loads. They may process data outside Sri Lanka. If we start or stop using a service, we will update this list.',
+      'These companies handle data for us so that the Site works: Cloudflare hosts the Site, runs our domain’s DNS, receives our forms, checks that the sender is a person, emails the forms to us and counts visits; Zoho and Spacemail provide our mailboxes; and Google Fonts supplies the typefaces, which means your browser contacts Google when a page loads. They may process data outside Sri Lanka. If we start or stop using a service, we will update this list.',
     ],
   },
   {
@@ -59,7 +59,7 @@ export default function PrivacyPolicy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="December 16, 2026"
+      updated="December 17, 2026"
       sections={SECTIONS}
       contactTitle="Inquiries and data requests"
       contactText="If you have any questions or data requests related to this Privacy Policy, please email us directly:"

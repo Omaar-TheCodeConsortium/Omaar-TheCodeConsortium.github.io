@@ -1,4 +1,5 @@
-name: Build and Deploy
+# Checks only. The site is published to Cloudflare with `npm run publish:site`; see hosting/README.md.
+name: Build and check
 
 on:
   push:
@@ -9,10 +10,10 @@ on:
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  build-and-deploy:
+  build-and-check:
     runs-on: ubuntu-latest
 
     steps:
@@ -33,11 +34,3 @@ jobs:
 
       - name: Step 5 - Build Artifact
         run: npm run build
-
-      - name: Step 6 - Deploy to gh-pages
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
-          cname: www.thecodeconsortium.com

@@ -1,6 +1,6 @@
 # The Code Consortium website
 
-Vite + React single-page site, deployed to GitHub Pages (www.thecodeconsortium.com) by `.github/workflows/deploy.yml` when a commit lands on `main`. Pull requests run lint and build only.
+Vite + React single-page site, hosted on Cloudflare (www.thecodeconsortium.com). `npm run publish:site` publishes it; `hosting/README.md` explains how and has the steps for moving the domain off GitHub Pages. GitHub only runs lint and build. The preview is still on GitHub Pages.
 
 ## Commands
 
@@ -44,7 +44,7 @@ Demo sites for sample Chinese export brands, used as sales material. The full pl
 - `src/concepts/portal/`: the full-screen transition between the library and a concept.
 - `src/seo/meta.js`: titles, descriptions, canonical addresses and structured data.
 - `scripts/prerender.mjs`: runs after the build and writes each concept route as a complete HTML file, plus `sitemap.xml` and `llms.txt`.
-- Internal links to concept pages end with a slash (`/concepts/grandstar/`), matching how GitHub Pages serves them.
+- Internal links to concept pages end with a slash (`/concepts/grandstar/`), matching how the host serves them.
 - Code that runs during rendering must not touch `window` or `document`; pre-rendering runs it in Node. Use effects.
 
 ## TCC OS demo (`/products/tccos/demo/` and the film on `/products/tccos/`)

@@ -1,0 +1,6 @@
+# Sends thecodeconsortium.com to www.thecodeconsortium.com. Deployed once; see hosting/README.md.
+name = "tcc-apex-redirect"
+main = "index.js"
+compatibility_date = "2025-06-01"
+workers_dev = false
+routes = [{ pattern = "thecodeconsortium.com", custom_domain = true }]

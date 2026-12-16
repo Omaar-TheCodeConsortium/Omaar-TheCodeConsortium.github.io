@@ -1,0 +1,12 @@
+# The company website on Cloudflare. `npm run publish:site` builds it and puts it live; see hosting/README.md.
+name = "tcc-website"
+compatibility_date = "2025-06-01"
+
+# Its own Cloudflare address, for checking a build. public/_headers keeps it out of search engines.
+workers_dev = true
+
+# Serves the built files and nothing else. There is no script, so requests are free and unlimited.
+[assets]
+directory = "../dist"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"

@@ -3,15 +3,14 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://The-Code-Consortium.github.io/landing-page",
+  "homepage": "https://www.thecodeconsortium.com",
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "build:preview": "VITE_PREVIEW=1 npm run build",
     "check:contrast": "node scripts/check-contrast.mjs",
     "lint": "eslint .",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist",
+    "publish:site": "npm run lint && npm run build && cd worker && npx wrangler deploy --config ../hosting/wrangler.toml",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -44,7 +43,6 @@
     "eslint": "^10.3.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
-    "gh-pages": "^6.3.0",
     "globals": "^17.6.0",
     "postcss": "^8.5.15",
     "sharp": "^0.35.5",

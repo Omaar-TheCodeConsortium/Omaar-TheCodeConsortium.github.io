@@ -1,0 +1,5 @@
+# Old page addresses, read by Cloudflare. The same list is in src/App.jsx for links inside the site.
+/project/spear /products/spear-os/ 301
+/project/hris-command-center /products/tccos/demo/ 301
+/prototypes /lab/ 301
+/showcase /lab/ 301

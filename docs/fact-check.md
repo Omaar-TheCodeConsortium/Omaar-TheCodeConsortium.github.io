@@ -9,7 +9,7 @@ Done 16 December 2026, because Google's October 2026 guidance asks for every AI-
 - TCC OS: the modules are complete. The list was checked against the code of its repository and grew from 6 to 23 (the page counts a few parts of the same screen separately, such as the CV reader). Smart Roster AI, Shift Bidding and birthday greetings are not built, so they are not listed. Features that exist only as placeholders there are not listed.
 - BakeryOS and Bespoke Salon are Lab demos, no longer "ready to deploy".
 - Founders' bios are correct. Their AI-generated portraits were replaced with silhouettes.
-- Privacy Policy and Terms were corrected. The site is hosted by GitHub Pages; mail is Zoho (thecodeconsortium.com) and Spacemail (spear-os.com).
+- Privacy Policy and Terms were corrected. The site is hosted by Cloudflare (moved from GitHub Pages, December 2026); mail is Zoho (thecodeconsortium.com) and Spacemail (spear-os.com).
 - Spear OS has 19 modules, as in the new Spear website. spear-os.com is out of date.
 - Contact form messages are answered within two working days.
 - Based in Kandy, founded July 2026, not registered yet.
