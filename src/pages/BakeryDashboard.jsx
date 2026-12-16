@@ -793,26 +793,26 @@ const BakeryDashboard = () => {
                             {/* Left Column: POS Technical Narratives */}
                             <div className="md:col-span-8 p-8 md:p-12 border-r border-orange-400/80 space-y-12 md:space-y-16">
                                 <div className="space-y-4">
-                                    <span className="text-[10px] font-mono text-orange-600 font-bold uppercase tracking-[0.4em] block">[ 01 ] TRANSACTIONAL INTEGRITY</span>
-                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-slate-800 leading-tight">Database Locks & Stock Syncing</h2>
+                                    <span className="text-[10px] font-mono text-orange-600 font-bold uppercase tracking-[0.4em] block">[ 01 ] AT THE COUNTER</span>
+                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-slate-800 leading-tight">Billing and stock together</h2>
                                     <p className="text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl">
-                                        High-volume checkout counters demand absolute transactional reliability. The POS engine is backed by a secure PostgreSQL isolation loop that guarantees atomic decrement of stock quantities, preventing race conditions or double-spend billing errors.
+                                        The cashier searches for a product, adds it to the bill and takes cash or card. The billing screen shows how many of each item are left.
                                     </p>
                                 </div>
 
                                 <div className="space-y-4">
-                                    <span className="text-[10px] font-mono text-orange-600 font-bold uppercase tracking-[0.4em] block">[ 02 ] THE PERFORMANCE LAYER</span>
-                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-slate-800 leading-tight">Offline Capability & Sync Queue</h2>
+                                    <span className="text-[10px] font-mono text-orange-600 font-bold uppercase tracking-[0.4em] block">[ 02 ] BEHIND THE COUNTER</span>
+                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-slate-800 leading-tight">Wastage and discounts</h2>
                                     <p className="text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl">
-                                        Should local store networks disconnect, the terminal continues billing transactions locally on IndexedDB. Once connectivity is restored, items, discounts, and payment logs queue and push atomically in sub-100ms batches.
+                                        Staff record what was thrown away, and set discounts with a start and end date.
                                     </p>
                                 </div>
 
                                 <div className="space-y-4">
-                                    <span className="text-[10px] font-mono text-orange-600 font-bold uppercase tracking-[0.4em] block">[ 03 ] FINANCIAL REPORTING</span>
-                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-slate-800 leading-tight">Automated Ledger Reconciliation</h2>
+                                    <span className="text-[10px] font-mono text-orange-600 font-bold uppercase tracking-[0.4em] block">[ 03 ] END OF THE SHIFT</span>
+                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-slate-800 leading-tight">Shift reports and sales history</h2>
                                     <p className="text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl">
-                                        Wastage statistics and sales logs compile dynamically to build real-time profit and loss matrix sheets. Ledger calculations reduce audit mismatch periods from typical 24-hour gaps to zero.
+                                        Closing the counter produces a summary of cash sales, card sales and transactions. Past bills can be searched by number and date.
                                     </p>
                                 </div>
                             </div>
@@ -820,23 +820,23 @@ const BakeryDashboard = () => {
                             {/* Right Column: Light Theme POS Metadata */}
                             <div className="md:col-span-4 bg-white/[0.25] backdrop-blur-md p-8 md:p-12 space-y-10 flex flex-col justify-between">
                                 <div className="border-b border-orange-400/80 pb-6">
-                                    <span className="text-[10px] font-mono text-orange-600 uppercase block mb-2 tracking-[0.2em] font-bold">CLIENT</span>
-                                    <span className="font-sans text-xl md:text-2xl font-bold text-slate-800 tracking-tight">Apex Retail Holdings</span>
+                                    <span className="text-[10px] font-mono text-orange-600 uppercase block mb-2 tracking-[0.2em] font-bold">WHAT THIS IS</span>
+                                    <span className="font-sans text-xl md:text-2xl font-bold text-slate-800 tracking-tight">Our own experiment, with sample data</span>
                                 </div>
 
                                 <div className="border-b border-orange-400/80 pb-6">
-                                    <span className="text-[10px] font-mono text-orange-600 uppercase block mb-2 tracking-[0.2em] font-bold">ROLE</span>
+                                    <span className="text-[10px] font-mono text-orange-600 uppercase block mb-2 tracking-[0.2em] font-bold">WHAT IT COVERS</span>
                                     <div className="space-y-1.5">
-                                        <span className="font-sans text-sm md:text-base font-bold text-slate-700 block">POS Integration</span>
-                                        <span className="font-sans text-sm md:text-base font-bold text-slate-700 block">Full-Stack Database Architecture</span>
-                                        <span className="font-sans text-sm md:text-base font-bold text-slate-700 block">Real-time Data Streams</span>
+                                        <span className="font-sans text-sm md:text-base font-bold text-slate-700 block">Billing and discounts</span>
+                                        <span className="font-sans text-sm md:text-base font-bold text-slate-700 block">Stock and wastage</span>
+                                        <span className="font-sans text-sm md:text-base font-bold text-slate-700 block">Shift reports</span>
                                     </div>
                                 </div>
 
                                 <div>
-                                    <span className="text-[10px] font-mono text-orange-600 uppercase block mb-4 tracking-[0.2em] font-bold">CORE TECH</span>
+                                    <span className="text-[10px] font-mono text-orange-600 uppercase block mb-4 tracking-[0.2em] font-bold">THIS DEMO IS BUILT WITH</span>
                                     <div className="flex flex-wrap gap-2">
-                                        {['REACT.JS', 'INDEXEDDB', 'POSTGRESQL', 'REDIS', 'DOCKER', 'TAILWIND CSS'].map((tech) => (
+                                        {['REACT', 'TAILWIND CSS'].map((tech) => (
                                             <span key={tech} className="px-3 py-1 bg-white border border-orange-400/60 rounded-full text-slate-600 font-mono text-[9px] uppercase tracking-wider">
                                                 {tech}
                                             </span>
@@ -865,14 +865,14 @@ const BakeryDashboard = () => {
                                     {...globalRevealProps}
                                 >
                                     <div className="mb-6 overflow-hidden rounded-xl border border-orange-100 relative aspect-[16/10] bg-slate-50 p-4">
-                                        <img alt="Secure Access" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bakery-login.png" />
+                                        <img alt="BakeryOS sign-in screen" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bakery-login.png" />
                                         <div className="absolute inset-0 bg-orange-900/5 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
                                     </div>
                                     <div className="flex justify-between items-start border-l border-orange-500/40 pl-5 mb-1">
                                         <div>
                                             <span className="text-[10px] font-mono text-orange-600 uppercase tracking-[0.3em] block mb-1.5">01 / SECURITY</span>
                                             <h4 className="font-sans text-lg md:text-xl font-bold text-slate-800 group-hover:text-orange-600 transition-colors leading-snug">Secure Access</h4>
-                                            <p className="text-xs text-slate-500 mt-2 font-medium leading-relaxed">Encrypted cashier login portal ensuring secure terminal access and shift tracking.</p>
+                                            <p className="text-xs text-slate-500 mt-2 font-medium leading-relaxed">Each cashier signs in with their own username and password.</p>
                                         </div>
                                     </div>
                                 </motion.div>
@@ -883,14 +883,14 @@ const BakeryDashboard = () => {
                                     {...globalRevealProps}
                                 >
                                     <div className="mb-6 overflow-hidden rounded-xl border border-orange-100 relative aspect-[16/10] bg-slate-50 p-4">
-                                        <img alt="Live Notifications" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bakery-notifications.png" />
+                                        <img alt="BakeryOS notifications: a counter opened, and a shift summary" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bakery-notifications.png" />
                                         <div className="absolute inset-0 bg-orange-900/5 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
                                     </div>
                                     <div className="flex justify-between items-start border-l border-orange-500/40 pl-5 mb-1">
                                         <div>
                                             <span className="text-[10px] font-mono text-orange-600 uppercase tracking-[0.3em] block mb-1.5">02 / NOTIFICATIONS</span>
                                             <h4 className="font-sans text-lg md:text-xl font-bold text-slate-800 group-hover:text-orange-600 transition-colors leading-snug">Live Notifications</h4>
-                                            <p className="text-xs text-slate-500 mt-2 font-medium leading-relaxed">Real-time alerts and system activities for shift summaries and counter status.</p>
+                                            <p className="text-xs text-slate-500 mt-2 font-medium leading-relaxed">Alerts when a counter opens or closes, with the shift summary.</p>
                                         </div>
                                     </div>
                                 </motion.div>
@@ -901,7 +901,7 @@ const BakeryDashboard = () => {
                                     {...globalRevealProps}
                                 >
                                     <div className="mb-6 overflow-hidden rounded-xl border border-orange-100 relative aspect-[16/10] bg-slate-50 p-4">
-                                        <img alt="Discount Management" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bakery-discounts.png" />
+                                        <img alt="BakeryOS discounts screen, with search and validity dates" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bakery-discounts.png" />
                                         <div className="absolute inset-0 bg-orange-900/5 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
                                     </div>
                                     <div className="flex justify-between items-start border-l border-orange-500/40 pl-5 mb-1">
@@ -919,7 +919,7 @@ const BakeryDashboard = () => {
                                     {...globalRevealProps}
                                 >
                                     <div className="mb-6 overflow-hidden rounded-xl border border-orange-100 relative aspect-[16/10] bg-slate-50 p-4">
-                                        <img alt="Sales History" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bakery-sales.png" />
+                                        <img alt="BakeryOS sales history, with the day’s totals and a date filter" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bakery-sales.png" />
                                         <div className="absolute inset-0 bg-orange-900/5 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
                                     </div>
                                     <div className="flex justify-between items-start border-l border-orange-500/40 pl-5 mb-1">
@@ -950,7 +950,7 @@ const BakeryDashboard = () => {
                             Project Showcase
                         </h2>
                         <p className="font-sans text-sm md:text-base leading-relaxed tracking-wide text-slate-500 mt-4 max-w-xl">
-                            A selection of other engineered platforms and high-performance digital assets built for modern enterprises.
+                            Other systems we have built.
                         </p>
                     </motion.div>
 
@@ -968,7 +968,7 @@ const BakeryDashboard = () => {
                             >
                                 <div className="overflow-hidden rounded-xl border border-orange-100 relative aspect-[16/9] mb-6">
                                     <img
-                                        alt="HRIS Command Center"
+                                        alt="TCC OS command centre: staff, leave and client totals"
                                         className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
                                         src="/image(5).png"
                                     />
@@ -976,12 +976,12 @@ const BakeryDashboard = () => {
                                 </div>
                                 <div className="flex justify-between items-end border-l border-orange-500/40 pl-4 mt-auto">
                                     <div>
-                                        <span className="text-[9px] font-mono text-orange-600 uppercase tracking-[0.2em] block mb-1">CASE STUDY / 01</span>
+                                        <span className="text-[9px] font-mono text-orange-600 uppercase tracking-[0.2em] block mb-1">EARLY BUILD / 01</span>
                                         <h3 className="font-sans text-xl font-bold text-slate-800 group-hover:text-orange-600 transition-colors leading-snug">
                                             HRIS Command Center
                                         </h3>
                                         <p className="text-xs text-slate-500 mt-1.5 leading-relaxed max-w-sm">
-                                            A comprehensive employee management system and HR architecture dashboard tracking operations and activity timelines.
+                                            An early build of TCC OS: rosters, leave, payroll and staff transport for shift-based companies.
                                         </p>
                                     </div>
                                     <span className="material-symbols-outlined text-orange-600 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
@@ -1004,7 +1004,7 @@ const BakeryDashboard = () => {
                             >
                                 <div className="overflow-hidden rounded-xl border border-orange-100 relative aspect-[16/9] mb-6">
                                     <img
-                                        alt="Bespoke Salon Portal"
+                                        alt="Bespoke Salon overview: revenue, bookings and stock alerts"
                                         className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
                                         src="/salon-showcase.png"
                                     />
@@ -1012,12 +1012,12 @@ const BakeryDashboard = () => {
                                 </div>
                                 <div className="flex justify-between items-end border-l border-orange-500/40 pl-4 mt-auto">
                                     <div>
-                                        <span className="text-[9px] font-mono text-orange-600 uppercase tracking-[0.2em] block mb-1">CASE STUDY / 02</span>
+                                        <span className="text-[9px] font-mono text-orange-600 uppercase tracking-[0.2em] block mb-1">EXPERIMENT / 02</span>
                                         <h3 className="font-sans text-xl font-bold text-slate-800 group-hover:text-orange-600 transition-colors leading-snug">
                                             Bespoke Salon Portal
                                         </h3>
                                         <p className="text-xs text-slate-500 mt-1.5 leading-relaxed max-w-sm">
-                                            A smart scheduling and management interface for high-end salon operations.
+                                            Bookings, client records, treatments and retail stock for a hair salon.
                                         </p>
                                     </div>
                                     <span className="material-symbols-outlined text-orange-600 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">

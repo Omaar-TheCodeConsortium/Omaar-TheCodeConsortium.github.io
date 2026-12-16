@@ -24,7 +24,7 @@ const STANDARD = [
   },
   {
     term: 'Access',
-    detail: 'Usable from the keyboard, readable contrast, and touch targets of at least 44 pixels.',
+    detail: 'Usable from the keyboard, readable contrast, and buttons big enough to tap.',
   },
 ];
 

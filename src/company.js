@@ -69,7 +69,7 @@ export const PRODUCTS = [
     modules: [
       { group: 'Hotel', name: 'Hotel PMS', detail: 'Rooms, reservations and the guest folio in one record.', status: 'built' },
       { group: 'Hotel', name: 'Booking engine', detail: 'Commission-free bookings on the hotel’s own website.', status: 'built' },
-      { group: 'Hotel', name: 'Channel manager', detail: 'Booking.com, Expedia, Agoda and Airbnb kept in step, so no room is sold twice.', status: 'built' },
+      { group: 'Hotel', name: 'Channel manager', detail: 'Booking.com, Expedia, Agoda and Airbnb kept in step, to prevent double bookings.', status: 'built' },
       { group: 'Hotel', name: 'Revenue management', detail: 'Rates that follow occupancy and demand, sent to every channel at once.', status: 'built' },
       { group: 'Hotel', name: 'Sales and banqueting', detail: 'Event orders that block rooms, hold spaces and order the food.', status: 'built' },
       { group: 'Restaurant', name: 'Offline POS', detail: 'A desktop till that keeps trading when the internet drops.', status: 'built' },

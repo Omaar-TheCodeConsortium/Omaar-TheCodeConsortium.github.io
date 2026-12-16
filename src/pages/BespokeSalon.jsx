@@ -465,26 +465,26 @@ const BespokeSalon = () => {
                             {/* Left Column: Salon Technical Narratives */}
                             <div className="md:col-span-8 p-8 md:p-12 border-r border-indigo-500/80 space-y-12 md:space-y-16">
                                 <div className="space-y-4">
-                                    <span className="text-[10px] font-mono text-[#5b58f4] font-bold uppercase tracking-[0.4em] block">[ 01 ] REAL-TIME QUEUE MGMT</span>
-                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-slate-800 leading-tight">Live Stylist Dispatch & Auto-Scheduling</h2>
+                                    <span className="text-[10px] font-mono text-[#5b58f4] font-bold uppercase tracking-[0.4em] block">[ 01 ] THE DAY’S BOOKINGS</span>
+                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-slate-800 leading-tight">Appointments in one queue</h2>
                                     <p className="text-sm md:text-base text-slate-500 leading-relaxed max-w-2xl">
-                                        Our autonomous salon scheduling system allocates client appointments dynamically based on stylist credentials, specialized cuts, and real-time chair occupancy matrices. Conflict queues reconcile in sub-second durations.
+                                        Bookings come in as requests. The salon approves or cancels each one from a single list.
                                     </p>
                                 </div>
 
                                 <div className="space-y-4">
-                                    <span className="text-[10px] font-mono text-[#5b58f4] font-bold uppercase tracking-[0.4em] block">[ 02 ] SALON INTELLIGENCE</span>
-                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-slate-800 leading-tight">Bespoke Product & Stock Management</h2>
+                                    <span className="text-[10px] font-mono text-[#5b58f4] font-bold uppercase tracking-[0.4em] block">[ 02 ] THE SHELF</span>
+                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-slate-800 leading-tight">Retail stock</h2>
                                     <p className="text-sm md:text-base text-slate-500 leading-relaxed max-w-2xl">
-                                        Integrated alerts query formula ingredients, color developer levels, and hair treatment inventories locally. Low-stock flags push instantly to the supplier dashboard to trigger automatic replenishment flows.
+                                        Every product for sale has a price and a stock count. Anything running low is flagged so it can be restocked.
                                     </p>
                                 </div>
 
                                 <div className="space-y-4">
-                                    <span className="text-[10px] font-mono text-[#5b58f4] font-bold uppercase tracking-[0.4em] block">[ 03 ] FINANCIAL REPORTING</span>
-                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-slate-800 leading-tight">Dynamic Retail Sales Summary</h2>
+                                    <span className="text-[10px] font-mono text-[#5b58f4] font-bold uppercase tracking-[0.4em] block">[ 03 ] THE CLIENTS</span>
+                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-slate-800 leading-tight">Client records and totals</h2>
                                     <p className="text-sm md:text-base text-slate-500 leading-relaxed max-w-2xl">
-                                        Wastage parameters, stylist commission percentages, and retail orders aggregate instantly to compile visual revenue reports. Ledger matrices reduce audit cycles from monthly runs to real-time.
+                                        Each client’s appointments, spending and last visit are kept together, and the overview adds up revenue and completed bookings.
                                     </p>
                                 </div>
                             </div>
@@ -492,23 +492,23 @@ const BespokeSalon = () => {
                             {/* Right Column: Cool Light Theme POS Metadata */}
                             <div className="md:col-span-4 bg-white/[0.25] backdrop-blur-md p-8 md:p-12 space-y-10 flex flex-col justify-between">
                                 <div className="border-b-2 border-slate-300 pb-6">
-                                    <span className="text-[10px] font-mono text-[#5b58f4] uppercase block mb-2 tracking-[0.2em] font-bold">CLIENT</span>
-                                    <span className="font-sans text-xl md:text-2xl font-bold text-slate-800 tracking-tight">Bespoke Stylists Ltd</span>
+                                    <span className="text-[10px] font-mono text-[#5b58f4] uppercase block mb-2 tracking-[0.2em] font-bold">WHAT THIS IS</span>
+                                    <span className="font-sans text-xl md:text-2xl font-bold text-slate-800 tracking-tight">Our own experiment, with sample data</span>
                                 </div>
 
                                 <div className="border-b-2 border-slate-300 pb-6">
-                                    <span className="text-[10px] font-mono text-[#5b58f4] uppercase block mb-2 tracking-[0.2em] font-bold">ROLE</span>
+                                    <span className="text-[10px] font-mono text-[#5b58f4] uppercase block mb-2 tracking-[0.2em] font-bold">WHAT IT COVERS</span>
                                     <div className="space-y-1.5">
-                                        <span className="font-sans text-sm md:text-base font-bold text-slate-700 block">Salon Architecture & Portal</span>
-                                        <span className="font-sans text-sm md:text-base font-bold text-slate-700 block">Commission Matrix Design</span>
-                                        <span className="font-sans text-sm md:text-base font-bold text-slate-700 block">Automated Refill Flows</span>
+                                        <span className="font-sans text-sm md:text-base font-bold text-slate-700 block">Bookings and clients</span>
+                                        <span className="font-sans text-sm md:text-base font-bold text-slate-700 block">Treatment menu</span>
+                                        <span className="font-sans text-sm md:text-base font-bold text-slate-700 block">Retail stock and orders</span>
                                     </div>
                                 </div>
 
                                 <div>
-                                    <span className="text-[10px] font-mono text-[#5b58f4] uppercase block mb-4 tracking-[0.2em] font-bold">CORE TECH</span>
+                                    <span className="text-[10px] font-mono text-[#5b58f4] uppercase block mb-4 tracking-[0.2em] font-bold">THIS DEMO IS BUILT WITH</span>
                                     <div className="flex flex-wrap gap-2">
-                                        {['REACT.JS', 'INDEXEDDB', 'SUPABASE', 'REDIS', 'DOCKER', 'TAILWIND CSS'].map((tech) => (
+                                        {['REACT', 'TAILWIND CSS'].map((tech) => (
                                             <span key={tech} className="px-3 py-1 bg-white border border-slate-200 rounded-full text-slate-600 font-mono text-[9px] uppercase tracking-wider">
                                                 {tech}
                                             </span>
@@ -537,7 +537,7 @@ const BespokeSalon = () => {
                                     {...globalRevealProps}
                                 >
                                     <div className="mb-6 overflow-hidden rounded-xl border border-slate-100 relative aspect-[16/10] bg-slate-50 p-4">
-                                        <img alt="Retail Orders" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bespoke-retail.png" />
+                                        <img alt="Bespoke Salon retail orders screen" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bespoke-retail.png" />
                                         <div className="absolute inset-0 bg-indigo-900/5 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
                                     </div>
                                     <div className="flex justify-between items-start border-l border-indigo-500/40 pl-5 mb-1">
@@ -555,14 +555,14 @@ const BespokeSalon = () => {
                                     {...globalRevealProps}
                                 >
                                     <div className="mb-6 overflow-hidden rounded-xl border border-slate-100 relative aspect-[16/10] bg-slate-50 p-4">
-                                        <img alt="Warehouse" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bespoke-warehouse.png" />
+                                        <img alt="Bespoke Salon stock screen: four products with prices and stock counts" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bespoke-warehouse.png" />
                                         <div className="absolute inset-0 bg-indigo-900/5 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
                                     </div>
                                     <div className="flex justify-between items-start border-l border-indigo-500/40 pl-5 mb-1">
                                         <div>
                                             <span className="text-[10px] font-mono text-[#5b58f4] uppercase tracking-[0.3em] block mb-1.5">02 / WAREHOUSE</span>
                                             <h4 className="font-sans text-lg md:text-xl font-bold text-slate-800 group-hover:text-indigo-600 transition-colors leading-snug">Warehouse</h4>
-                                            <p className="text-xs text-slate-500 mt-2 font-medium leading-relaxed">Centralized inventory control, product stock levels, developer fluids, and automatic supplier replenishment.</p>
+                                            <p className="text-xs text-slate-500 mt-2 font-medium leading-relaxed">Product prices and stock levels, with low stock flagged.</p>
                                         </div>
                                     </div>
                                 </motion.div>
@@ -573,7 +573,7 @@ const BespokeSalon = () => {
                                     {...globalRevealProps}
                                 >
                                     <div className="mb-6 overflow-hidden rounded-xl border border-slate-100 relative aspect-[16/10] bg-slate-50 p-4">
-                                        <img alt="Services Menu" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bespoke-services.png" />
+                                        <img alt="Bespoke Salon treatment menu: four treatments with times and prices" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bespoke-services.png" />
                                         <div className="absolute inset-0 bg-indigo-900/5 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
                                     </div>
                                     <div className="flex justify-between items-start border-l border-indigo-500/40 pl-5 mb-1">
@@ -591,14 +591,14 @@ const BespokeSalon = () => {
                                     {...globalRevealProps}
                                 >
                                     <div className="mb-6 overflow-hidden rounded-xl border border-slate-100 relative aspect-[16/10] bg-slate-50 p-4">
-                                        <img alt="Client Base" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bespoke-client.png" />
+                                        <img alt="Bespoke Salon client list" className="w-full h-full object-contain grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/bespoke-client.png" />
                                         <div className="absolute inset-0 bg-indigo-900/5 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
                                     </div>
                                     <div className="flex justify-between items-start border-l border-indigo-500/40 pl-5 mb-1">
                                         <div>
                                             <span className="text-[10px] font-mono text-[#5b58f4] uppercase tracking-[0.3em] block mb-1.5">04 / CRM</span>
                                             <h4 className="font-sans text-lg md:text-xl font-bold text-slate-800 group-hover:text-indigo-600 transition-colors leading-snug">Client Base</h4>
-                                            <p className="text-xs text-slate-500 mt-2 font-medium leading-relaxed">Maintains customer style registries, service formulas, upcoming bookings, and appointment histories.</p>
+                                            <p className="text-xs text-slate-500 mt-2 font-medium leading-relaxed">Each client’s appointments, estimated spending and last booking.</p>
                                         </div>
                                     </div>
                                 </motion.div>
@@ -622,7 +622,7 @@ const BespokeSalon = () => {
                             Project Showcase
                         </h2>
                         <p className="font-sans text-sm md:text-base leading-relaxed tracking-wide text-slate-500 mt-4 max-w-xl">
-                            A selection of other engineered platforms and high-performance digital assets built for modern enterprises.
+                            Other systems we have built.
                         </p>
                     </motion.div>
 
@@ -640,7 +640,7 @@ const BespokeSalon = () => {
                             >
                                 <div className="overflow-hidden rounded-xl border border-slate-100 relative aspect-[16/9] mb-6">
                                     <img
-                                        alt="BakeryOS Cashier Portal"
+                                        alt="BakeryOS billing screen, with the product list and the current bill"
                                         className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
                                         src="/bakery-showcase.png"
                                     />
@@ -648,12 +648,12 @@ const BespokeSalon = () => {
                                 </div>
                                 <div className="flex justify-between items-end border-l border-indigo-500/40 pl-4 mt-auto">
                                     <div>
-                                        <span className="text-[9px] font-mono text-[#5b58f4] uppercase tracking-[0.2em] block mb-1">CASE STUDY / 01</span>
+                                        <span className="text-[9px] font-mono text-[#5b58f4] uppercase tracking-[0.2em] block mb-1">EXPERIMENT / 01</span>
                                         <h3 className="font-sans text-xl font-bold text-slate-800 group-hover:text-[#5b58f4] transition-colors leading-snug">
                                             BakeryOS Cashier Portal
                                         </h3>
                                         <p className="text-xs text-slate-500 mt-1.5 leading-relaxed max-w-sm">
-                                            A high-performance fintech point-of-sale interface for real-time stock and billing.
+                                            A counter till for a bakery: billing, stock, wastage and discounts.
                                         </p>
                                     </div>
                                     <span className="material-symbols-outlined text-[#5b58f4] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
@@ -676,7 +676,7 @@ const BespokeSalon = () => {
                             >
                                 <div className="overflow-hidden rounded-xl border border-slate-100 relative aspect-[16/9] mb-6">
                                     <img
-                                        alt="HRIS Command Center"
+                                        alt="TCC OS command centre: staff, leave and client totals"
                                         className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
                                         src="/image(5).png"
                                     />
@@ -684,12 +684,12 @@ const BespokeSalon = () => {
                                 </div>
                                 <div className="flex justify-between items-end border-l border-indigo-500/40 pl-4 mt-auto">
                                     <div>
-                                        <span className="text-[9px] font-mono text-[#5b58f4] uppercase tracking-[0.2em] block mb-1">CASE STUDY / 02</span>
+                                        <span className="text-[9px] font-mono text-[#5b58f4] uppercase tracking-[0.2em] block mb-1">EARLY BUILD / 02</span>
                                         <h3 className="font-sans text-xl font-bold text-slate-800 group-hover:text-[#5b58f4] transition-colors leading-snug">
                                             HRIS Command Center
                                         </h3>
                                         <p className="text-xs text-slate-500 mt-1.5 leading-relaxed max-w-sm">
-                                            A comprehensive employee management system and HR architecture dashboard tracking operations and activity timelines.
+                                            An early build of TCC OS: rosters, leave, payroll and staff transport for shift-based companies.
                                         </p>
                                     </div>
                                     <span className="material-symbols-outlined text-[#5b58f4] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">

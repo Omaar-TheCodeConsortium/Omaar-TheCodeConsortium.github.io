@@ -323,7 +323,7 @@ function Products() {
     <section id="products" ref={scope} aria-labelledby="products-title" className={FRAME}>
       <div className={`${PAD} border-b border-gray-300`}>
         <Heading label="Products" id="products-title" title={`${PRODUCTS.length} products, ${industries.length} industries`}>
-          Each one has its own name and its own customers. All of them are designed, built and run here.
+          Each one has its own name and is made for its own kind of customer. All of them are designed, built and run here.
         </Heading>
       </div>
 
@@ -389,12 +389,12 @@ function Products() {
 const APPROACH = [
   {
     title: 'Ours, end to end.',
-    text: 'We write every product, own the code, host it and answer the support line.',
+    text: 'We write every product, own the code, host it and support it ourselves.',
     icon: <path d="M8 8h32v32H8z M16 16h16v16H16z" pathLength="1" />,
   },
   {
     title: 'Each product stands alone.',
-    text: 'Its own name, its own site and its own customers, built by one team.',
+    text: 'Its own name and its own kind of customer, built by one team.',
     icon: <path d="M6 30h14v12H6z M28 6h14v12H28z M20 36h8V12h0" pathLength="1" />,
   },
   {
@@ -503,7 +503,7 @@ function Concepts() {
     <section id="concepts" aria-labelledby="concepts-title" className={FRAME}>
       <div className={`${PAD} border-b border-gray-300`}>
         <Heading label="Concept builds" id="concepts-title" title="We design and build websites, too.">
-          Six complete sites for fictional companies, from Chinese exporters to a Colombo hair salon with live bookings. Each has its own brand and real working parts. If your business needs one, talk to us.
+          Six complete sites for fictional companies, from Chinese exporters to a Colombo hair salon with a booking demo. Each has its own brand and working parts. If your business needs one, talk to us.
         </Heading>
       </div>
       <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 py-10 md:grid md:snap-none md:grid-cols-3 md:gap-6 md:overflow-visible md:p-12">

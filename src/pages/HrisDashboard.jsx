@@ -683,10 +683,10 @@ const HrisDashboard = () => {
                             </thead>
                             <tbody className="divide-y divide-white/5">
                                 {[
-                                    { rank: '#1', campaign: 'Amazon Prime Support', lead: 'Sarah Connor', agents: 120, quality: '98.5%', target: '104.2%', color: 'text-emerald-400' },
-                                    { rank: '#2', campaign: 'Google Workspace Help', lead: 'Marcus Wright', agents: 80, quality: '97.8%', target: '100.8%', color: 'text-emerald-400' },
-                                    { rank: '#3', campaign: 'Apple Care Tier 1', lead: 'Ellen Ripley', agents: 110, quality: '96.4%', target: '98.5%', color: 'text-blue-400' },
-                                    { rank: '#4', campaign: 'Microsoft Azure Support', lead: 'John Doe', agents: 45, quality: '95.2%', target: '94.6%', color: 'text-amber-400' }
+                                    { rank: '#1', campaign: 'Retail Orders Support', lead: 'Sarah Connor', agents: 120, quality: '98.5%', target: '104.2%', color: 'text-emerald-400' },
+                                    { rank: '#2', campaign: 'Office Software Help', lead: 'Marcus Wright', agents: 80, quality: '97.8%', target: '100.8%', color: 'text-emerald-400' },
+                                    { rank: '#3', campaign: 'Device Care Tier 1', lead: 'Ellen Ripley', agents: 110, quality: '96.4%', target: '98.5%', color: 'text-blue-400' },
+                                    { rank: '#4', campaign: 'Cloud Hosting Support', lead: 'John Doe', agents: 45, quality: '95.2%', target: '94.6%', color: 'text-amber-400' }
                                 ].map((item, idx) => (
                                     <tr key={idx} className="hover:bg-white/[0.02]">
                                         <td className="p-3 font-bold text-slate-300">{item.rank}</td>
@@ -1249,26 +1249,26 @@ const HrisDashboard = () => {
                             {/* Left Column: Narratives */}
                             <div className="md:col-span-8 p-8 md:p-12 border-r border-white/10 space-y-12 md:space-y-16">
                                 <div className="space-y-4">
-                                    <span className="text-[10px] font-mono text-blue-400 font-bold uppercase tracking-[0.4em] block">[ 01 ] THE COMPLEX CHALLENGE</span>
-                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-white leading-tight">System Requirements: Database Consistency</h2>
+                                    <span className="text-[10px] font-mono text-blue-400 font-bold uppercase tracking-[0.4em] block">[ 01 ] THE PROBLEM</span>
+                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-white leading-tight">Shift work is hard to keep track of</h2>
                                     <p className="text-sm md:text-base text-slate-300 leading-relaxed max-w-2xl">
-                                        Enterprise employer portal architectures frequently experience race conditions, split-brain payroll processing locks, and latency spikes during high-volume end-of-month reconciliation events. We set out to achieve atomic database transitions and real-time personnel updates under heavy concurrent HR loads.
+                                        In a contact centre the rota, leave, payroll and the night-shift vans all depend on each other, but they often live in separate spreadsheets and tools. A change to one has to be copied by hand into the rest.
                                     </p>
                                 </div>
 
                                 <div className="space-y-4">
-                                    <span className="text-[10px] font-mono text-blue-400 font-bold uppercase tracking-[0.4em] block">[ 02 ] THE CUSTOM SOLUTION</span>
-                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-white leading-tight">Distributed Personnel Grid</h2>
+                                    <span className="text-[10px] font-mono text-blue-400 font-bold uppercase tracking-[0.4em] block">[ 02 ] THE IDEA</span>
+                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-white leading-tight">One system for the staff side</h2>
                                     <p className="text-sm md:text-base text-slate-300 leading-relaxed max-w-2xl">
-                                        We engineered a modular personnel coordination application stack. By placing read-heavy profile metadata on a fast Redis caching engine and using isolated PostgreSQL read-replicas, employee dashboards compile in sub-100ms times while salary ledgers remain strictly transactional.
+                                        TCC OS puts people records, the master rota, leave, payroll and staff transport in one place, so managers and staff work from the same information.
                                     </p>
                                 </div>
 
                                 <div className="space-y-4">
-                                    <span className="text-[10px] font-mono text-blue-400 font-bold uppercase tracking-[0.4em] block">[ 03 ] ENGINEERING RESULTS</span>
-                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-white leading-tight">Zero Ledger Failures</h2>
+                                    <span className="text-[10px] font-mono text-blue-400 font-bold uppercase tracking-[0.4em] block">[ 03 ] WHERE IT STANDS</span>
+                                    <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-white leading-tight">In development</h2>
                                     <p className="text-sm md:text-base text-slate-300 leading-relaxed max-w-2xl">
-                                        The revamped distributed pipeline completely eliminated reconciliation collision errors. Database transaction queue latencies dropped by 45%, IT help-desk routing speeds increased by 30%, and personnel lifecycle synchronizations completed globally in under 1.5 seconds.
+                                        This is an early build and TCC OS is not on sale yet. Every name and figure in the demo above is made up.
                                     </p>
                                 </div>
                             </div>
@@ -1276,23 +1276,23 @@ const HrisDashboard = () => {
                             {/* Right Column: Metadata */}
                             <div className="md:col-span-4 bg-white/[0.01] backdrop-blur-md p-8 md:p-12 space-y-10 flex flex-col justify-between">
                                 <div className="border-b border-white/5 pb-6">
-                                    <span className="text-[10px] font-mono text-blue-400 uppercase block mb-2 tracking-[0.2em] font-bold">CLIENT</span>
-                                    <span className="font-sans text-xl md:text-2xl font-bold text-white tracking-tight">Global Workforce Corp</span>
+                                    <span className="text-[10px] font-mono text-blue-400 uppercase block mb-2 tracking-[0.2em] font-bold">WHAT THIS IS</span>
+                                    <span className="font-sans text-xl md:text-2xl font-bold text-white tracking-tight">An early build of our own product</span>
                                 </div>
 
                                 <div className="border-b border-white/5 pb-6">
-                                    <span className="text-[10px] font-mono text-blue-400 uppercase block mb-2 tracking-[0.2em] font-bold">ROLE</span>
+                                    <span className="text-[10px] font-mono text-blue-400 uppercase block mb-2 tracking-[0.2em] font-bold">WHAT IT COVERS</span>
                                     <div className="space-y-1.5">
-                                        <span className="font-sans text-sm md:text-base font-semibold text-slate-200 block">Enterprise Architecture</span>
-                                        <span className="font-sans text-sm md:text-base font-semibold text-slate-200 block">Full-Stack Engineering</span>
-                                        <span className="font-sans text-sm md:text-base font-semibold text-slate-200 block">Database Design</span>
+                                        <span className="font-sans text-sm md:text-base font-semibold text-slate-200 block">Rosters and leave</span>
+                                        <span className="font-sans text-sm md:text-base font-semibold text-slate-200 block">Payroll</span>
+                                        <span className="font-sans text-sm md:text-base font-semibold text-slate-200 block">Staff transport</span>
                                     </div>
                                 </div>
 
                                 <div>
-                                    <span className="text-[10px] font-mono text-blue-400 uppercase block mb-4 tracking-[0.2em] font-bold">TECH STACK</span>
+                                    <span className="text-[10px] font-mono text-blue-400 uppercase block mb-4 tracking-[0.2em] font-bold">THIS DEMO IS BUILT WITH</span>
                                     <div className="flex flex-wrap gap-2">
-                                        {['NODE.JS', 'POSTGRESQL', 'GRAPHQL', 'REDIS', 'DOCKER', 'KUBERNETES', 'TAILWIND CSS'].map((tech) => (
+                                        {['REACT', 'TAILWIND CSS'].map((tech) => (
                                             <span key={tech} className="px-3 py-1 bg-white/[0.03] border border-white/10 rounded-full text-slate-350 font-mono text-[9px] uppercase tracking-wider">
                                                 {tech}
                                             </span>
@@ -1321,7 +1321,7 @@ const HrisDashboard = () => {
                                     {...globalRevealProps}
                                 >
                                     <div className="mb-6 overflow-hidden rounded-xl border border-white/10 relative aspect-[16/10]">
-                                        <img alt="Time & Attendance Hub" className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/hris-feature-rota.png" />
+                                        <img alt="TCC OS master rota: one week of shifts for each employee" className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/hris-feature-rota.png" />
                                         <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
                                     </div>
                                     <div className="flex justify-between items-start border-l border-blue-500/40 pl-5 mb-1">
@@ -1339,7 +1339,7 @@ const HrisDashboard = () => {
                                     {...globalRevealProps}
                                 >
                                     <div className="mb-6 overflow-hidden rounded-xl border border-white/10 relative aspect-[16/10]">
-                                        <img alt="Blueprint Hierarchy Map" className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/hris-feature-hierarchy.png" />
+                                        <img alt="TCC OS organisation chart, with lines joining managers to their teams" className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/hris-feature-hierarchy.png" />
                                         <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
                                     </div>
                                     <div className="flex justify-between items-start border-l border-cyan-500/40 pl-5 mb-1">
@@ -1357,14 +1357,14 @@ const HrisDashboard = () => {
                                     {...globalRevealProps}
                                 >
                                     <div className="mb-6 overflow-hidden rounded-xl border border-white/10 relative aspect-[16/10]">
-                                        <img alt="Dispatch Center" className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/hris-feature-transport.png" />
+                                        <img alt="TCC OS transport screen: a map of Colombo beside the list of trips" className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/hris-feature-transport.png" />
                                         <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
                                     </div>
                                     <div className="flex justify-between items-start border-l border-blue-500/40 pl-5 mb-1">
                                         <div>
                                             <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-[0.3em] block mb-1.5">03 / TRANSPORT & FLEET</span>
                                             <h4 className="font-sans text-lg md:text-xl font-bold text-white group-hover:text-blue-350 transition-colors leading-snug">Dispatch Center</h4>
-                                            <p className="text-xs text-slate-400 mt-2 leading-relaxed font-light">Real-time multi-stop vehicle routing, directional clustering, overtime waves, and manifest operations.</p>
+                                            <p className="text-xs text-slate-400 mt-2 leading-relaxed font-light">Plan the vans: multi-stop routes, overtime runs and a manifest for each trip.</p>
                                         </div>
                                     </div>
                                 </motion.div>
@@ -1375,14 +1375,14 @@ const HrisDashboard = () => {
                                     {...globalRevealProps}
                                 >
                                     <div className="mb-6 overflow-hidden rounded-xl border border-white/10 relative aspect-[16/10]">
-                                        <img alt="Ecosystem Manager" className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/hris-feature-ecosystem.png" />
+                                        <img alt="TCC OS add-on modules, showing which are active" className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" src="/hris-feature-ecosystem.png" />
                                         <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
                                     </div>
                                     <div className="flex justify-between items-start border-l border-emerald-500/40 pl-5 mb-1">
                                         <div>
                                             <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-[0.3em] block mb-1.5">04 / SYSTEM & TOOLS</span>
                                             <h4 className="font-sans text-lg md:text-xl font-bold text-white group-hover:text-emerald-350 transition-colors leading-snug">Ecosystem Manager</h4>
-                                            <p className="text-xs text-slate-400 mt-2 leading-relaxed font-light">Scale your operations by enabling native modules built specifically for The Code Consortium infrastructure.</p>
+                                            <p className="text-xs text-slate-400 mt-2 leading-relaxed font-light">Turn on the modules a company needs, such as inventory, ID cards and transport.</p>
                                         </div>
                                     </div>
                                 </motion.div>
@@ -1392,7 +1392,7 @@ const HrisDashboard = () => {
                 </div>
             </main>
 
-            {/* Modernized E-commerce Bottom Case Studies Section */}
+            {/* Modernized E-commerce Bottom Related Demos Section */}
             <section className="relative z-10 py-12 mt-12 border-t border-white/10 bg-[#0b0f19]/40">
                 <div className="max-w-[1400px] mx-auto px-6 md:px-8">
                     <motion.div
@@ -1406,7 +1406,7 @@ const HrisDashboard = () => {
                             Project Showcase
                         </h2>
                         <p className="font-sans text-sm md:text-base leading-relaxed tracking-wide text-slate-300 mt-4 max-w-xl">
-                            A selection of other engineered platforms and high-performance digital assets built for modern enterprises.
+                            Other systems we have built.
                         </p>
                     </motion.div>
 
@@ -1424,7 +1424,7 @@ const HrisDashboard = () => {
                             >
                                 <div className="overflow-hidden rounded-xl border border-white/10 relative aspect-[16/9] mb-6">
                                     <img
-                                        alt="BakeryOS Cashier Portal"
+                                        alt="BakeryOS billing screen, with the product list and the current bill"
                                         className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
                                         src="/bakery-showcase.png"
                                     />
@@ -1432,12 +1432,12 @@ const HrisDashboard = () => {
                                 </div>
                                 <div className="flex justify-between items-end border-l border-cyan-500/40 pl-4 mt-auto">
                                     <div>
-                                        <span className="text-[9px] font-mono text-cyan-400 uppercase tracking-[0.2em] block mb-1">CASE STUDY / 01</span>
+                                        <span className="text-[9px] font-mono text-cyan-400 uppercase tracking-[0.2em] block mb-1">EXPERIMENT / 01</span>
                                         <h3 className="font-sans text-xl font-bold text-white group-hover:text-cyan-300 transition-colors leading-snug">
                                             BakeryOS Cashier Portal
                                         </h3>
                                         <p className="text-xs text-slate-400 mt-1.5 leading-relaxed max-w-sm">
-                                            A high-performance fintech point-of-sale interface for real-time stock and billing.
+                                            A counter till for a bakery: billing, stock, wastage and discounts.
                                         </p>
                                     </div>
                                     <span className="material-symbols-outlined text-cyan-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
@@ -1460,7 +1460,7 @@ const HrisDashboard = () => {
                             >
                                 <div className="overflow-hidden rounded-xl border border-white/10 relative aspect-[16/9] mb-6">
                                     <img
-                                        alt="Bespoke Salon Portal"
+                                        alt="Bespoke Salon overview: revenue, bookings and stock alerts"
                                         className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
                                         src="/salon-showcase.png"
                                     />
@@ -1468,12 +1468,12 @@ const HrisDashboard = () => {
                                 </div>
                                 <div className="flex justify-between items-end border-l border-cyan-500/40 pl-4 mt-auto">
                                     <div>
-                                        <span className="text-[9px] font-mono text-cyan-400 uppercase tracking-[0.2em] block mb-1">CASE STUDY / 02</span>
+                                        <span className="text-[9px] font-mono text-cyan-400 uppercase tracking-[0.2em] block mb-1">EXPERIMENT / 02</span>
                                         <h3 className="font-sans text-xl font-bold text-white group-hover:text-cyan-300 transition-colors leading-snug">
                                             Bespoke Salon Portal
                                         </h3>
                                         <p className="text-xs text-slate-400 mt-1.5 leading-relaxed max-w-sm">
-                                            A smart scheduling and management interface for high-end salon operations.
+                                            Bookings, client records, treatments and retail stock for a hair salon.
                                         </p>
                                     </div>
                                     <span className="material-symbols-outlined text-cyan-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">

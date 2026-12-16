@@ -67,7 +67,7 @@ const RelatedProjects = ({ currentProject, isDarkTheme = false }) => {
                     <p className={`font-mono text-sm uppercase max-w-md mt-4 transition-colors duration-300 ${
                         isDarkTheme ? 'text-slate-400' : 'text-gray-500'
                     }`}>
-                        A selection of other engineered platforms and high-performance digital assets built for modern enterprises.
+                        Other systems we have built.
                     </p>
                 </motion.div>
                 

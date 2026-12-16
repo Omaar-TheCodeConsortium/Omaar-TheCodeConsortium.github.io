@@ -131,7 +131,7 @@ function libraryMeta() {
   return {
     title: `Concept Builds | ${SITE_NAME}`,
     description:
-      'Five fictional export companies, designed and built end to end by The Code Consortium: industrial manufacturing, home textiles, tech hardware, fitness equipment and drop shipping.',
+      'Six websites designed and built by The Code Consortium for fictional companies: five exporters, from industrial moulds to fitness equipment, and a hair salon in Colombo.',
     canonical: `${SITE_URL}${LIBRARY_PATH}`,
     robots: 'index,follow',
     ogType: 'website',
