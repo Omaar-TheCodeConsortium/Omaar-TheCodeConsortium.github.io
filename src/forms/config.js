@@ -4,9 +4,9 @@
 
 export const FORMS_URL = import.meta.env.VITE_FORMS_URL || 'https://forms.thecodeconsortium.com';
 
-// The Turnstile site key is public by design. Until the real one is set, this is Cloudflare's
-// test key, which always passes in the browser but is refused by the live Worker. The live build
-// stops while the test key is here (see scripts/prerender.mjs).
+// The Turnstile site key of our "TCC forms" widget, public by design. Cloudflare's test key always
+// passes in the browser but is refused by the live Worker, so the live build stops if it is used
+// (see scripts/prerender.mjs).
 const TEST_KEY = '1x00000000000000000000AA';
-export const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || TEST_KEY;
+export const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '0x4AAAAAAGy8eNI4z64ReyTm';
 export const FORMS_CONNECTED = TURNSTILE_SITE_KEY !== TEST_KEY;
